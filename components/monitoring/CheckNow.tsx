@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Puffin } from "@/components/brand/Puffin";
+import { Icon } from "@/components/ui/Icon";
 import { Button, cx } from "@/components/ui/primitives";
 import { useSignal } from "@/lib/store/SignalProvider";
 
@@ -151,7 +152,8 @@ export function CheckNow({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className={cx("flex flex-wrap items-center gap-x-3 gap-y-1.5", compact && "justify-end")}>
-      <Button size={compact ? "sm" : "md"} onClick={start}>
+      <Button variant="highlight" size={compact ? "sm" : "md"} onClick={start}>
+        <Icon name="search" size={15} />
         Find new papers
       </Button>
       {phase.note && <span className="text-[11px] text-ink-muted">{phase.note}</span>}

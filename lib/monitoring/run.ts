@@ -40,7 +40,7 @@ import {
   saveScreened,
   upsertPublications,
 } from "@/lib/db/evaluations";
-import { triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
+import { inEscalationAudit, storedTriage, triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
 import { claimInitialCheck, listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
@@ -552,15 +552,17 @@ async function screenCandidates(
       if (v.escalated) check.escalated = (check.escalated ?? 0) + 1;
       if (v.failedOpen) check.screenFailedOpen = (check.screenFailedOpen ?? 0) + 1;
     }
-    if (!v.pass) {
+    // A small sample of escalation rejections is assessed anyway (see inEscalationAudit).
+    if (!v.pass && v.escalated && inEscalationAudit(c.publication.id)) v.audit = true;
+    if (!v.pass && !v.audit) {
       screenedOut.push({ c, v });
       if (check) {
         check.screenedOut = (check.screenedOut ?? 0) + 1;
         const kind = v.relevanceKind ?? "unknown";
         check.screenedKinds = { ...(check.screenedKinds ?? {}), [kind]: (check.screenedKinds?.[kind] ?? 0) + 1 };
       }
-    } else if (toAssess.length < opts.assessCap) {
-      toAssess.push(c);
+    } else if (toAssess.length < opts.assessCap || v.audit) {
+      toAssess.push({ ...c, triage: storedTriage(v) });
     } else {
       leftover.set(c.topicId, [...(leftover.get(c.topicId) ?? []), c]);
     }
@@ -576,7 +578,7 @@ async function screenCandidates(
       reassess: c.reassess,
       discovery: c.discovery,
       profileHash: c.profileHash,
-      triage: { decision: v.decision, relevanceKind: v.relevanceKind, reason: v.reason, models: v.models, escalated: v.escalated },
+      triage: storedTriage(v),
     })),
   );
   return { toAssess, blocked: null };
@@ -893,6 +895,7 @@ function pendingRow(userId: string, runId: string, c: Candidate, customId?: stri
     reassess: c.reassess,
     discovery: c.discovery,
     profileHash: c.profileHash,
+    triage: c.triage,
   };
 }
 

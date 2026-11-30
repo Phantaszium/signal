@@ -41,6 +41,7 @@ export function CostReport({ report, emails }: { report: UsageReport; emails: Ma
             .join(", ")}
         </p>
       )}
+      {report.escalation && report.escalation.escalated > 0 && <Escalation stats={report.escalation} />}
       {report.lines.length > 0 ? (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-[12px]">
@@ -85,6 +86,36 @@ export function CostReport({ report, emails }: { report: UsageReport; emails: Ma
         </p>
       )}
     </Panel>
+  );
+}
+
+/** Second-model screening: its cost against the full assessments it avoided, and its audited misses. */
+function Escalation({ stats: s }: { stats: NonNullable<Extract<UsageReport, { available: true }>["escalation"]> }) {
+  const net = s.avoidedUsd === null ? null : s.avoidedUsd - s.costUsd;
+  return (
+    <div className="mt-4">
+      <p className="text-[12.5px] font-medium text-ink">Screening escalation (second model)</p>
+      <div className="mt-2 grid gap-3 text-[13px] sm:grid-cols-4">
+        <Stat label="Escalated" value={String(s.escalated)} hint={`${s.ruledOut} ruled out by the second model`} />
+        <Stat label="Escalation cost" value={usd(s.costUsd)} hint={`${s.calls} calls`} />
+        <Stat
+          label="Assessments avoided"
+          value={s.avoidedUsd === null ? "n/a" : usd(s.avoidedUsd)}
+          hint={s.assessmentUsd === null ? "no assessment cost measured yet" : `at ${usd(s.assessmentUsd)} each`}
+        />
+        <Stat
+          label="Audit: relevant among ruled out"
+          value={s.audited ? `${s.auditedRelevant} of ${s.audited}` : "none yet"}
+          hint={s.audited ? `${s.auditedHighlyRelevant} highly relevant` : "a sample is assessed anyway"}
+        />
+      </div>
+      {net !== null && (
+        <p className="mt-2 text-[12px] text-ink-muted">
+          Net: escalation {net >= 0 ? "saved" : "cost"} {usd(Math.abs(net))} this period, before counting any relevant
+          papers it ruled out.
+        </p>
+      )}
+    </div>
   );
 }
 

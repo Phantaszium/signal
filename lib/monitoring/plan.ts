@@ -61,6 +61,8 @@ export interface Candidate {
   exploratory?: boolean;
   /** Ranked below an earlier run's limit and carried forward to this one. */
   carried?: boolean;
+  /** The cheap screen's verdict when it passed the record on (stored as evaluations.triage). */
+  triage?: Record<string, unknown>;
   /** When it was first ranked (epoch ms), for carried candidates. */
   firstSeenAt?: number;
   /** Found in a topic's first look-back (existing literature) or in monitoring. */

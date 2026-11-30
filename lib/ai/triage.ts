@@ -54,8 +54,44 @@ export interface TriageVerdict {
   /** Models consulted, cheapest first. */
   models: string[];
   escalated: boolean;
+  /** The cheap model's own answer (null when it failed), so escalation's effect can be measured. */
+  firstDecision?: TriageDecision | null;
   /** Passed because the screen failed, not because it judged the record relevant. */
   failedOpen?: AiErrorKind;
+  /** Ruled out on escalation but assessed anyway, to measure escalation's false rejections. */
+  audit?: boolean;
+}
+
+/**
+ * Share of records ruled out on escalation that still get the full
+ * assessment, so the admin report can show whether escalation rejects papers
+ * the full read would have kept. Sampled by record id, so a retry makes the
+ * same choice. SIGNAL_ESCALATION_AUDIT_RATE, default 0.1; 0 turns it off.
+ */
+export function escalationAuditRate(): number {
+  const v = Number(process.env.SIGNAL_ESCALATION_AUDIT_RATE ?? 0.1);
+  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.1;
+}
+
+export function inEscalationAudit(publicationId: string, rate = escalationAuditRate()): boolean {
+  if (rate <= 0) return false;
+  let h = 2166136261;
+  for (let i = 0; i < publicationId.length; i++) h = Math.imul(h ^ publicationId.charCodeAt(i), 16777619);
+  return (h >>> 0) / 4294967296 < rate;
+}
+
+/** The verdict as stored on the evaluation row (evaluations.triage). */
+export function storedTriage(v: TriageVerdict) {
+  return {
+    decision: v.decision,
+    firstDecision: v.firstDecision ?? null,
+    relevanceKind: v.relevanceKind,
+    reason: v.reason,
+    models: v.models,
+    escalated: v.escalated,
+    ...(v.failedOpen ? { failedOpen: v.failedOpen } : {}),
+    ...(v.audit ? { audit: true } : {}),
+  };
 }
 
 export type TriageOutcome = { ok: true; verdict: TriageVerdict } | { ok: false; kind: AiErrorKind };
@@ -131,9 +167,11 @@ export function decide(first: ScreenResult, second: ScreenResult | null): Triage
         reason: first.reason,
         models: [first.model],
         escalated: false,
+        firstDecision: first.decision,
       },
     };
   }
+  const firstDecision = first.ok ? first.decision : null;
   // First answer was uncertain, refused or unreadable: the stronger model decides.
   const models = first.ok ? [first.model] : [];
   if (second?.ok) {
@@ -147,6 +185,7 @@ export function decide(first: ScreenResult, second: ScreenResult | null): Triage
         reason: second.reason,
         models: [...models, second.model],
         escalated: true,
+        firstDecision,
       },
     };
   }
@@ -162,6 +201,7 @@ export function decide(first: ScreenResult, second: ScreenResult | null): Triage
       reason: first.ok ? first.reason : "Could not be screened; passed to the full assessment.",
       models,
       escalated: Boolean(second),
+      firstDecision,
       failedOpen: failure,
     },
   };

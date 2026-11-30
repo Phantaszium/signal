@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decide } from "@/lib/ai/triage";
+import { decide, inEscalationAudit, storedTriage } from "@/lib/ai/triage";
 
 const answer = (decision: "relevant" | "uncertain" | "not_relevant", model = "claude-haiku-5-5") => ({
   ok: true as const,
@@ -42,5 +42,23 @@ describe("triage policy", () => {
   it("stops on blocking failures instead of passing everything", () => {
     expect(decide(failure("no_credit"), null)).toEqual({ ok: false, kind: "no_credit" });
     expect(decide(answer("uncertain"), failure("no_credit"))).toEqual({ ok: false, kind: "no_credit" });
+  });
+
+  it("keeps the cheap model's own answer so escalation's effect can be measured", () => {
+    const v = decide(answer("uncertain"), answer("not_relevant", "claude-sonnet-5-5"));
+    expect(v.ok && storedTriage(v.verdict)).toMatchObject({ decision: "not_relevant", firstDecision: "uncertain", escalated: true });
+    const failed = decide(failure("malformed"), answer("relevant", "claude-sonnet-5-5"));
+    expect(failed.ok && failed.verdict.firstDecision).toBeNull();
+  });
+});
+
+describe("escalation audit sample", () => {
+  it("is deterministic per record and close to the requested rate", () => {
+    const ids = Array.from({ length: 5000 }, (_, i) => `pmid-${40000000 + i * 7}`);
+    const picked = ids.filter((id) => inEscalationAudit(id, 0.1));
+    expect(picked.length / ids.length).toBeGreaterThan(0.08);
+    expect(picked.length / ids.length).toBeLessThan(0.12);
+    expect(ids.filter((id) => inEscalationAudit(id, 0.1))).toEqual(picked);
+    expect(ids.some((id) => inEscalationAudit(id, 0))).toBe(false);
   });
 });

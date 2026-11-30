@@ -166,6 +166,8 @@ export interface PendingRow {
    * before the topic existed.
    */
   reassess?: boolean;
+  /** The cheap screen's verdict, when the record was screened before assessment. */
+  triage?: unknown;
   /** "initial" for a topic's first look-back, else "monitoring". */
   discovery?: "initial" | "monitoring";
   /** The topic version (lib/discovery/angles.ts profileHash) it was ranked against. */
@@ -206,6 +208,7 @@ export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void
         error: null,
         discovery: r.discovery ?? null,
         profile_hash: r.profileHash ?? null,
+        triage: r.triage ?? null,
       }));
   const { error } = await db().from("evaluations").upsert(payload, { onConflict: "user_id,publication_id" });
   if (!error) return;
@@ -214,6 +217,7 @@ export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void
     const copy: Record<string, unknown> = { ...row };
     delete copy.discovery;
     delete copy.profile_hash;
+    delete copy.triage;
     return copy;
   });
   const { error: retry } = await db().from("evaluations").upsert(legacy, { onConflict: "user_id,publication_id" });

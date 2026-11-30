@@ -5,6 +5,7 @@ import { env } from "@/lib/env";
 import { db } from "@/lib/supabase/admin";
 import { NEUTRAL_PREFERENCE_WEIGHTS } from "@/lib/preferences/model";
 import { parseStudentProfile, serializeStudentProfile } from "@/lib/profile/student";
+import { allowedUnderRestriction } from "@/lib/test-restriction";
 import type { DigestFrequency, PreferenceWeights, StudentProfile } from "@/lib/types";
 
 export type { DigestFrequency };
@@ -108,11 +109,14 @@ export async function ensureAccount(id: string, email: string): Promise<Account>
   return created;
 }
 
-/** Approved accounts: the only ones monitoring runs and digests are spent on. */
+/**
+ * Approved accounts: the only ones monitoring runs and digests are spent on.
+ * Under a test restriction (lib/test-restriction.ts) only matching accounts.
+ */
 export async function listApprovedAccounts(): Promise<Account[]> {
   const { data, error } = await db().from("profiles").select("*");
   if (error) throw error;
-  return (data as ProfileRow[]).map(toAccount).filter((a) => a.approved);
+  return (data as ProfileRow[]).map(toAccount).filter((a) => a.approved && allowedUnderRestriction(a.email));
 }
 
 export async function listAllAccounts(): Promise<Account[]> {

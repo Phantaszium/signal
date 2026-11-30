@@ -8,6 +8,7 @@ import type { Account } from "@/lib/db/accounts";
 import type { DigestRecord } from "@/lib/db/digests";
 import { RELEVANCE_LABEL, SIGNIFICANCE_LABEL, relevanceClass } from "@/lib/developments";
 import { FREQUENCY_LABEL, type DigestEntry } from "@/lib/digests/plan";
+import { allowedUnderRestriction } from "@/lib/test-restriction";
 
 /**
  * Digest and alert emails. Both list stored developments only: every entry
@@ -68,6 +69,10 @@ function shell(title: string, intro: string, body: string, site: string): string
 async function send(to: string, subject: string, html: string): Promise<boolean> {
   const apiKey = env.resendApiKey();
   if (!apiKey) return false;
+  if (!allowedUnderRestriction(to)) {
+    console.info(`[paperpuffin:email] not sent (SIGNAL_RESTRICT_TO_EMAILS): ${subject}`);
+    return false;
+  }
   const { error } = await new Resend(apiKey).emails.send({ from: env.emailFrom(), to, subject, html });
   if (error) throw new Error(`Resend: ${error.message}`);
   return true;

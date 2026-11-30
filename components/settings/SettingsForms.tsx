@@ -98,7 +98,7 @@ export function SettingsForms({
             </span>
             <span className="block text-[12px] text-ink-muted">
               For weekly and monthly briefings. These are papers directly relevant to a topic and judged
-              significant for the field. Daily briefings already lead with them.
+              significant for the field. Daily and content-triggered briefings already send them promptly.
             </span>
           </span>
         </label>

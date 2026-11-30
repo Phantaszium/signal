@@ -18,12 +18,13 @@ import { env } from "@/lib/env";
 import {
   claimDigestPeriod,
   claimOnDemandSlot,
+  claimStatusNote,
   getAccount,
   listApprovedAccounts,
   releaseDigestPeriod,
   type Account,
 } from "@/lib/db/accounts";
-import { createDigest, markDigestEmailed, type DigestSummary } from "@/lib/db/digests";
+import { createDigest, markDigestEmailed, sentPublicationIds, type DigestSummary } from "@/lib/db/digests";
 import {
   assessedKeys,
   claimAlerts,
@@ -42,8 +43,15 @@ import { triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
 import { listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
-import { digestDue, digestWindow, selectDigestEntries } from "@/lib/digests/plan";
-import { emailConfigured, recentAdminAlert, sendAdminAlert, sendAlertEmail, sendDigestEmail } from "@/lib/email/digest";
+import { digestDue, digestWindow, selectDigestEntries, selectEarlierEntries, smartDecision } from "@/lib/digests/plan";
+import {
+  emailConfigured,
+  recentAdminAlert,
+  sendAdminAlert,
+  sendAlertEmail,
+  sendDigestEmail,
+  sendStatusEmail,
+} from "@/lib/email/digest";
 import { angleMatches, deriveStrategy, describeAngle, foldText, strategyIsCurrent } from "@/lib/discovery/angles";
 import { rankTopicRecords, runEmbeddings, topicEmbeddings, type StrategyWithEmbeddings } from "@/lib/discovery/rank";
 import { generateStrategy } from "@/lib/discovery/strategy";
@@ -1169,6 +1177,9 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
 /** Whether this account wants an immediate email for high-priority developments. */
 function wantsAlerts(account: Account): boolean {
   if (account.digestFrequency === "important_only") return true;
+  // A content-triggered briefing goes out within a day for anything worth
+  // reading first, so a separate alert would only duplicate it.
+  if (account.digestFrequency === "smart") return false;
   // A daily digest already leads with them; "off" means no email at all.
   return account.alertsEnabled && (account.digestFrequency === "weekly" || account.digestFrequency === "monthly");
 }
@@ -1217,6 +1228,82 @@ async function topicStatuses(userId: string, topicsList: MonitoringTopic[]): Pro
     });
 }
 
+/** How far back unsent findings are considered for a content-triggered briefing. */
+const SMART_LOOKBACK_DAYS = 60;
+
+/**
+ * Content-triggered briefing for one account: send when enough worth reading
+ * has built up (lib/digests/plan.ts smartDecision), otherwise wait, or send
+ * a short "still watching" note after a long quiet stretch. Claims are
+ * atomic, so overlapping finalize calls send at most one.
+ */
+async function buildSmartDigest(account: Account, topicsList: MonitoringTopic[], now: number): Promise<{ built: number; emailed: number }> {
+  const nowIso = new Date(now).toISOString();
+  const [items, state, sent] = await Promise.all([
+    recentItems(account.id, { since: new Date(now - SMART_LOOKBACK_DAYS * DAY), minRelevance: 40, limit: 300 }),
+    getItemState(account.id),
+    sentPublicationIds(account.id),
+  ]);
+  const excluded = new Set([...state.dismissedIds, ...sent]);
+  const window = { start: now - SMART_LOOKBACK_DAYS * DAY, end: now + 1 };
+  const decision = smartDecision({
+    unsent: selectDigestEntries(items, topicsList, account.weights, excluded, window),
+    earlier: selectEarlierEntries(items, topicsList, account.weights, excluded),
+    lastDigestAt: account.lastDigestAt,
+    lastStatusAt: account.lastStatusAt,
+    accountCreatedAt: account.createdAt,
+    quietUpdates: account.flags.quiet_updates !== false,
+    now,
+  });
+  if (decision.kind === "wait") return { built: 0, emailed: 0 };
+  const names = new Map(topicsList.map((t) => [t.id, t.profile.program]));
+
+  if (decision.kind === "status") {
+    if (!(await claimStatusNote(account.id, account.lastStatusAt, nowIso))) return { built: 0, emailed: 0 };
+    const digest = await createDigest({
+      userId: account.id,
+      frequency: "smart",
+      periodStart: account.lastDigestAt ?? account.createdAt,
+      periodEnd: nowIso,
+      publicationIds: [],
+      summary: { kind: "status", developments: 0, highPriority: 0, topics: await topicStatuses(account.id, topicsList) },
+    });
+    const ok = await sendStatusEmail(account, digest);
+    if (ok) await markDigestEmailed(digest.id);
+    log("status-note", { user: account.id, emailed: ok });
+    return { built: 1, emailed: ok ? 1 : 0 };
+  }
+
+  if (!(await claimDigestPeriod(account.id, account.lastDigestAt, nowIso))) return { built: 0, emailed: 0 };
+  let stored = false;
+  try {
+    const digest = await createDigest({
+      userId: account.id,
+      frequency: "smart",
+      periodStart: account.lastDigestAt ?? account.createdAt,
+      periodEnd: nowIso,
+      publicationIds: [...decision.entries, ...decision.discover].map((e) => e.item.publication.id),
+      summary: {
+        kind: "briefing",
+        trigger: decision.reason,
+        discoverIds: decision.discover.map((e) => e.item.publication.id),
+        developments: decision.entries.length,
+        highPriority: decision.entries.filter((e) => e.highPriority).length,
+        topics: await topicStatuses(account.id, topicsList),
+      },
+    });
+    stored = true;
+    const ok = await sendDigestEmail(account, digest, decision.entries, names, decision.discover);
+    if (ok) await markDigestEmailed(digest.id);
+    log("smart-briefing", { user: account.id, trigger: decision.reason, entries: decision.entries.length, discover: decision.discover.length, emailed: ok });
+    return { built: 1, emailed: ok ? 1 : 0 };
+  } catch (error) {
+    console.error(`[paperpuffin:digest] smart briefing failed for account ${account.id}`, error);
+    if (!stored) await releaseDigestPeriod(account.id, nowIso, account.lastDigestAt).catch(() => {});
+    return { built: stored ? 1 : 0, emailed: 0 };
+  }
+}
+
 /** Build (and email, when configured) every digest whose period has elapsed. */
 async function buildDueDigests(): Promise<{ built: number; emailed: number }> {
   const now = Date.now();
@@ -1232,18 +1319,27 @@ async function buildDueDigests(): Promise<{ built: number; emailed: number }> {
 
   for (const account of accounts) {
     const topicsList = allTopics.get(account.id) ?? [];
-    if (!topicsList.length || !digestDue(account.digestFrequency, account.lastDigestAt, now)) continue;
-    if (waiting.has(account.id)) continue;
+    if (!topicsList.length || waiting.has(account.id)) continue;
+    if (account.digestFrequency === "smart") {
+      const r = await buildSmartDigest(account, topicsList, now);
+      built += r.built;
+      emailed += r.emailed;
+      continue;
+    }
+    if (!digestDue(account.digestFrequency, account.lastDigestAt, now)) continue;
     // Claim the period first, so overlapping finalize calls build it once.
     if (!(await claimDigestPeriod(account.id, account.lastDigestAt, nowIso))) continue;
     let stored = false;
     try {
       const window = digestWindow(account.digestFrequency, account.lastDigestAt, now);
-      const [items, state] = await Promise.all([
+      const [items, state, sent] = await Promise.all([
         recentItems(account.id, { since: new Date(window.start), minRelevance: 40, limit: 300 }),
         getItemState(account.id),
+        sentPublicationIds(account.id),
       ]);
-      const entries = selectDigestEntries(items, topicsList, account.weights, new Set(state.dismissedIds), window);
+      // Never repeat a finding already sent in an earlier briefing.
+      const excluded = new Set([...state.dismissedIds, ...sent]);
+      const entries = selectDigestEntries(items, topicsList, account.weights, excluded, window);
       // A quiet day needs no daily email; weekly and monthly digests still
       // report a quiet period, with each topic's monitoring status.
       if (!entries.length && account.digestFrequency === "daily") continue;

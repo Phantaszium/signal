@@ -206,7 +206,7 @@ export function Home() {
 
         <aside className="min-w-0 space-y-5">
           <Panel
-            title="Your weekly briefing"
+            title="New this week"
             action={
               <Link href="/briefings" className="text-[12px] font-medium text-accent hover:underline">
                 Open
@@ -227,7 +227,7 @@ export function Home() {
               </>
             ) : (
               <p className="text-[13px] leading-relaxed text-ink-muted">
-                Nothing new this week yet. Your briefing fills in as PaperPuffin finds papers for your topics.
+                Nothing new this week yet. PaperPuffin checks every day; quiet weeks are normal for focused topics.
               </p>
             )}
           </Panel>

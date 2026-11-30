@@ -16,7 +16,7 @@ import { completeOnboardingAction, suggestTermsAction } from "@/lib/profile/acti
 import { EMPTY_STUDENT_PROFILE } from "@/lib/profile/student";
 import type { StudentProfile } from "@/lib/types";
 
-type Frequency = "weekly" | "daily" | "off";
+type Frequency = "smart" | "weekly" | "daily" | "off";
 
 interface Terms {
   program: string;
@@ -48,7 +48,7 @@ export function Onboarding({ email }: { email: string }) {
   const [step, setStep] = useState(0);
   const [student, setStudent] = useState<StudentProfile>(EMPTY_STUDENT_PROFILE);
   const [terms, setTerms] = useState<Terms>(EMPTY_TERMS);
-  const [frequency, setFrequency] = useState<Frequency>("weekly");
+  const [frequency, setFrequency] = useState<Frequency>("smart");
   const [suggested, setSuggested] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -251,7 +251,12 @@ export function Onboarding({ email }: { email: string }) {
           <div className="space-y-2">
             {(
               [
-                ["weekly", "Weekly briefing", "The most relevant new papers each week and why they matter. Recommended."],
+                [
+                  "smart",
+                  "When there's something worth reading",
+                  "Recommended. PaperPuffin checks every day and emails you when a few useful papers have built up, or sooner for one you should read first. No empty emails.",
+                ],
+                ["weekly", "Weekly briefing", "Once a week on a fixed schedule, with a short note in quiet weeks."],
                 ["daily", "Daily briefing", "Each morning, only when something new turns up."],
                 ["off", "No email", "Check your briefings in the app whenever you like."],
               ] as [Frequency, string, string][]
@@ -271,8 +276,8 @@ export function Onboarding({ email }: { email: string }) {
               </label>
             ))}
             <p className="pt-2 text-[12px] leading-relaxed text-ink-faint">
-              After you finish, PaperPuffin looks back over the last 30 days of papers for your topic. It also searches
-              each morning.
+              After you finish, PaperPuffin looks back over the last 90 days of papers for your topic and shows you how
+              active it has been. Then it searches every morning.
             </p>
           </div>
         )}

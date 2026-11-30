@@ -21,6 +21,10 @@ export interface DigestView {
   highPriority: number;
   topics: { topicId: string; name: string; state: string; headline: string }[];
   emailedAt: string | null;
+  /** "status": a "still watching" note, not a briefing. */
+  kind: "briefing" | "status";
+  /** Earlier work shown under "Worth discovering". */
+  discoverIds: string[];
 }
 
 const short = (iso: string) =>
@@ -78,6 +82,7 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
   const { account, developments, topicById, weights, now } = useSignal();
   const [open, setOpen] = useState<string | null>(null);
   const frequency = FREQUENCY_LABEL[account.digestFrequency];
+  const smart = account.digestFrequency === "smart";
 
   const byId = useMemo(() => {
     const map = new Map(items.map((i) => [i.publication.id, i]));
@@ -87,8 +92,10 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
     };
   }, [items, topicById, weights]);
 
+  // Status notes are not briefings: the current period runs from the last real one.
   const since =
-    digests[0]?.periodEnd ?? new Date(now - (PERIOD_MS[account.digestFrequency] ?? 7 * 86_400_000)).toISOString();
+    digests.find((d) => d.kind === "briefing")?.periodEnd ??
+    new Date(now - (PERIOD_MS[account.digestFrequency] ?? 7 * 86_400_000)).toISOString();
   const soFar = developments.filter((d) => d.evaluatedAt >= since && d.freshness !== "earlier");
   const topicCount = new Set(soFar.map((d) => d.topicId)).size;
 
@@ -110,16 +117,22 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
       <div className="mt-7 max-w-4xl space-y-8">
         <section>
           <div className="rounded-3xl border border-line bg-gradient-to-br from-accent-soft to-sea-soft/60 px-6 py-5">
-            <p className="eyebrow text-[10.5px] font-semibold text-accent">Your current briefing · since {short(since)}</p>
+            <p className="eyebrow text-[10.5px] font-semibold text-accent">
+              {smart ? "Waiting for your next briefing" : "Your current briefing"} · since {short(since)}
+            </p>
             <h2 className="mt-1 font-display text-[22px] font-semibold text-ink">
               {soFar.length
                 ? `${soFar.length} new paper${soFar.length === 1 ? "" : "s"} across ${topicCount} topic${topicCount === 1 ? "" : "s"}`
                 : "A quiet stretch so far"}
             </h2>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
-              {soFar.length
-                ? "Ordered by how directly each paper bears on your research and how significant it is."
-                : "Nothing new has cleared the bar for your topics since the last briefing. PaperPuffin will keep looking every morning."}
+              {smart
+                ? soFar.length
+                  ? "PaperPuffin emails these once a few have built up, or straight away for one worth reading first. You can read them here now."
+                  : "Nothing new has cleared the bar since your last briefing. That is normal for focused topics: PaperPuffin checks every day and writes when there is something worth your time."
+                : soFar.length
+                  ? "Ordered by how directly each paper bears on your research and how significant it is."
+                  : "Nothing new has cleared the bar for your topics since the last briefing. PaperPuffin will keep looking every morning."}
             </p>
           </div>
           {soFar.length > 0 && (
@@ -142,8 +155,10 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
                 }
                 body={
                   account.digestFrequency === "off" || account.digestFrequency === "important_only"
-                    ? "Turn on a weekly or daily briefing in My Research to get a regular summary."
-                    : "It's put together after the next scheduled search."
+                    ? "Turn on briefings in My Research to get a summary by email."
+                    : smart
+                      ? "It goes out when a few papers worth reading have built up, or sooner for one you should read first. Until then, everything PaperPuffin finds is on your Home page."
+                      : "It's put together after the next scheduled search."
                 }
               />
             </div>
@@ -151,7 +166,19 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
             <ul className="mt-3 space-y-2">
               {digests.map((d) => {
                 const expanded = open === d.id;
-                const entries = d.publicationIds.map(byId).filter((x) => x !== null);
+                const discoverIds = new Set(d.discoverIds);
+                const all = d.publicationIds.map(byId).filter((x) => x !== null);
+                const entries = all.filter((x) => !discoverIds.has(x.publication.id));
+                const discover = all.filter((x) => discoverIds.has(x.publication.id));
+                if (d.kind === "status") {
+                  return (
+                    <li key={d.id} className="rounded-2xl border border-dashed border-line px-5 py-3 text-[12.5px] text-ink-muted">
+                      <strong className="font-medium text-ink">Monitoring update</strong> · {short(d.periodEnd)} · nothing new
+                      cleared the bar since {short(d.periodStart)}; PaperPuffin kept checking every day.
+                      {d.emailedAt ? " Emailed." : ""}
+                    </li>
+                  );
+                }
                 return (
                   <li key={d.id} className="rounded-2xl border border-line bg-surface">
                     <button
@@ -184,9 +211,22 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
                           </ul>
                         )}
                         {entries.length > 0 && <Prioritised items={entries} />}
-                        {entries.length < d.publicationIds.length && (
+                        {discover.length > 0 && (
+                          <div>
+                            <h3 className="text-[14px] font-semibold text-ink">Worth discovering</h3>
+                            <p className="text-[12px] text-ink-faint">
+                              Published earlier, not new: relevant to your project and not yet shown to you.
+                            </p>
+                            <ul className="mt-1 divide-y divide-line">
+                              {discover.map((x) => (
+                                <PaperRow key={x.publication.id} item={x} />
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {all.length < d.publicationIds.length && (
                           <p className="text-[11.5px] text-ink-faint">
-                            {d.publicationIds.length - entries.length} paper(s) are no longer available (their topic was deleted).
+                            {d.publicationIds.length - all.length} paper(s) are no longer available (their topic was deleted).
                           </p>
                         )}
                         <p className="text-[11.5px] text-ink-faint">

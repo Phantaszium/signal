@@ -179,7 +179,11 @@ export interface MonitoringTopic {
  * How often the user gets a digest of developments. "important_only" sends no
  * periodic digest, only alerts for high-priority developments.
  */
-export type DigestFrequency = "daily" | "weekly" | "monthly" | "important_only" | "off";
+/**
+ * "smart": content-triggered. Monitoring runs daily; a briefing is sent when
+ * enough worth reading has built up (see lib/digests/plan.ts SMART_RULES).
+ */
+export type DigestFrequency = "smart" | "daily" | "weekly" | "monthly" | "important_only" | "off";
 
 /** How much a development changes what is known, independent of relevance. */
 export type Significance = "major" | "moderate" | "minor";

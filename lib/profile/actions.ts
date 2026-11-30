@@ -46,7 +46,7 @@ const onboardingSchema = z.object({
     diseases: terms,
     techniques: terms,
   }),
-  digestFrequency: z.enum(["daily", "weekly", "off"]),
+  digestFrequency: z.enum(["smart", "daily", "weekly", "off"]),
 });
 
 type Result<T = undefined> = { ok: true; value: T } | { ok: false; error: string };

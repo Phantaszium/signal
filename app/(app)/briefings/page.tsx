@@ -22,6 +22,8 @@ export default async function BriefingsPage() {
         highPriority: d.summary.highPriority,
         topics: d.summary.topics,
         emailedAt: d.emailedAt,
+        kind: d.summary.kind ?? "briefing",
+        discoverIds: d.summary.discoverIds ?? [],
       }))}
     />
   );

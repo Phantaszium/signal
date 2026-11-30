@@ -82,7 +82,10 @@ export async function sendDigestEmail(
   digest: DigestRecord,
   entries: DigestEntry[],
   topicNames: Map<string, string>,
+  /** Earlier work for "Worth discovering"; content-triggered briefings only. */
+  discover: DigestEntry[] = [],
 ): Promise<boolean> {
+  if (digest.frequency === "smart") return sendSmartBriefing(account, digest, entries, topicNames, discover);
   const site = env.siteUrl();
   const period = `${day(digest.periodStart)} – ${day(digest.periodEnd)}`;
   const label = FREQUENCY_LABEL[digest.frequency].label;
@@ -118,6 +121,65 @@ export async function sendDigestEmail(
       : `Your ${label.toLowerCase()}: a quiet period`;
 
   return send(account.email, subject, shell(`Your ${label.toLowerCase()}`, intro, body, site));
+}
+
+const sectionRow = (title: string, note?: string) =>
+  `<tr><td style="padding-top:22px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#5a6577">${escapeHtml(title)}</td></tr>${
+    note ? `<tr><td style="padding-top:2px;font-size:12px;color:#8b95a5">${escapeHtml(note)}</td></tr>` : ""
+  }`;
+
+/**
+ * A content-triggered briefing. Only sections with content appear: new
+ * developments first; earlier work under "Worth discovering", labelled as
+ * not new. Never sent empty (smartDecision guarantees findings).
+ */
+async function sendSmartBriefing(
+  account: Account,
+  digest: DigestRecord,
+  entries: DigestEntry[],
+  topicNames: Map<string, string>,
+  discover: DigestEntry[],
+): Promise<boolean> {
+  const site = env.siteUrl();
+  const high = entries.filter((e) => e.highPriority).length;
+  const n = entries.length;
+  const intro = `${n} new paper${n === 1 ? "" : "s"} for your research since ${day(digest.periodStart)}${
+    high ? `, <strong style="color:${HIGH}">${high} worth reading first</strong>` : ""
+  }. PaperPuffin checks every day and writes when there is something worth your time.`;
+  const body = `
+    ${sectionRow("New developments")}
+    ${entries.map((e) => entryHtml(e, topicNames.get(e.topicId) ?? "Topic", site)).join("")}
+    ${
+      discover.length
+        ? `${sectionRow("Worth discovering", "Published earlier, not new: relevant to your project and not yet shown to you.")}${discover
+            .map((e) => entryHtml(e, topicNames.get(e.topicId) ?? "Topic", site))
+            .join("")}`
+        : ""
+    }`;
+  const subject = high
+    ? `Worth reading first: ${entries.find((e) => e.highPriority)!.item.publication.title.slice(0, 80)}${n > 1 ? ` (+${n - 1} more)` : ""}`
+    : `${n} new paper${n === 1 ? "" : "s"} for your research`;
+  return send(account.email, subject, shell("New for your research", intro, body, site));
+}
+
+/**
+ * A short "still watching" note after a long quiet stretch. Deliberately not
+ * a briefing: no findings, just each topic's monitoring status.
+ */
+export async function sendStatusEmail(account: Account, digest: DigestRecord): Promise<boolean> {
+  const site = env.siteUrl();
+  const rows = digest.summary.topics
+    .map(
+      (t) =>
+        `<tr><td style="padding:4px 0;font-size:12.5px;color:#5a6577"><strong style="color:#0f172a">${escapeHtml(t.name)}</strong> · ${escapeHtml(t.headline)}</td></tr>`,
+    )
+    .join("");
+  const intro = `Nothing new has cleared the bar for your topics since ${day(digest.periodStart)}. That is common for focused research questions. PaperPuffin is still checking every day and will write as soon as something is worth your time.`;
+  return send(
+    account.email,
+    "PaperPuffin is still watching your topics",
+    shell("Still watching", intro, rows ? `${sectionRow("Monitoring status")}${rows}` : "", site),
+  );
 }
 
 /** Email an alert for high-priority developments. Returns false when email is not configured. */

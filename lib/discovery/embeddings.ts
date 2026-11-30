@@ -6,7 +6,7 @@ import type { Publication } from "@/lib/types";
 /**
  * Text embeddings for semantic ranking.
  *
- * Provider: Voyage AI (voyage-3.5-lite, 512 dimensions). Chosen because it
+ * Provider: Voyage AI (voyage-4-lite, 512 dimensions). Chosen because it
  * is strong on scientific and biomedical retrieval for its price ($0.02 per
  * million tokens, first 200M tokens free), needs no infrastructure, and is
  * fast enough to embed a run's few hundred records in one or two calls. See
@@ -21,7 +21,7 @@ import type { Publication } from "@/lib/types";
  * returns null and ranking falls back to lexical similarity.
  */
 
-export const EMBEDDING_MODEL = process.env.SIGNAL_EMBEDDING_MODEL || "voyage-3.5-lite";
+export const EMBEDDING_MODEL = process.env.SIGNAL_EMBEDDING_MODEL || "voyage-4-lite";
 const DIMENSIONS = 512;
 const API = "https://api.voyageai.com/v1/embeddings";
 /** Voyage accepts up to 1000 inputs per request; smaller batches keep each call quick. */

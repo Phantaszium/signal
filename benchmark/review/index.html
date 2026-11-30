@@ -1,0 +1,250 @@
+<title>PaperPuffin Relevance Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column — profile card, then the paper, then a sticky grading bar. */
+:root {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --ink: #1b2420;
+  --muted: #5b6862;
+  --line: #dfe4e0;
+  --accent: #2f6b5a;
+  --accent-soft: #e3efea;
+  --warn: #9a5b12;
+  --g0: #8a8f8c; --g1: #a07c3b; --g2: #3d7f6b; --g3: #1f5c8a;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121715; --surface: #1a211e; --ink: #e4ebe7; --muted: #9aa8a1; --line: #2c3632;
+    --accent: #7cc2ab; --accent-soft: #20332c; --warn: #e0a660;
+    --g0: #8f9692; --g1: #d0a85e; --g2: #6fbfa5; --g3: #79b4e3;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121715; --surface: #1a211e; --ink: #e4ebe7; --muted: #9aa8a1; --line: #2c3632;
+  --accent: #7cc2ab; --accent-soft: #20332c; --warn: #e0a660;
+  --g0: #8f9692; --g1: #d0a85e; --g2: #6fbfa5; --g3: #79b4e3;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 0;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0; text-wrap: balance; }
+.progress { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.intro { color: var(--muted); font-size: 14px; margin: 0; max-width: 65ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.profile h2 { font-family: var(--font-display); font-size: 18px; margin: 0 0 6px; font-weight: 600; }
+.profile p { margin: 0; color: var(--ink); font-size: 14px; }
+.profile details { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.profile summary { cursor: pointer; color: var(--accent); }
+.paper h3 { font-family: var(--font-display); font-size: 21px; line-height: 1.3; margin: 0 0 8px; font-weight: 600; text-wrap: balance; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+.meta a { color: var(--accent); }
+.abstract { font-size: 15px; max-width: 68ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.grade-panel { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; }
+.grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.grade { font: inherit; text-align: left; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 10px; cursor: pointer; min-width: 0; }
+.grade b { display: block; font-family: var(--font-mono); font-size: 15px; }
+.grade span { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; }
+.grade[data-g="0"] b { color: var(--g0); } .grade[data-g="1"] b { color: var(--g1); }
+.grade[data-g="2"] b { color: var(--g2); } .grade[data-g="3"] b { color: var(--g3); }
+.grade[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.grade:focus-visible, .nav button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.row input[type=text] { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.check { font-size: 13px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.nav { display: flex; gap: 8px; margin-left: auto; }
+.nav button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.nav button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.nav button:disabled { opacity: .45; cursor: default; }
+.status { font-size: 12.5px; color: var(--muted); min-height: 1.2em; }
+.status.warn { color: var(--warn); }
+.keys { font-size: 12px; color: var(--muted); }
+kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; background: var(--surface); }
+.done { text-align: center; padding: 28px 18px; }
+.done h3 { font-family: var(--font-display); font-size: 22px; margin: 0 0 6px; }
+@media (max-width: 560px) { .grades { grid-template-columns: repeat(2, minmax(0, 1fr)); } h1 { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Relevance review</h1>
+    <span class="progress" id="progress">Loading papers…</span>
+  </header>
+  <div class="bar" aria-hidden="true"><div id="barfill"></div></div>
+  <p class="intro">Grade each paper for the student described in the profile, as if you were deciding whether it belongs in their briefing. Judge the science, not shared keywords. You only see the title and abstract, as the AI did. Labels save as you go.</p>
+
+  <section class="card profile" id="profile" aria-live="polite">
+    <p class="label">Research profile</p>
+    <h2 id="p-name">Loading…</h2>
+    <p id="p-desc"></p>
+    <details id="p-more"><summary>Search terms</summary><p id="p-terms"></p></details>
+  </section>
+
+  <article class="card paper" id="paper">
+    <p class="label" id="paper-label">Paper</p>
+    <h3 id="title">The review set is loading.</h3>
+    <div class="meta" id="meta"></div>
+    <div class="abstract" id="abstract"></div>
+  </article>
+
+  <section class="card done" id="done" hidden>
+    <h3>All papers graded</h3>
+    <p class="intro" style="margin:0 auto">Your labels are saved. Tell Claude in the chat that the review is complete, and it will compare them with the AI's labels. You can still go back and change any grade.</p>
+  </section>
+
+  <div class="grade-panel">
+    <div class="grades" role="group" aria-label="Relevance grade">
+      <button class="grade" data-g="3" id="g3" aria-pressed="false"><b>3</b><span>Highly relevant: bears directly on their question, a core mechanism or a method they use</span></button>
+      <button class="grade" data-g="2" id="g2" aria-pressed="false"><b>2</b><span>Relevant: a clear mechanistic, methodological or translational link</span></button>
+      <button class="grade" data-g="1" id="g1" aria-pressed="false"><b>1</b><span>Adjacent: same broad area, background at most</span></button>
+      <button class="grade" data-g="0" id="g0" aria-pressed="false"><b>0</b><span>Not relevant: shares words, not substance</span></button>
+    </div>
+    <div class="row">
+      <input type="text" id="note" placeholder="Optional note (why, or what the AI might get wrong)" aria-label="Note">
+      <label class="check"><input type="checkbox" id="unsure"> Unsure</label>
+      <div class="nav">
+        <button id="prev">Back</button>
+        <button id="next" class="primary">Next</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="status" id="status"></span>
+      <span class="keys" style="margin-left:auto">Keys: <kbd>0</kbd>–<kbd>3</kbd> grade · <kbd>←</kbd> <kbd>→</kbd> move</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let items = [];
+  let profiles = {};
+  let labels = {};
+  let index = 0;
+  let db = null;
+  let saving = Promise.resolve();
+
+  const setStatus = (text, warn) => { $("status").textContent = text; $("status").className = "status" + (warn ? " warn" : ""); };
+
+  function firstUnlabelled() {
+    const i = items.findIndex((it) => !labels[it.id]);
+    return i === -1 ? items.length - 1 : i;
+  }
+
+  function render() {
+    const done = items.filter((it) => labels[it.id]).length;
+    $("progress").textContent = `${done} of ${items.length} graded`;
+    $("barfill").style.width = items.length ? `${(100 * done) / items.length}%` : "0";
+    $("done").hidden = !(items.length && done === items.length);
+    const it = items[index];
+    if (!it) return;
+    const p = profiles[it.profile] || {};
+    $("p-name").textContent = p.name || it.profile;
+    $("p-desc").textContent = p.description || "";
+    $("p-terms").textContent = p.terms || "";
+    $("p-more").hidden = !p.terms;
+    $("paper-label").textContent = `Paper ${index + 1} of ${items.length}`;
+    $("title").textContent = it.title;
+    const meta = $("meta");
+    meta.replaceChildren();
+    for (const text of [it.kind, it.source, it.date].filter(Boolean)) {
+      const s = document.createElement("span"); s.textContent = text; meta.append(s);
+    }
+    if (it.url && /^https:\/\//.test(it.url)) {
+      const a = document.createElement("a"); a.href = it.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Open source record";
+      meta.append(a);
+    }
+    $("abstract").textContent = it.abstract || "(No abstract available.)";
+    const l = labels[it.id];
+    for (const g of [0, 1, 2, 3]) $("g" + g).setAttribute("aria-pressed", String(l?.grade === g));
+    $("note").value = l?.note || "";
+    $("unsure").checked = Boolean(l?.unsure);
+    $("prev").disabled = index === 0;
+    $("next").disabled = index >= items.length - 1;
+  }
+
+  function save(id, patch) {
+    const before = labels[id] || {};
+    const next = { ...before, ...patch, updatedAt: new Date().toISOString() };
+    if (typeof next.grade !== "number") { labels[id] = next; return; }
+    labels[id] = next;
+    if (!db) { setStatus("Not saved: the label store is unavailable in this view. Open the page on claude.ai while signed in.", true); return; }
+    // One write at a time per document.
+    saving = saving.then(() => db.collection("labels").doc(id).set({ grade: next.grade, note: next.note || "", unsure: Boolean(next.unsure), updatedAt: next.updatedAt }))
+      .then(() => setStatus("Saved."))
+      .catch((e) => setStatus(`Not saved (${e && e.code ? e.code : "error"}). Try again; your grade is still selected.`, true));
+  }
+
+  function grade(g) {
+    const it = items[index];
+    if (!it) return;
+    save(it.id, { grade: g, note: $("note").value.trim(), unsure: $("unsure").checked });
+    render();
+    if (index < items.length - 1) setTimeout(() => { index = firstUnlabelledAfter(index); render(); window.scrollTo({ top: 0 }); }, 160);
+  }
+  function firstUnlabelledAfter(i) {
+    for (let j = i + 1; j < items.length; j++) if (!labels[items[j].id]) return j;
+    return Math.min(i + 1, items.length - 1);
+  }
+  function move(d) {
+    const ni = Math.max(0, Math.min(items.length - 1, index + d));
+    if (ni !== index) { index = ni; render(); window.scrollTo({ top: 0 }); }
+  }
+
+  for (const g of [0, 1, 2, 3]) $("g" + g).addEventListener("click", () => grade(g));
+  $("prev").addEventListener("click", () => move(-1));
+  $("next").addEventListener("click", () => move(1));
+  let noteTimer = null;
+  $("note").addEventListener("input", () => {
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => { const it = items[index]; if (it && labels[it.id]) save(it.id, { note: $("note").value.trim() }); }, 700);
+  });
+  $("unsure").addEventListener("change", () => { const it = items[index]; if (it && labels[it.id]) save(it.id, { unsure: $("unsure").checked }); });
+  document.addEventListener("keydown", (e) => {
+    if (e.target instanceof HTMLInputElement && e.target.type === "text") return;
+    if (["0", "1", "2", "3"].includes(e.key)) { e.preventDefault(); grade(Number(e.key)); }
+    else if (e.key === "ArrowRight") move(1);
+    else if (e.key === "ArrowLeft") move(-1);
+  });
+
+  async function start() {
+    try {
+      const res = await fetch("items.json");
+      const data = await res.json();
+      items = data.items; profiles = data.profiles;
+    } catch {
+      $("title").textContent = "The review set could not be loaded. Reload the page to try again.";
+      return;
+    }
+    index = 0;
+    render();
+    try { db = await (window.claude?.use ? window.claude.use("db") : null); } catch { db = null; }
+    if (!db) { setStatus("The label store is unavailable in this view, so grades will not be saved. Open the page on claude.ai while signed in.", true); return; }
+    const timer = setTimeout(() => setStatus("Saved labels can't be reached yet. You can keep grading; it will retry.", true), 10000);
+    db.collection("labels").onSnapshot((snap) => {
+      if (!snap.metadata || !snap.metadata.fromCache) clearTimeout(timer);
+      const first = Object.keys(labels).length === 0;
+      for (const d of snap.docs) labels[d.id] = { ...labels[d.id], ...d.data() };
+      if (first) index = firstUnlabelled();
+      render();
+    }, (e) => { clearTimeout(timer); setStatus(`Saved labels could not be loaded (${e.code}).`, true); });
+  }
+  start();
+})();
+</script>

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import { suggestSearchTerms, type SuggestedTerms } from "@/lib/ai/student";
+import { track } from "@/lib/analytics";
 import { requireAccount } from "@/lib/auth/session";
 import { getAccount, updateAccount } from "@/lib/db/accounts";
 import { createTopic, listTopics } from "@/lib/db/topics";
@@ -83,6 +84,13 @@ export async function completeOnboardingAction(input: unknown): Promise<Result> 
       ...(looksClinical(profile) ? (["clinicaltrials", "regulatory"] as const) : []),
     ];
     const topicId = await createTopic(account.id, { profile, sensitivity: "balanced", sources, active: true });
+    await track(account.id, "onboarding_completed", {
+      academicLevel: student.academicLevel ?? null,
+      foundationalPapers: student.foundationalPapers.length,
+      hasProjectDescription: Boolean(student.projectDescription.trim()),
+      frequency: digestFrequency,
+      clinical: sources.includes("clinicaltrials"),
+    });
     // The first 90-day look-back runs after the response, so onboarding is
     // not kept waiting. Approved accounts only: unapproved ones cost nothing.
     if (account.approved) {

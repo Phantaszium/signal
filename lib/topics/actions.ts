@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
+import { track } from "@/lib/analytics";
 import { requireAccount } from "@/lib/auth/session";
 import { strategyIsCurrent } from "@/lib/discovery/angles";
 import { runInitialCheck } from "@/lib/monitoring/run";
@@ -77,6 +78,7 @@ export async function saveTopicAction(id: string | null, input: unknown): Promis
   // The sources are what the student chose in the form (its defaults are
   // set there); they are never overridden here.
   const created = await createTopic(account.id, parsed.data);
+  await track(account.id, "topic_created", { sources: parsed.data.sources.length, topics: existing.length + 1 });
   // After the response: the first 90-day look-back (approved accounts), which
   // also writes the search angles; otherwise just the angles.
   after(async () => {

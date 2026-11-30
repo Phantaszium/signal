@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { FormState } from "@/app/(auth)/actions";
 import { requireAdmin } from "@/lib/auth/session";
-import { inviteEmail, removeInvite, updateAccount } from "@/lib/db/accounts";
+import { getAccount, inviteEmail, removeInvite, updateAccount } from "@/lib/db/accounts";
 
 export async function inviteAction(_prev: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
@@ -26,5 +26,16 @@ export async function removeInviteAction(email: string): Promise<void> {
 export async function setApprovedAction(userId: string, approved: boolean): Promise<void> {
   await requireAdmin();
   await updateAccount(z.string().uuid().parse(userId), { approved: Boolean(approved) });
+  revalidatePath("/admin");
+}
+
+/** Put an account in a pilot cohort (A monitoring, B + reading plans, C + assistant). Keeps other flags. */
+export async function setCohortAction(userId: string, cohort: string): Promise<void> {
+  await requireAdmin();
+  const id = z.string().uuid().parse(userId);
+  const parsed = z.enum(["A", "B", "C"]).parse(cohort);
+  const account = await getAccount(id);
+  if (!account) return;
+  await updateAccount(id, { flags: { ...account.flags, cohort: parsed } });
   revalidatePath("/admin");
 }

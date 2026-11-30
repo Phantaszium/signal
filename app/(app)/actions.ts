@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { track, trackVisit } from "@/lib/analytics";
 import { requireReadyAccount } from "@/lib/auth/session";
 import { DIGEST_FREQUENCIES, updateAccount } from "@/lib/db/accounts";
 import {
@@ -63,7 +64,22 @@ export async function recordFeedbackAction(
         })
       : Promise.resolve(),
   ]);
+  await track(account.id, parsedAction === "save" ? "paper_saved" : "paper_feedback", {
+    action: parsedAction,
+    // Whether PaperPuffin recommended it, and how relevant it judged it:
+    // lets the pilot measure whether recommendations were useful.
+    recommended: Boolean(item),
+    relevance: item?.assessment.relevance.score ?? null,
+    saved,
+    dismissed,
+  });
   return { weights, saved, dismissed };
+}
+
+/** A visit to the app, recorded at most once per day (pilot retention). */
+export async function trackVisitAction(): Promise<void> {
+  const account = await requireReadyAccount();
+  await trackVisit(account.id);
 }
 
 const digestSchema = z.object({

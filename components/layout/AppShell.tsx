@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { trackVisitAction } from "@/app/(app)/actions";
 import { Logo } from "@/components/brand/Puffin";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Icon } from "@/components/ui/Icon";
@@ -10,6 +12,10 @@ import { cx } from "@/components/ui/primitives";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // One visit event per day at most (deduplicated on the server).
+  useEffect(() => {
+    trackVisitAction().catch(() => {});
+  }, []);
 
   return (
     <div className="min-h-screen">

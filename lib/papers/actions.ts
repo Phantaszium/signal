@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { evaluateNow } from "@/lib/ai/evaluate";
 import { generateGuide } from "@/lib/ai/student";
+import { track } from "@/lib/analytics";
 import { requireReadyAccount } from "@/lib/auth/session";
 import { listTopics } from "@/lib/db/topics";
 import {
@@ -43,11 +44,13 @@ export interface SearchPage {
 
 /** Live search of PubMed, PubMed Central and preprints via Europe PMC. */
 export async function searchAction(input: unknown): Promise<Result<SearchPage>> {
-  await requireReadyAccount();
+  const account = await requireReadyAccount();
   const parsed = searchSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Enter something to search for." };
   const { query, cursor, ...filters } = parsed.data;
   const result = await searchLiterature(query, filters, { cursor });
+  // The query text is never recorded: only that a search happened.
+  if (!cursor) await track(account.id, "search", { ok: result.ok, results: result.ok ? result.total : null });
   if (!result.ok) return { ok: false, error: result.reason };
   return { ok: true, value: { hits: result.hits, total: result.total, nextCursor: result.nextCursor } };
 }
@@ -97,6 +100,7 @@ export async function toggleSaveAction(input: unknown, saved: boolean): Promise<
     saved,
     ...(saved ? { readingStatus: "to_read" as const } : {}),
   });
+  await track(account.id, "paper_saved", { saved, from: "library", kind: pub.kind ?? pub.type });
   revalidatePath("/", "layout");
   return { ok: true, value: { saved } };
 }
@@ -127,6 +131,12 @@ export async function markViewedAction(publicationId: string): Promise<void> {
   const [pub] = await publicationsByIds([String(publicationId)]);
   if (!pub) return;
   await setItemState(account.id, pub.id, { viewedAt: new Date().toISOString() });
+  const [item] = await itemsByIds(account.id, [pub.id]);
+  await track(account.id, "paper_opened", {
+    kind: pub.kind ?? pub.type,
+    recommended: Boolean(item),
+    discovery: item?.discovery ?? null,
+  });
 }
 
 // ------------------------------------------------------- AI explanations
@@ -157,6 +167,7 @@ export async function explainPaperAction(input: unknown): Promise<Result<{ id: s
   if (!topics.length) return { ok: false, error: "Follow at least one research topic first." };
 
   const outcome = await evaluateNow(topics, pub, account.student, { workflow: "explain", userId: account.id });
+  await track(account.id, "explain_requested", { ok: outcome.ok, relevance: outcome.ok ? outcome.assessment.relevance.score : null });
   if (!outcome.ok) {
     return {
       ok: false,
@@ -182,6 +193,7 @@ export async function generateGuideAction(
   const [item] = await itemsByIds(account.id, [String(publicationId)]);
   if (!item) return { ok: false, error: "Ask PaperPuffin to explain this paper first." };
   const cached = item.assessment.guides?.[parsedLevel.data];
+  await track(account.id, "guide_requested", { level: parsedLevel.data, cached: Boolean(cached) });
   if (cached) return { ok: true, value: cached };
 
   const topics = (await listTopics(account.id)).filter((t) => t.active);

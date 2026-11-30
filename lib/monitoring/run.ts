@@ -14,6 +14,7 @@ import {
   recordUsage,
   type AiErrorKind,
 } from "@/lib/ai/usage";
+import { track } from "@/lib/analytics";
 import { env } from "@/lib/env";
 import {
   claimDigestPeriod,
@@ -737,6 +738,7 @@ export async function startManual(account: Account): Promise<StartResult> {
     return { ok: false, reason: "cooldown", retryAt: new Date(retryAt).toISOString() };
   }
   const runId = await createRun({ userId: account.id, mode: "manual" });
+  await track(account.id, "check_started", { topics: active.length });
   return { ok: true, runId };
 }
 
@@ -1317,6 +1319,7 @@ async function buildSmartDigest(account: Account, topicsList: MonitoringTopic[],
     const ok = await sendStatusEmail(account, digest);
     if (ok) await markDigestEmailed(digest.id);
     log("status-note", { user: account.id, emailed: ok });
+    await track(account.id, "status_note_sent", { emailed: ok });
     return { built: 1, emailed: ok ? 1 : 0 };
   }
 
@@ -1342,6 +1345,14 @@ async function buildSmartDigest(account: Account, topicsList: MonitoringTopic[],
     const ok = await sendDigestEmail(account, digest, decision.entries, names, decision.discover);
     if (ok) await markDigestEmailed(digest.id);
     log("smart-briefing", { user: account.id, trigger: decision.reason, entries: decision.entries.length, discover: decision.discover.length, emailed: ok });
+    await track(account.id, "briefing_sent", {
+      mode: "smart",
+      trigger: decision.reason,
+      entries: decision.entries.length,
+      highPriority: decision.entries.filter((e) => e.highPriority).length,
+      discover: decision.discover.length,
+      emailed: ok,
+    });
     return { built: 1, emailed: ok ? 1 : 0 };
   } catch (error) {
     console.error(`[paperpuffin:digest] smart briefing failed for account ${account.id}`, error);
@@ -1404,6 +1415,11 @@ async function buildDueDigests(): Promise<{ built: number; emailed: number }> {
       });
       stored = true;
       built += 1;
+      await track(account.id, "briefing_sent", {
+        mode: account.digestFrequency,
+        entries: entries.length,
+        highPriority: entries.filter((e) => e.highPriority).length,
+      });
       const names = new Map(topicsList.map((t) => [t.id, t.profile.program]));
       if (await sendDigestEmail(account, digest, entries, names)) {
         await markDigestEmailed(digest.id);

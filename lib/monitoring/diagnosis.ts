@@ -35,6 +35,25 @@ export interface TopicDiagnosis {
   detail: string | null;
   failedSources: string[];
   partialSources: string[];
+  /** For a quiet topic, the change to its terms most likely to help. */
+  fix?: TermFix;
+}
+
+/**
+ * "narrow": the terms matched hundreds of records and none was relevant, so
+ * some terms are too general. "broaden": the terms found nothing at all.
+ */
+export type TermFix = "narrow" | "broaden" | null;
+
+/** Hundreds of term matches and nothing relevant: the terms are doing the damage, not the field being quiet. */
+export function looksTooBroad(check: TopicCheck): boolean {
+  return (check.developments ?? 0) === 0 && check.matched >= 100 && (check.assessed ?? 0) >= 10;
+}
+
+export function termFix(check: TopicCheck): TermFix {
+  if (looksTooBroad(check)) return "narrow";
+  if (check.matched === 0) return "broaden";
+  return null;
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
@@ -65,9 +84,7 @@ function quietReason(check: TopicCheck): string {
     ? ` ${plural(check.deferred, "lower-ranked match", "lower-ranked matches")} ${check.deferred === 1 ? "was" : "were"} over this check's assessment limit.`
     : "";
   const base = `${plural(assessed, "candidate")} assessed; none was relevant enough to recommend.${deferred}`;
-  // Hundreds of term matches and nothing relevant: the terms are doing the
-  // damage, not the field being quiet.
-  if (check.matched >= 100 && assessed >= 10) {
+  if (looksTooBroad(check)) {
     return `${base} ${plural(check.matched, "record")} matched this topic's terms, which usually means some terms are too general. Remove the broadest ones or switch the topic to Strict.`;
   }
   return base;
@@ -159,5 +176,6 @@ export function diagnoseTopic(check: TopicCheck, runStatus: RunStatus): TopicDia
     state: "quiet",
     headline: "No new papers worth recommending",
     detail: quietReason(check),
+    fix: termFix(check),
   };
 }

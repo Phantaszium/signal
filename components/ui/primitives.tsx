@@ -196,7 +196,7 @@ export function Button({
 }: {
   children: React.ReactNode;
   onClick?: () => void;
-  variant?: "primary" | "secondary" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "highlight" | "ghost" | "danger";
   size?: "sm" | "md";
   active?: boolean;
   type?: "button" | "submit";
@@ -212,6 +212,9 @@ export function Button({
     secondary: active
       ? "border-accent/40 bg-accent-soft text-accent"
       : "border-line-strong bg-white text-ink-muted hover:border-ink-faint hover:text-ink",
+    /** The one bright call to action on a screen: a puffin-beak outline. */
+    highlight:
+      "border-beak bg-white font-semibold text-high shadow-[0_0_0_3px_var(--high-soft)] hover:border-high hover:bg-high-soft",
     ghost: "border-transparent bg-transparent text-ink-muted hover:text-ink",
     danger: active
       ? "border-negative/30 bg-[#fdf1ee] text-negative"

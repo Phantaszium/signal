@@ -28,6 +28,29 @@ function check(overrides: Partial<TopicCheck> = {}): TopicCheck {
 }
 
 describe("diagnoseTopic", () => {
+  it("suggests narrowing a quiet topic whose terms matched hundreds of records", () => {
+    const d = diagnoseTopic(
+      check({ sources: { pubmed: ok(264, 155) }, fetched: 264, matched: 155, queued: 27, assessed: 27, deferred: 128 }),
+      "complete",
+    );
+    expect(d.state).toBe("quiet");
+    expect(d.fix).toBe("narrow");
+    expect(d.detail).toContain("too general");
+  });
+
+  it("suggests broadening a quiet topic whose terms found nothing", () => {
+    const d = diagnoseTopic(check(), "complete");
+    expect(d.fix).toBe("broaden");
+  });
+
+  it("suggests no term change for a quiet topic with a handful of matches", () => {
+    const d = diagnoseTopic(
+      check({ sources: { pubmed: ok(12, 6) }, fetched: 12, matched: 6, queued: 6, assessed: 6 }),
+      "complete",
+    );
+    expect(d.fix).toBeNull();
+  });
+
   it("never calls a topic quiet when every source failed", () => {
     const d = diagnoseTopic(check({ sources: { pubmed: failed, clinicaltrials: failed } }), "complete");
     expect(d.state).toBe("failed");

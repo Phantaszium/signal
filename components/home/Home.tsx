@@ -35,9 +35,19 @@ const EMPTY = {
   },
   quiet: {
     title: "A quiet couple of weeks",
-    body: "PaperPuffin searched your topics and nothing new cleared the bar. It won't pad your feed with weak matches. Try Discover to search the literature yourself, or broaden a topic in My Research.",
+    body: "PaperPuffin searched your topics and nothing new cleared the bar. It won't pad your feed with weak matches. The reasons are below.",
     mood: "sleepy",
   },
+  offTarget: {
+    title: "Lots of matches, none on target",
+    body: "PaperPuffin read the top matches for your topics and none was close enough to recommend. That usually means a search term is too general, not that nothing relevant was published.",
+    mood: "curious",
+  },
+} as const;
+
+const FIX_LINK = {
+  narrow: "Narrow the search terms →",
+  broaden: "Broaden the search terms →",
 } as const;
 
 export function Home() {
@@ -49,7 +59,8 @@ export function Home() {
     .sort(byPriority)
     .slice(0, RECOMMENDED_MAX);
 
-  const states = activeTopics.map((t) => topicStatus(t.id, runs).diagnosis?.state ?? null);
+  const statuses = activeTopics.map((t) => ({ topic: t, diagnosis: topicStatus(t.id, runs).diagnosis }));
+  const states = statuses.map((s) => s.diagnosis?.state ?? null);
   const emptyKind =
     states.length === 0 || states.every((s) => s === null)
       ? "never"
@@ -57,7 +68,14 @@ export function Home() {
         ? "pending"
         : states.some((s) => s === "failed" || s === "incomplete")
           ? "problem"
-          : "quiet";
+          : statuses.some((s) => s.diagnosis?.fix === "narrow")
+            ? "offTarget"
+            : "quiet";
+  // Why each topic came back empty, so an empty feed is never a mystery.
+  const reasons =
+    emptyKind === "quiet" || emptyKind === "offTarget" || emptyKind === "problem"
+      ? statuses.filter((s) => s.diagnosis?.detail && s.diagnosis.state !== "developments")
+      : [];
 
   // Continue reading: saved papers not finished, then recently opened ones.
   const byId = new Map(allItems.map((d) => [d.publication.id, d]));
@@ -128,7 +146,29 @@ export function Home() {
             ) : (
               <EmptyState
                 title={EMPTY[emptyKind].title}
-                body={EMPTY[emptyKind].body}
+                body={
+                  <>
+                    <p>{EMPTY[emptyKind].body}</p>
+                    {reasons.length > 0 && (
+                      <ul className="mt-4 space-y-2.5 text-left">
+                        {reasons.map(({ topic, diagnosis }) => (
+                          <li key={topic.id} className="rounded-xl border border-line bg-surface px-4 py-3">
+                            <p className="text-[13px] font-semibold text-ink">{topic.profile.program}</p>
+                            <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-muted">{diagnosis!.detail}</p>
+                            {diagnosis!.fix && (
+                              <Link
+                                href={`/topics/${topic.id}`}
+                                className="mt-1.5 inline-block text-[12.5px] font-semibold text-accent hover:underline"
+                              >
+                                {FIX_LINK[diagnosis!.fix]}
+                              </Link>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                }
                 mood={EMPTY[emptyKind].mood}
                 action={
                   <Link href="/discover" className="text-[13px] font-semibold text-accent hover:underline">

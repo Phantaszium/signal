@@ -87,7 +87,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
     <span class="progress" id="progress">Loading papers…</span>
   </header>
   <div class="bar" aria-hidden="true"><div id="barfill"></div></div>
-  <p class="intro">Grade each paper for the student described in the profile, as if you were deciding whether it belongs in their briefing. Judge the science, not shared keywords. You only see the title and abstract, as the AI did. Labels save as you go.</p>
+  <p class="intro">Grade each paper for the student described in the profile, as if you were deciding whether it belongs in their briefing. Judge the science, not shared keywords. You only see the title and abstract, as the AI did. Labels save as you go. If you can't judge a paper reliably, flag it for expert review instead of guessing; a grade is then optional.</p>
 
   <section class="card profile" id="profile" aria-live="polite">
     <p class="label">Research profile</p>
@@ -104,7 +104,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   </article>
 
   <section class="card done" id="done" hidden>
-    <h3>All papers graded</h3>
+    <h3>All papers done</h3>
     <p class="intro" style="margin:0 auto">Your labels are saved. Tell Claude in the chat that the review is complete, and it will compare them with the AI's labels. You can still go back and change any grade.</p>
   </section>
 
@@ -117,7 +117,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
     </div>
     <div class="row">
       <input type="text" id="note" placeholder="Optional note (why, or what the AI might get wrong)" aria-label="Note">
-      <label class="check"><input type="checkbox" id="unsure"> Unsure</label>
+      <label class="check"><input type="checkbox" id="expert"> Needs expert review</label>
       <div class="nav">
         <button id="prev">Back</button>
         <button id="next" class="primary">Next</button>
@@ -125,7 +125,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
     </div>
     <div class="row">
       <span class="status" id="status"></span>
-      <span class="keys" style="margin-left:auto">Keys: <kbd>0</kbd>–<kbd>3</kbd> grade · <kbd>←</kbd> <kbd>→</kbd> move</span>
+      <span class="keys" style="margin-left:auto">Keys: <kbd>0</kbd>–<kbd>3</kbd> grade · <kbd>←</kbd> <kbd>→</kbd> move · <kbd>E</kbd> expert review</span>
     </div>
   </div>
 </div>
@@ -142,14 +142,18 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
 
   const setStatus = (text, warn) => { $("status").textContent = text; $("status").className = "status" + (warn ? " warn" : ""); };
 
+  // Done means graded, or flagged for expert review.
+  const isDone = (l) => Boolean(l && (typeof l.grade === "number" || l.expert));
+
   function firstUnlabelled() {
-    const i = items.findIndex((it) => !labels[it.id]);
+    const i = items.findIndex((it) => !isDone(labels[it.id]));
     return i === -1 ? items.length - 1 : i;
   }
 
   function render() {
-    const done = items.filter((it) => labels[it.id]).length;
-    $("progress").textContent = `${done} of ${items.length} graded`;
+    const done = items.filter((it) => isDone(labels[it.id])).length;
+    const flagged = items.filter((it) => labels[it.id]?.expert).length;
+    $("progress").textContent = `${done} of ${items.length} done` + (flagged ? ` · ${flagged} for expert review` : "");
     $("barfill").style.width = items.length ? `${(100 * done) / items.length}%` : "0";
     $("done").hidden = !(items.length && done === items.length);
     const it = items[index];
@@ -174,7 +178,7 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
     const l = labels[it.id];
     for (const g of [0, 1, 2, 3]) $("g" + g).setAttribute("aria-pressed", String(l?.grade === g));
     $("note").value = l?.note || "";
-    $("unsure").checked = Boolean(l?.unsure);
+    $("expert").checked = Boolean(l?.expert);
     $("prev").disabled = index === 0;
     $("next").disabled = index >= items.length - 1;
   }
@@ -182,11 +186,12 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   function save(id, patch) {
     const before = labels[id] || {};
     const next = { ...before, ...patch, updatedAt: new Date().toISOString() };
-    if (typeof next.grade !== "number") { labels[id] = next; return; }
     labels[id] = next;
+    // Nothing to store until there is a grade or an expert-review flag (or one is being cleared).
+    if (typeof next.grade !== "number" && !next.expert && !before.expert) return;
     if (!db) { setStatus("Not saved: the label store is unavailable in this view. Open the page on claude.ai while signed in.", true); return; }
     // One write at a time per document.
-    saving = saving.then(() => db.collection("labels").doc(id).set({ grade: next.grade, note: next.note || "", unsure: Boolean(next.unsure), updatedAt: next.updatedAt }))
+    saving = saving.then(() => db.collection("labels").doc(id).set({ grade: typeof next.grade === "number" ? next.grade : null, expert: Boolean(next.expert), note: next.note || "", updatedAt: next.updatedAt }))
       .then(() => setStatus("Saved."))
       .catch((e) => setStatus(`Not saved (${e && e.code ? e.code : "error"}). Try again; your grade is still selected.`, true));
   }
@@ -194,12 +199,12 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   function grade(g) {
     const it = items[index];
     if (!it) return;
-    save(it.id, { grade: g, note: $("note").value.trim(), unsure: $("unsure").checked });
+    save(it.id, { grade: g, note: $("note").value.trim(), expert: $("expert").checked });
     render();
     if (index < items.length - 1) setTimeout(() => { index = firstUnlabelledAfter(index); render(); window.scrollTo({ top: 0 }); }, 160);
   }
   function firstUnlabelledAfter(i) {
-    for (let j = i + 1; j < items.length; j++) if (!labels[items[j].id]) return j;
+    for (let j = i + 1; j < items.length; j++) if (!isDone(labels[items[j].id])) return j;
     return Math.min(i + 1, items.length - 1);
   }
   function move(d) {
@@ -213,12 +218,20 @@ kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--li
   let noteTimer = null;
   $("note").addEventListener("input", () => {
     clearTimeout(noteTimer);
-    noteTimer = setTimeout(() => { const it = items[index]; if (it && labels[it.id]) save(it.id, { note: $("note").value.trim() }); }, 700);
+    noteTimer = setTimeout(() => { const it = items[index]; if (it && isDone(labels[it.id])) save(it.id, { note: $("note").value.trim() }); }, 700);
   });
-  $("unsure").addEventListener("change", () => { const it = items[index]; if (it && labels[it.id]) save(it.id, { unsure: $("unsure").checked }); });
+  function toggleExpert(on) {
+    const it = items[index];
+    if (!it) return;
+    $("expert").checked = on;
+    save(it.id, { expert: on, note: $("note").value.trim() });
+    render();
+  }
+  $("expert").addEventListener("change", () => toggleExpert($("expert").checked));
   document.addEventListener("keydown", (e) => {
     if (e.target instanceof HTMLInputElement && e.target.type === "text") return;
     if (["0", "1", "2", "3"].includes(e.key)) { e.preventDefault(); grade(Number(e.key)); }
+    else if (e.key === "e" || e.key === "E") { e.preventDefault(); toggleExpert(!$("expert").checked); }
     else if (e.key === "ArrowRight") move(1);
     else if (e.key === "ArrowLeft") move(-1);
   });

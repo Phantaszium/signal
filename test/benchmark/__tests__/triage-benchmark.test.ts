@@ -1,9 +1,10 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { it } from "vitest";
 import { mapWithConcurrency } from "@/lib/ai/evaluate";
 import { decide, ESCALATION_MODEL, screenWith, TRIAGE_MODEL, type ScreenResult } from "@/lib/ai/triage";
 import { BLOCKING_KINDS } from "@/lib/ai/usage";
 import type { MonitoringTopic, Publication } from "@/lib/types";
+import { loadBenchmarkEnv } from "@/test/benchmark/env";
 import { BENCH_PROFILES } from "@/test/benchmark/profiles";
 
 /**
@@ -27,6 +28,10 @@ type Labels = Record<string, { grade: number; title: string }>;
 type Pooled = Pick<Publication, "id" | "title" | "abstract" | "source" | "type" | "kind" | "origin" | "publishedAt">;
 
 const BUDGET_USD = Number(process.env.SIGNAL_BENCHMARK_BUDGET_USD) || 20;
+/** Ask Sonnet about every record (to score "Sonnet alone"), not only escalated ones. */
+const SONNET_ALL = process.env.SIGNAL_TRIAGE_SONNET_ALL === "1";
+/** Measured batch cost of one full assessment (docs/p0-report.md), midpoint. */
+const ASSESSMENT_USD = 0.02;
 
 interface Scored {
   grade: number;
@@ -53,6 +58,7 @@ function summarise(rows: Scored[]) {
 const passes = (a: ScreenResult) => !a.ok || a.decision !== "not_relevant";
 
 it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks the cheap relevance screen", { timeout: 3_600_000 }, async () => {
+  loadBenchmarkEnv();
   const only = process.env.SIGNAL_BENCHMARK_ONLY?.split(",");
   const results: Record<string, unknown>[] = [];
   let spent = 0;
@@ -79,33 +85,60 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks the cheap relevance screen"
     };
     const meta = { workflow: "benchmark" as const };
 
+    // Answers are cached per record, so a rerun only screens new records.
+    mkdirSync("benchmark/triage", { recursive: true });
+    const cacheFile = `benchmark/triage/${bp.id}.json`;
+    const cache: Record<string, { haiku: ScreenResult; sonnet: ScreenResult | null }> = existsSync(cacheFile)
+      ? JSON.parse(readFileSync(cacheFile, "utf8"))
+      : {};
     const answers = await mapWithConcurrency(pool, 8, async (p) => {
+      const cached = cache[p.id];
+      const needsSonnet = (h: ScreenResult) => SONNET_ALL || !h.ok || h.decision === "uncertain";
+      if (cached && (cached.sonnet || !needsSonnet(cached.haiku))) return { p, ...cached };
       if (stopped) return null;
       const pub: Publication = { ...p, authors: [], summary: "", tags: [], organizations: [] };
-      const [haiku, sonnet] = await Promise.all([
-        screenWith(TRIAGE_MODEL, [topic], pub, undefined, meta),
-        screenWith(ESCALATION_MODEL, [topic], pub, undefined, meta),
-      ]);
-      spent += (haiku.costUsd ?? 0) + (sonnet.costUsd ?? 0);
-      for (const a of [haiku, sonnet]) if (!a.ok && BLOCKING_KINDS.has(a.kind)) stopped = a.kind;
+      const haiku = cached?.haiku ?? (await screenWith(TRIAGE_MODEL, [topic], pub, undefined, meta));
+      const sonnet = needsSonnet(haiku) ? await screenWith(ESCALATION_MODEL, [topic], pub, undefined, meta) : null;
+      spent += (cached ? 0 : (haiku.costUsd ?? 0)) + (sonnet?.costUsd ?? 0);
+      for (const a of [haiku, sonnet]) if (a && !a.ok && BLOCKING_KINDS.has(a.kind)) stopped = a.kind;
       if (spent > BUDGET_USD) stopped = `spending limit $${BUDGET_USD} reached`;
+      if (stopped && ((!haiku.ok && BLOCKING_KINDS.has(haiku.kind)) || (sonnet && !sonnet.ok && BLOCKING_KINDS.has(sonnet.kind)))) return null;
+      // Only real answers are cached; a failed call is retried on the next run.
+      if (haiku.ok && (!sonnet || sonnet.ok)) cache[p.id] = { haiku, sonnet };
       return { p, haiku, sonnet };
     });
+    writeFileSync(cacheFile, JSON.stringify(cache, null, 2));
 
     const done = answers.filter((a): a is NonNullable<typeof a> => a !== null);
+    const withSonnet = done.filter((a): a is typeof a & { sonnet: ScreenResult } => a.sonnet !== null);
     const grade = (id: string) => labels[id].grade;
     const haikuRows = done.map((a) => ({ grade: grade(a.p.id), pass: passes(a.haiku), costUsd: a.haiku.costUsd ?? 0 }));
-    const sonnetRows = done.map((a) => ({ grade: grade(a.p.id), pass: passes(a.sonnet), costUsd: a.sonnet.costUsd ?? 0 }));
+    // Sonnet alone is only scored when every record has a Sonnet answer.
+    const sonnetRows =
+      withSonnet.length === done.length
+        ? withSonnet.map((a) => ({ grade: grade(a.p.id), pass: passes(a.sonnet), costUsd: a.sonnet.costUsd ?? 0 }))
+        : null;
     const policyRows = done.map((a) => {
       const escalate = !a.haiku.ok || a.haiku.decision === "uncertain";
       const outcome = decide(a.haiku, escalate ? a.sonnet : null);
       return {
         grade: grade(a.p.id),
         pass: outcome.ok ? outcome.verdict.pass : true,
-        costUsd: (a.haiku.costUsd ?? 0) + (escalate ? (a.sonnet.costUsd ?? 0) : 0),
+        costUsd: (a.haiku.costUsd ?? 0) + (escalate ? (a.sonnet?.costUsd ?? 0) : 0),
         escalated: escalate,
+        escalationRuledOut: escalate && outcome.ok && !outcome.verdict.pass,
       };
     });
+    // Escalation's incremental effect: what it ruled out that Haiku alone would have passed.
+    const ruledOut = policyRows.filter((r) => r.escalationRuledOut);
+    const escalationEffect = {
+      escalated: policyRows.filter((r) => r.escalated).length,
+      ruledOut: ruledOut.length,
+      ruledOutRelevant: ruledOut.filter((r) => r.grade >= 2).length,
+      ruledOutHighlyRelevant: ruledOut.filter((r) => r.grade === 3).length,
+      costUsd: Number(done.reduce((n, a, i) => n + (policyRows[i].escalated ? (a.sonnet?.costUsd ?? 0) : 0), 0).toFixed(4)),
+      avoidedAssessmentsUsd: Number((ruledOut.length * ASSESSMENT_USD).toFixed(4)),
+    };
     const missed = done
       .filter((a, i) => grade(a.p.id) >= 2 && !policyRows[i].pass)
       .map((a) => ({ grade: grade(a.p.id), title: a.p.title, haiku: a.haiku.ok ? a.haiku.reason : a.haiku.kind }));
@@ -114,8 +147,9 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks the cheap relevance screen"
       profile: bp.id,
       models: { triage: TRIAGE_MODEL, escalation: ESCALATION_MODEL },
       haiku: summarise(haikuRows),
-      sonnet: summarise(sonnetRows),
+      sonnet: sonnetRows ? summarise(sonnetRows) : null,
       policy: { ...summarise(policyRows), escalationRate: done.length ? Number((policyRows.filter((r) => r.escalated).length / done.length).toFixed(3)) : 0 },
+      escalationEffect,
       missedByPolicy: missed,
       complete: done.length === pool.length,
     };

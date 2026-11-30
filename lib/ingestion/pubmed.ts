@@ -262,7 +262,16 @@ export async function fetchPubMed(
  */
 export async function searchPubMedAngles(
   angles: SearchAngle[],
-  opts: { from: string; to: string; deadline: number; perAngle: number; exploratoryLimit: number; max: number },
+  opts: {
+    from: string;
+    to: string;
+    deadline: number;
+    perAngle: number;
+    exploratoryLimit: number;
+    max: number;
+    /** "date" reads the newest matches (default); "relevance" PubMed's best match. */
+    sort?: "date" | "relevance";
+  },
 ): Promise<AngleSourceResult | null> {
   const perAngle: AngleSourceResult["perAngle"] = {};
   const order: string[] = [];
@@ -274,7 +283,7 @@ export async function searchPubMedAngles(
     try {
       const term = encodeURIComponent(pubmedQuery(angle, opts.from, opts.to));
       const res = await ncbi(
-        withKey(`${EUTILS}/esearch.fcgi?db=pubmed&term=${term}&retmax=${limit}&sort=date&retmode=json`),
+        withKey(`${EUTILS}/esearch.fcgi?db=pubmed&term=${term}&retmax=${limit}&sort=${opts.sort ?? "date"}&retmode=json`),
         opts.deadline,
       );
       if (!res.ok) throw new Error(`esearch HTTP ${res.status}`);

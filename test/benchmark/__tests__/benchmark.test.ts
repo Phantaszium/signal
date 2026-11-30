@@ -1,11 +1,10 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { it } from "vitest";
-import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
-import { BLOCKING_KINDS, classifyAiError, recordUsage } from "@/lib/ai/usage";
+import { aiFailureKind, BLOCKING_KINDS, recordUsage } from "@/lib/ai/usage";
 import { costUsd, usageOf } from "@/lib/monitoring/cost";
 import { angleMatches, foldText, type SearchStrategy } from "@/lib/discovery/angles";
 import { embeddingsEnabled } from "@/lib/discovery/embeddings";
@@ -21,6 +20,7 @@ import { searchZenodoAngles } from "@/lib/ingestion/zenodo";
 import { allocateCandidates, type Candidate } from "@/lib/monitoring/plan";
 import { prefilterScore } from "@/lib/ranking/scoring";
 import type { MonitoringTopic, Publication } from "@/lib/types";
+import { loadBenchmarkEnv } from "@/test/benchmark/env";
 import { BENCH_PROFILES, type BenchProfile } from "@/test/benchmark/profiles";
 
 /**
@@ -106,14 +106,38 @@ async function oldPipeline(bp: BenchProfile, deadline: number) {
     topK: ranked.slice(0, K),
     scanned: (pm?.scanned ?? 0) + (ct?.scanned ?? 0) + (ep?.scanned ?? 0),
     ms: Date.now() - t0,
+    sources: sourceCounts({ pubmed: pm, trials: ct, europepmc: ep }),
   };
 }
 
-async function newPipeline(bp: BenchProfile, strategy: SearchStrategy, deadline: number) {
+/**
+ * Retrieval settings for the new pipeline. "base" is production's first
+ * look-back. The others are tested side by side in the same run (same day,
+ * same strategy, same labels) with SIGNAL_BENCHMARK_VARIANTS=wide,relevance.
+ * The assessment budget K is the same for all, so they differ in API calls
+ * and latency, not in AI assessment cost.
+ */
+interface Variant {
+  perAngle: number;
+  exploratoryLimit: number;
+  /** Most PubMed records read in total. */
+  max: number;
+  sort: "date" | "relevance";
+}
+const VARIANTS: Record<string, Variant> = {
+  base: { perAngle: 40, exploratoryLimit: 25, max: 300, sort: "date" },
+  /** The baseline again, to measure run-to-run noise from live sources. */
+  "base-repeat": { perAngle: 40, exploratoryLimit: 25, max: 300, sort: "date" },
+  wide: { perAngle: 100, exploratoryLimit: 40, max: 600, sort: "date" },
+  relevance: { perAngle: 40, exploratoryLimit: 25, max: 300, sort: "relevance" },
+  "wide-relevance": { perAngle: 100, exploratoryLimit: 40, max: 600, sort: "relevance" },
+};
+
+async function newPipeline(bp: BenchProfile, strategy: SearchStrategy, deadline: number, variant: Variant = VARIANTS.base) {
   const t0 = Date.now();
-  const lim = { perAngle: 40, exploratoryLimit: 25 };
+  const lim = { perAngle: variant.perAngle, exploratoryLimit: variant.exploratoryLimit };
   const [pm, ct, ep] = await Promise.all([
-    searchPubMedAngles(strategy.angles, { ...WINDOW, deadline, ...lim, max: 300 }),
+    searchPubMedAngles(strategy.angles, { ...WINDOW, deadline, ...lim, max: variant.max, sort: variant.sort }),
     searchTrialsAngles(strategy.angles, { ...WINDOW, deadline, perAngle: 15, exploratoryLimit: 15 }),
     searchEuropePmcAngles(strategy.angles, { ...WINDOW, deadline, ...lim }),
   ]);
@@ -140,7 +164,17 @@ async function newPipeline(bp: BenchProfile, strategy: SearchStrategy, deadline:
     scanned: (pm?.scanned ?? 0) + (ct?.scanned ?? 0) + (ep?.scanned ?? 0),
     ms: Date.now() - t0,
     mode,
+    pubmedRead: pm?.publications.length ?? 0,
+    saturatedAngles: Object.values(pm?.perAngle ?? {}).filter((a) => a.count > a.read).length,
+    sources: sourceCounts({ pubmed: pm, trials: ct, europepmc: ep }),
   };
+}
+
+/** Records per source, and which sources failed or were cut short, to explain run-to-run noise. */
+function sourceCounts(results: Record<string, SourceResult | null | undefined>) {
+  return Object.fromEntries(
+    Object.entries(results).map(([k, r]) => [k, r ? { records: r.publications.length, complete: r.complete ?? null } : "failed"]),
+  );
 }
 
 async function expandedSources(bp: BenchProfile, strategy: SearchStrategy, deadline: number) {
@@ -213,7 +247,7 @@ async function labelOnce(bp: BenchProfile, pubs: Publication[], labels: Labels):
           const parsed = labelSchema.parse(JSON.parse(text && "text" in text ? text.text : "{}"));
           labels[p.id] = { grade: Math.max(0, Math.min(3, Math.round(parsed.grade))), reason: parsed.reason, title: p.title };
         } catch (error) {
-          const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : null;
+          const kind = aiFailureKind(error);
           if (kind) {
             await recordUsage([{ workflow: "benchmark", stage: "generation", model: env.model(), ok: false, errorKind: kind }]);
             // Stop instead of sending hundreds of calls that will all fail.
@@ -267,9 +301,12 @@ function metrics(
 }
 
 it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { timeout: 3_600_000 }, async () => {
+  loadBenchmarkEnv();
   mkdirSync(`${OUT}/labels`, { recursive: true });
   mkdirSync(`${OUT}/strategies`, { recursive: true });
   const only = process.env.SIGNAL_BENCHMARK_ONLY?.split(",");
+  const variantNames = (process.env.SIGNAL_BENCHMARK_VARIANTS?.split(",") ?? []).filter((v) => v && v !== "base");
+  for (const v of variantNames) if (!VARIANTS[v]) throw new Error(`Unknown variant ${v}: ${Object.keys(VARIANTS).join(", ")}`);
   const results: Record<string, unknown>[] = [];
   for (const bp of BENCH_PROFILES.filter((p) => !only || only.includes(p.id))) {
     const deadline = Date.now() + 180_000;
@@ -281,6 +318,8 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
 
     const oldRun = await oldPipeline(bp, deadline);
     const newRun = await newPipeline(bp, strategy, deadline);
+    const variantRuns: Record<string, Awaited<ReturnType<typeof newPipeline>>> = {};
+    for (const v of variantNames) variantRuns[v] = await newPipeline(bp, strategy, Date.now() + 300_000, VARIANTS[v]);
     const expanded = await expandedSources(bp, strategy, deadline);
     // Independent recall check: PubMed's own best-match ranking of the broad
     // OR query over the same window. Neither pipeline controls what it finds.
@@ -289,7 +328,7 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
     const labelFile = `${OUT}/labels/${bp.id}.json`;
     const labels: Labels = existsSync(labelFile) ? JSON.parse(readFileSync(labelFile, "utf8")) : {};
     const pool = new Map<string, Publication>();
-    for (const run of [oldRun, newRun]) {
+    for (const run of [oldRun, newRun, ...Object.values(variantRuns)]) {
       for (const r of run.ranked.slice(0, POOL_TOP)) pool.set(r.pub.id, r.pub);
       for (const r of run.topK) pool.set(r.pub.id, r.pub);
       const rest = run.retrieved.filter((p) => !run.ranked.slice(0, POOL_TOP).some((r) => r.pub.id === p.id)).map((pub) => ({ pub }));
@@ -300,19 +339,58 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
     await label(bp, [...pool.values()], labels);
     writeFileSync(labelFile, JSON.stringify(labels, null, 2));
     // The labelled records themselves, for the screening benchmark.
+    // Merged with earlier runs, so records labelled before stay available.
     mkdirSync(`${OUT}/pool`, { recursive: true });
-    writeFileSync(
-      `${OUT}/pool/${bp.id}.json`,
+    const poolFile = `${OUT}/pool/${bp.id}.json`;
+    const pooled = new Map<string, Record<string, unknown>>(
+      existsSync(poolFile) ? (JSON.parse(readFileSync(poolFile, "utf8")) as { id: string }[]).map((p) => [p.id, p]) : [],
+    );
+    for (const p of pool.values())
+      if (labels[p.id])
+        pooled.set(p.id, {
+          id: p.id,
+          title: p.title,
+          abstract: p.abstract,
+          url: p.url,
+          doi: p.doi,
+          source: p.source,
+          type: p.type,
+          kind: p.kind,
+          origin: p.origin,
+          publishedAt: p.publishedAt,
+        });
+    writeFileSync(poolFile, JSON.stringify([...pooled.values()], null, 2));
+
+    // A source that failed makes a run incomparable: live APIs (Europe PMC
+    // outages, NCBI throttling) caused most of the run-to-run differences.
+    const healthy = (run: { sources: Record<string, unknown> }) => Object.values(run.sources).every((s) => s !== "failed");
+    const allHealthy = [oldRun, newRun, ...Object.values(variantRuns)].every(healthy);
+
+    // Which records each run retrieved and put in its top K, for the human-review set.
+    // Never overwrite a healthy record with one from a run where sources failed.
+    mkdirSync(`${OUT}/runs`, { recursive: true });
+    const ids = (run: { retrieved: Publication[]; topK: Ranked[] }) => ({
+      retrieved: run.retrieved.map((p) => p.id),
+      topK: run.topK.map((r) => r.pub.id),
+    });
+    if (allHealthy || !existsSync(`${OUT}/runs/${bp.id}.json`)) writeFileSync(
+      `${OUT}/runs/${bp.id}.json`,
       JSON.stringify(
-        [...pool.values()]
-          .filter((p) => labels[p.id])
-          .map((p) => ({ id: p.id, title: p.title, abstract: p.abstract, source: p.source, type: p.type, kind: p.kind, origin: p.origin, publishedAt: p.publishedAt })),
+        {
+          date: new Date().toISOString().slice(0, 10),
+          old: ids(oldRun),
+          new: ids(newRun),
+          ...Object.fromEntries(Object.entries(variantRuns).map(([k, r]) => [k, ids(r)])),
+          reference: reference.map((p) => p.id),
+        },
         null,
         2,
       ),
     );
 
-    const core = new Set([...oldRun.retrieved, ...newRun.retrieved, ...reference].map((p) => p.id));
+    const core = new Set(
+      [...oldRun.retrieved, ...newRun.retrieved, ...Object.values(variantRuns).flatMap((r) => r.retrieved), ...reference].map((p) => p.id),
+    );
     const allRelevant = new Set(Object.entries(labels).filter(([id, l]) => l.grade >= 2 && core.has(id)).map(([id]) => id));
     const result = {
       profile: bp.id,
@@ -320,6 +398,8 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
       specificity: bp.specificity,
       strategy: { origin: strategy.origin, angles: strategy.angles.length },
       ranking: newRun.mode,
+      /** False when any source failed in any compared run: do not draw conclusions from it. */
+      allSourcesHealthy: allHealthy,
       labelled: Object.keys(labels).length,
       relevantPooled: allRelevant.size,
       reference: {
@@ -334,8 +414,33 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
       missedRelevantByNew: [...allRelevant]
         .filter((id) => !newRun.retrieved.some((x) => x.id === id))
         .map((id) => labels[id].title),
-      old: { ...metrics(oldRun, labels, allRelevant, strategy), scanned: oldRun.scanned, latencyMs: oldRun.ms },
-      new: { ...metrics(newRun, labels, allRelevant, strategy), scanned: newRun.scanned, latencyMs: newRun.ms },
+      old: { ...metrics(oldRun, labels, allRelevant, strategy), scanned: oldRun.scanned, latencyMs: oldRun.ms, sources: oldRun.sources },
+      new: {
+        ...metrics(newRun, labels, allRelevant, strategy),
+        scanned: newRun.scanned,
+        latencyMs: newRun.ms,
+        sources: newRun.sources,
+        pubmedRead: newRun.pubmedRead,
+        saturatedAngles: newRun.saturatedAngles,
+      },
+      variants: Object.fromEntries(
+        Object.entries(variantRuns).map(([name, run]) => [
+          name,
+          {
+            settings: VARIANTS[name],
+            ...metrics(run, labels, allRelevant, strategy),
+            scanned: run.scanned,
+            latencyMs: run.ms,
+            sources: run.sources,
+            pubmedRead: run.pubmedRead,
+            saturatedAngles: run.saturatedAngles,
+            missedRelevant: [...allRelevant].filter((id) => !run.retrieved.some((x) => x.id === id)).length,
+            referenceRelevantFound: reference.filter(
+              (p) => (labels[p.id]?.grade ?? 0) >= 2 && run.retrieved.some((x) => x.id === p.id),
+            ).length,
+          },
+        ]),
+      ),
       expanded: {
         zenodoRetrieved: expanded.zenodo,
         regulatoryInWindow: expanded.regulatory,
@@ -346,14 +451,16 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
     console.log(JSON.stringify(result, null, 2));
     results.push(result);
   }
+  // A variant comparison is its own experiment: keep it apart from the main results.
+  const resultsFile = variantNames.length ? `${OUT}/variants-results.json` : `${OUT}/results.json`;
   // Merge with earlier runs by profile, so running a subset keeps the rest.
-  const previous: { results?: { profile: string }[] } = existsSync(`${OUT}/results.json`)
-    ? JSON.parse(readFileSync(`${OUT}/results.json`, "utf8"))
+  const previous: { results?: { profile: string }[] } = existsSync(resultsFile)
+    ? JSON.parse(readFileSync(resultsFile, "utf8"))
     : {};
   const ran = new Set(results.map((r) => r.profile as string));
   const merged = [...(previous.results ?? []).filter((r) => !ran.has(r.profile)), ...results];
   writeFileSync(
-    `${OUT}/results.json`,
+    resultsFile,
     JSON.stringify(
       {
         window: WINDOW,

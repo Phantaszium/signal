@@ -48,33 +48,36 @@ export type UsageReport =
       /** Monitoring-run assessments completed in the period, relevance ≥ 40 and ≥ 75. */
       relevantFindings: number;
       highlyRelevantFindings: number;
-      escalation: EscalationStats | null;
+      screen: ScreenStats | null;
     };
 
 /**
- * What the second screening model (escalation) costs and what it saves, for
- * monitoring runs in the period. It only changes the outcome when it rules a
- * record out: the cheap model's "uncertain" would have passed it anyway. So
- * its benefit is the full assessments it avoided, and its risk is relevant
- * papers among those it ruled out, estimated from the audit sample that is
- * assessed regardless (lib/ai/triage.ts inEscalationAudit).
+ * What the cheap screen rules out in monitoring runs, and how often it is
+ * wrong, estimated from the audit sample of rejections that is assessed
+ * regardless (lib/ai/triage.ts inScreenAudit). When second-model escalation
+ * is on (SIGNAL_ESCALATION=on), its cost and the assessments it avoided are
+ * shown separately.
  */
-export interface EscalationStats {
-  /** Calculated cost of escalation calls (monitoring workflows). */
-  costUsd: number;
-  calls: number;
-  /** Records the cheap model was unsure about (or failed on), sent to the second model. */
-  escalated: number;
-  /** Of those, ruled out by the second model, including audited ones. */
+export interface ScreenStats {
+  /** Records ruled out by the screen in the period, including audited ones. */
   ruledOut: number;
-  /** Measured average cost of one full assessment in monitoring runs, or null without data. */
-  assessmentUsd: number | null;
-  /** ruledOut minus audited, times the average assessment cost. */
-  avoidedUsd: number | null;
-  /** Audit: ruled out on escalation, assessed anyway. */
+  /** Audit: ruled out, assessed anyway, assessment finished. */
   audited: number;
   auditedRelevant: number;
   auditedHighlyRelevant: number;
+  /** Measured average cost of one full assessment in monitoring runs, or null without data. */
+  assessmentUsd: number | null;
+  /** Escalation, when it ran in the period (null otherwise). */
+  escalation: {
+    costUsd: number;
+    calls: number;
+    /** Ruled out by the second model, including audited ones. */
+    ruledOut: number;
+    /** Its non-audited rejections times the average assessment cost. */
+    avoidedUsd: number | null;
+    audited: number;
+    auditedRelevant: number;
+  } | null;
 }
 
 interface Row {
@@ -101,22 +104,22 @@ async function findings(since: string, minRelevance: number): Promise<number> {
   return count ?? 0;
 }
 
-interface EscalatedRow {
+interface RejectedRow {
   status: string;
   relevance: number | null;
-  triage: { decision?: string; audit?: boolean } | null;
+  triage: { escalated?: boolean; audit?: boolean } | null;
 }
 
-/** Escalated records from monitoring runs created in the period; null if unavailable. */
-async function escalationStats(since: string, rows: Row[]): Promise<EscalationStats | null> {
-  const escalatedRows: EscalatedRow[] = [];
+/** Screen rejections from monitoring runs created in the period; null if unavailable. */
+async function screenStats(since: string, rows: Row[]): Promise<ScreenStats | null> {
+  const rejected: RejectedRow[] = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await db()
       .from("evaluations")
       .select("status, relevance, triage")
       .not("run_id", "is", null)
       .gte("created_at", since)
-      .eq("triage->>escalated", "true")
+      .eq("triage->>decision", "not_relevant")
       .order("user_id", { ascending: true })
       .order("publication_id", { ascending: true })
       .range(from, from + 999);
@@ -124,7 +127,7 @@ async function escalationStats(since: string, rows: Row[]): Promise<EscalationSt
       if (isSchemaMissing(error)) return null;
       throw error;
     }
-    escalatedRows.push(...((data ?? []) as EscalatedRow[]));
+    rejected.push(...((data ?? []) as RejectedRow[]));
     if (!data || data.length < 1000) break;
   }
   const monitoring = rows.filter((r) => MONITORING_WORKFLOWS.includes(r.workflow));
@@ -133,18 +136,27 @@ async function escalationStats(since: string, rows: Row[]): Promise<EscalationSt
   const assessmentUsd = assessments.length
     ? assessments.reduce((n, r) => n + (Number(r.cost_usd) || 0), 0) / assessments.length
     : null;
-  const ruledOut = escalatedRows.filter((r) => r.triage?.decision === "not_relevant");
-  const audited = ruledOut.filter((r) => r.triage?.audit && r.status === "done");
+  const audited = (list: RejectedRow[]) => list.filter((r) => r.triage?.audit && r.status === "done");
+  const relevant = (list: RejectedRow[], min: number) => list.filter((r) => (r.relevance ?? 0) >= min).length;
+  const byEscalation = rejected.filter((r) => r.triage?.escalated);
+  const all = audited(rejected);
+  const esc = audited(byEscalation);
   return {
-    costUsd: escalationCalls.reduce((n, r) => n + (Number(r.cost_usd) || 0), 0),
-    calls: escalationCalls.length,
-    escalated: escalatedRows.length,
-    ruledOut: ruledOut.length,
+    ruledOut: rejected.length,
+    audited: all.length,
+    auditedRelevant: relevant(all, 40),
+    auditedHighlyRelevant: relevant(all, 75),
     assessmentUsd,
-    avoidedUsd: assessmentUsd === null ? null : (ruledOut.length - ruledOut.filter((r) => r.triage?.audit).length) * assessmentUsd,
-    audited: audited.length,
-    auditedRelevant: audited.filter((r) => (r.relevance ?? 0) >= 40).length,
-    auditedHighlyRelevant: audited.filter((r) => (r.relevance ?? 0) >= 75).length,
+    escalation: escalationCalls.length
+      ? {
+          costUsd: escalationCalls.reduce((n, r) => n + (Number(r.cost_usd) || 0), 0),
+          calls: escalationCalls.length,
+          ruledOut: byEscalation.length,
+          avoidedUsd: assessmentUsd === null ? null : byEscalation.filter((r) => !r.triage?.audit).length * assessmentUsd,
+          audited: esc.length,
+          auditedRelevant: relevant(esc, 40),
+        }
+      : null,
   };
 }
 
@@ -202,10 +214,10 @@ export async function usageReport(days = 7): Promise<UsageReport> {
       if (r.user_id) perUser.set(r.user_id, (perUser.get(r.user_id) ?? 0) + cost);
     }
 
-    const [relevantFindings, highlyRelevantFindings, escalation] = await Promise.all([
+    const [relevantFindings, highlyRelevantFindings, screen] = await Promise.all([
       findings(since, 40),
       findings(since, 75),
-      escalationStats(since, rows),
+      screenStats(since, rows),
     ]);
     return {
       available: true,
@@ -217,7 +229,7 @@ export async function usageReport(days = 7): Promise<UsageReport> {
       monitoringUsd,
       relevantFindings,
       highlyRelevantFindings,
-      escalation,
+      screen,
     };
   } catch (error) {
     console.error("[paperpuffin:usage-report] failed", error);

@@ -17,8 +17,10 @@ import type { MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
  * Recall comes first. A missed important paper costs the product far more
  * than an extra full assessment, so:
  *   - the screen may answer "uncertain", and is told to when in doubt;
- *   - "uncertain", a refusal or an unreadable answer from the cheap model is
- *     escalated to a stronger model; if that is unsure too, the record passes;
+ *   - "uncertain", a refusal or an unreadable answer passes the record on. With
+ *     SIGNAL_ESCALATION=on, a stronger model decides those instead (and if it
+ *     is unsure too, the record passes);
+ *   - a sample of rejections is assessed anyway (inScreenAudit);
  *   - transient errors pass the record on (fail open). Blocking errors (no
  *     credit, bad key, spending limit) stop the run instead.
  */
@@ -26,6 +28,12 @@ import type { MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
 export const TRIAGE_MODEL = process.env.SIGNAL_TRIAGE_MODEL || "claude-haiku-5-5";
 export const ESCALATION_MODEL = process.env.SIGNAL_ESCALATION_MODEL || "claude-sonnet-5-5";
 export const triageEnabled = () => process.env.SIGNAL_TRIAGE !== "off";
+/**
+ * Second-model escalation is off by default: on the 1,017-record benchmark it
+ * cost about what it saved and ruled out one relevant paper Haiku passed
+ * (docs/p0-report.md). SIGNAL_ESCALATION=on brings it back.
+ */
+export const escalationEnabled = () => process.env.SIGNAL_ESCALATION === "on";
 
 const triageSchema = z.object({
   decision: z.enum(["relevant", "uncertain", "not_relevant"]),
@@ -57,22 +65,23 @@ export interface TriageVerdict {
   firstDecision?: TriageDecision | null;
   /** Passed because the screen failed, not because it judged the record relevant. */
   failedOpen?: AiErrorKind;
-  /** Ruled out on escalation but assessed anyway, to measure escalation's false rejections. */
+  /** Ruled out by the screen but assessed anyway, to measure the screen's false rejections. */
   audit?: boolean;
 }
 
 /**
- * Share of records ruled out on escalation that still get the full
- * assessment, so the admin report can show whether escalation rejects papers
- * the full read would have kept. Sampled by record id, so a retry makes the
- * same choice. SIGNAL_ESCALATION_AUDIT_RATE, default 0.1; 0 turns it off.
+ * Share of records the screen rules out that still get the full assessment,
+ * so the admin report can show whether the screen rejects papers the full
+ * read would have kept. Sampled by record id, so a retry makes the same
+ * choice. SIGNAL_SCREEN_AUDIT_RATE (formerly SIGNAL_ESCALATION_AUDIT_RATE),
+ * default 0.1; 0 turns it off.
  */
-export function escalationAuditRate(): number {
-  const v = Number(process.env.SIGNAL_ESCALATION_AUDIT_RATE ?? 0.1);
+export function screenAuditRate(): number {
+  const v = Number(process.env.SIGNAL_SCREEN_AUDIT_RATE ?? process.env.SIGNAL_ESCALATION_AUDIT_RATE ?? 0.1);
   return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0.1;
 }
 
-export function inEscalationAudit(publicationId: string, rate = escalationAuditRate()): boolean {
+export function inScreenAudit(publicationId: string, rate = screenAuditRate()): boolean {
   if (rate <= 0) return false;
   let h = 2166136261;
   for (let i = 0; i < publicationId.length; i++) h = Math.imul(h ^ publicationId.charCodeAt(i), 16777619);
@@ -171,8 +180,15 @@ export function decide(first: ScreenResult, second: ScreenResult | null): Triage
     };
   }
   const firstDecision = first.ok ? first.decision : null;
-  // First answer was uncertain, refused or unreadable: the stronger model decides.
   const models = first.ok ? [first.model] : [];
+  // Uncertain with no escalation (it is off): the record gets the full read.
+  if (first.ok && !second) {
+    return {
+      ok: true,
+      verdict: { decision: "uncertain", pass: true, relevanceKind: first.relevanceKind, reason: first.reason, models, escalated: false, firstDecision },
+    };
+  }
+  // First answer was uncertain, refused or unreadable: the stronger model decides.
   if (second?.ok) {
     return {
       ok: true,
@@ -228,6 +244,8 @@ export async function triage(
   const first = await screen(TRIAGE_MODEL, "triage", context, pub, meta);
   if (first.ok && first.decision !== "uncertain") return decide(first, null);
   if (!first.ok && BLOCKING_KINDS.has(first.kind)) return decide(first, null);
+  // Escalation off: uncertain passes; a failed screen fails open.
+  if (!escalationEnabled()) return decide(first, null);
   const second = await screen(ESCALATION_MODEL, "escalation", context, pub, meta);
   return decide(first, second);
 }

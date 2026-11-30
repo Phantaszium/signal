@@ -39,7 +39,7 @@ import {
   saveScreened,
   upsertPublications,
 } from "@/lib/db/evaluations";
-import { inEscalationAudit, storedTriage, triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
+import { inScreenAudit, storedTriage, triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
 import { claimInitialCheck, listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
@@ -551,8 +551,8 @@ async function screenCandidates(
       if (v.escalated) check.escalated = (check.escalated ?? 0) + 1;
       if (v.failedOpen) check.screenFailedOpen = (check.screenFailedOpen ?? 0) + 1;
     }
-    // A small sample of escalation rejections is assessed anyway (see inEscalationAudit).
-    if (!v.pass && v.escalated && inEscalationAudit(c.publication.id)) v.audit = true;
+    // A small sample of rejections is assessed anyway (see inScreenAudit).
+    if (!v.pass && inScreenAudit(c.publication.id)) v.audit = true;
     if (!v.pass && !v.audit) {
       screenedOut.push({ c, v });
       if (check) {

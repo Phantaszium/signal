@@ -104,11 +104,12 @@ blocking auth failure, and failed answers are never cached.
   break-even.
 * It ruled out one grade-2 spectinomycin paper that Haiku alone would have
   passed (policy recall 0.83 on that profile).
-* Kept for now, as instructed. Production now records Haiku's own answer
-  next to the final one, and a deterministic 10% of escalation rejections are
-  still fully assessed (`SIGNAL_ESCALATION_AUDIT_RATE`), so the admin cost
-  report shows escalation's cost, the assessments it avoided, and how often
-  it rejected something the full read judged relevant.
+* **Decision (2026-11-30): escalation off by default.** Haiku's "uncertain"
+  answers now go straight to the full assessment. The implementation stays
+  behind `SIGNAL_ESCALATION=on`. A deterministic 10% of every screen
+  rejection is still fully assessed (`SIGNAL_SCREEN_AUDIT_RATE`), and the
+  admin cost report shows rejections and how many audited ones the full read
+  judged relevant (plus escalation's cost and savings if it is switched on).
 
 ## 3. Token usage and costs
 
@@ -232,6 +233,26 @@ unread-candidate caveat.
 * Order: apply 0005, then 0006 in the Supabase SQL editor (safe for the code
   now in production). Test the preview. Deploy. Then 0006c, then (optional)
   0006b. Undo for 0006c: set the default back to `'daily'`.
+* **Exact versions to apply** (SHA-256 of the committed files):
+  `0005_hybrid_discovery.sql` `0ee2cb3c…95fb60`,
+  `0006_p0_briefings_costs_pilot.sql` `41106cb4…061b80`,
+  `0006c_default_smart_briefings.sql` `306079af…c816f3`; rollbacks
+  `0006_rollback.sql` `94a960eb…2663`, `0005_rollback.sql` `d8077844…0f9f`.
+* **Backup before applying (taken 2026-11-30 17:32 UTC).** A logical backup of
+  every public table (9 tables, 377 rows) is in `.backups/prod-20261130T1732Z/`
+  (git-ignored; it holds user data), with row counts and hashes in
+  `manifest.json`. Verified: restored into a database built from 0001–0004,
+  every row matches; 0005 + 0006 and then both rollbacks on the restored copy
+  leave every row unchanged and no new tables behind. The migrations do not
+  touch the `auth` schema (sign-ins), which this backup does not cover.
+* **Recovery.** If anything goes wrong after applying: run `0006_rollback.sql`
+  then `0005_rollback.sql` (existing rows are untouched; only the new tables
+  and columns go). If existing rows were ever damaged, reload them from the
+  backup files (each is a JSON array per table; insert with
+  `jsonb_populate_recordset`, parents first: approved_emails, profiles,
+  publications, topics, monitor_runs, digests, evaluations, feedback,
+  item_state). Check Supabase → Database → Backups for the platform's own
+  backups too; whether they exist depends on the plan.
 * **Testing without emailing existing users:** `SIGNAL_RESTRICT_TO_EMAILS`
   (addresses or `@domain` entries) limits both email sending and the sweep's
   account list. Set it on Preview while testing against the shared database.

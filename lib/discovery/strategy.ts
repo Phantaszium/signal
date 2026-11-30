@@ -68,24 +68,42 @@ export async function generateStrategy(
   if (!process.env.ANTHROPIC_API_KEY) return fallback;
   const started = Date.now();
   const meta = { workflow: "strategy" as const, stage: "generation" as const, userId: opts.userId, topicId: opts.topicId };
+  const fellBack = (reason: string) => {
+    console.warn(`[paperpuffin:strategy] falling back to derived angles: ${reason}`);
+    return fallback;
+  };
   try {
-    const message = await anthropic().messages.create(
+    // Legitimate pathogen and antibiotic-resistance research is sometimes
+    // declined; server-side fallbacks retry it on another model in the same call.
+    const message = await anthropic().beta.messages.create(
       {
         model: env.model(),
         max_tokens: 4000,
         system: STRATEGY_PROMPT,
         messages: [{ role: "user", content: `<topic>\n${topicText(profile, opts.context)}\n</topic>` }],
         output_config: { effort: "low", format: zodOutputFormat(strategySchema) },
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
       },
       { timeout: opts.timeoutMs ?? 30_000, maxRetries: 1 },
     );
-    await recordUsage([{ ...meta, model: message.model, usage: usageOf(message.usage), ok: true, latencyMs: Date.now() - started }]);
-    if (message.stop_reason === "refusal" || message.stop_reason === "max_tokens") return fallback;
+    const declined = message.stop_reason === "refusal" || message.stop_reason === "max_tokens";
+    await recordUsage([
+      {
+        ...meta,
+        model: message.model,
+        usage: usageOf(message.usage),
+        ok: !declined,
+        errorKind: declined ? (message.stop_reason === "refusal" ? "declined" : "malformed") : undefined,
+        latencyMs: Date.now() - started,
+      },
+    ]);
+    if (declined) return fellBack(`stop_reason ${message.stop_reason}`);
     const text = [...message.content].reverse().find((b) => b.type === "text");
     const parsed = strategySchema.safeParse(JSON.parse(text && "text" in text ? text.text : "null"));
-    if (!parsed.success) return fallback;
+    if (!parsed.success) return fellBack("response did not match the schema");
     const angles = normalizeAngles(parsed.data.angles.map((a) => ({ ...a, id: a.label })));
-    if (angles.length < 2) return fallback;
+    if (angles.length < 2) return fellBack(`only ${angles.length} usable angle(s)`);
     return {
       version: 1,
       profileHash: profileHash(profile),

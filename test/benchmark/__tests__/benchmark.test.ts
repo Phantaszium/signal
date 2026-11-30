@@ -346,6 +346,12 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
     console.log(JSON.stringify(result, null, 2));
     results.push(result);
   }
+  // Merge with earlier runs by profile, so running a subset keeps the rest.
+  const previous: { results?: { profile: string }[] } = existsSync(`${OUT}/results.json`)
+    ? JSON.parse(readFileSync(`${OUT}/results.json`, "utf8"))
+    : {};
+  const ran = new Set(results.map((r) => r.profile as string));
+  const merged = [...(previous.results ?? []).filter((r) => !ran.has(r.profile)), ...results];
   writeFileSync(
     `${OUT}/results.json`,
     JSON.stringify(
@@ -353,10 +359,10 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
         window: WINDOW,
         k: K,
         embeddings: embeddingsEnabled(),
-        // Calculated from reported token usage at list rates, labelling only.
+        // Calculated from reported token usage at list rates, labelling only, this run.
         labellingCostUsd: Number(spend.usd.toFixed(4)),
         stopped: spend.stopped,
-        results,
+        results: merged,
       },
       null,
       2,

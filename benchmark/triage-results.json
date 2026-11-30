@@ -1,0 +1,177 @@
+{
+  "costUsd": 4.1948,
+  "stopped": null,
+  "note": "Costs calculated from reported token usage at list rates.",
+  "results": [
+    {
+      "profile": "hemoglobin",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 231,
+        "passRate": 0.472,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0519
+      },
+      "sonnet": {
+        "records": 231,
+        "passRate": 0.394,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 1.0163
+      },
+      "policy": {
+        "records": 231,
+        "passRate": 0.385,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.3251,
+        "escalationRate": 0.281
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "cdiff",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 223,
+        "passRate": 0.592,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0479
+      },
+      "sonnet": {
+        "records": 223,
+        "passRate": 0.57,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.9428
+      },
+      "policy": {
+        "records": 223,
+        "passRate": 0.529,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.3789,
+        "escalationRate": 0.354
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "spectinomycin",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 185,
+        "passRate": 0.157,
+        "recallGrade3": null,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0391
+      },
+      "sonnet": {
+        "records": 185,
+        "passRate": 0.195,
+        "recallGrade3": null,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.7762
+      },
+      "policy": {
+        "records": 185,
+        "passRate": 0.119,
+        "recallGrade3": null,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.1439,
+        "escalationRate": 0.146
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "ripples",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 168,
+        "passRate": 0.577,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0337
+      },
+      "sonnet": {
+        "records": 168,
+        "passRate": 0.679,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.6642
+      },
+      "policy": {
+        "records": 168,
+        "passRate": 0.548,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.2591,
+        "escalationRate": 0.339
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "coral",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 153,
+        "passRate": 0.582,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0298
+      },
+      "sonnet": {
+        "records": 153,
+        "passRate": 0.667,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.5929
+      },
+      "policy": {
+        "records": 153,
+        "passRate": 0.549,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.1441,
+        "escalationRate": 0.196
+      },
+      "missedByPolicy": [],
+      "complete": true
+    }
+  ]
+}

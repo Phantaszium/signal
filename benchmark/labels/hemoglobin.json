@@ -1218,5 +1218,205 @@
     "grade": 0,
     "reason": "This is a clinical imaging report of an infection in a sickle cell patient, with no bearing on hemoglobin oxygen binding, allostery, structure or modeling.",
     "title": "Pseudomonas Aeruginosa Multifocal Osteomyelitis and Pyomyositis in Sickle Cell Disease Detected by (18)F-FDG PET/CT"
+  },
+  "nct-NCT06992115": {
+    "grade": 0,
+    "reason": "A dietary intervention trial in multiple sclerosis measuring neurofilament light chain has no connection to hemoglobin oxygen binding, allostery, variants or sickle cell therapy.",
+    "title": "A Study of the MIND Diet for Persons With Multiple Sclerosis"
+  },
+  "nct-NCT07887932": {
+    "grade": 0,
+    "reason": "A tinnitus phenotyping study using EHR data has no connection to hemoglobin oxygen binding, allosteric regulation, or hemoglobin variants.",
+    "title": "Multidimensional Phenotyping of Patients With Tinnitus Using Electronic Health Records and a Specialty Database"
+  },
+  "nct-NCT07797582": {
+    "grade": 0,
+    "reason": "This behavioral mindfulness trial for pain and sleep in sickle cell disease does not touch hemoglobin oxygen binding, allostery or structural mechanisms; it shares only the disease name.",
+    "title": "MBI for Pain and Sleep in Adolescents and Young Adults With Sickle Cell Disease"
+  },
+  "nct-NCT04397263": {
+    "grade": 0,
+    "reason": "A safety trial of guselkumab (an IL-23 inhibitor) in Crohn's disease has no connection to hemoglobin oxygen binding, allostery, or hemoglobinopathies beyond a passing mention of hematology lab parameters.",
+    "title": "A Study of Guselkumab in Participants With Moderately to Severely Active Crohn's Disease"
+  },
+  "nct-NCT06219239": {
+    "grade": 1,
+    "reason": "This terminated beta-thalassemia gene therapy trial uses a βA-T87Q globin variant, which touches on hemoglobin variants and therapeutics, but it reports clinical safety and transfusion-independence outcomes, not oxygen binding, allostery or modeling.",
+    "title": "Safety and Efficacy of the Lentiviral Vector in Gene Therapy of Beta-thalassemia Patients"
+  },
+  "nct-NCT07884773": {
+    "grade": 1,
+    "reason": "A clinical trial of HbF-inducing/erythropoietic drug therapy for β-thalassemia that measures transfusion needs and hemoglobin levels; it shares the hemoglobinopathy therapeutic area but does not address oxygen affinity, allostery, or structural mechanisms.",
+    "title": "Combination Therapy With Danazol, Prednisolone, and Thalidomide for Thalidomide-Refractory Transfusion-Dependent β-Thalassemia"
+  },
+  "nct-NCT05891249": {
+    "grade": 1,
+    "reason": "Luspatercept is an erythroid maturation agent for transfusion-dependent anemia in beta-thalassemia/MDS and does not address hemoglobin oxygen binding, allostery, or structural mechanisms, so it is only broadly adjacent via hemoglobinopathy therapeutics.",
+    "title": "A Study to Evaluate the Safety and Effectiveness of Luspatercept for the Treatment of Transfusion-dependent (TD) Anemia Associated With Myelodysplastic Syndromes (MDS) & Beta-thalassemia (β-Thal) in India"
+  },
+  "nct-NCT03948867": {
+    "grade": 1,
+    "reason": "This is a clinical trial of hydroxyurea for stroke prevention in children with sickle cell anemia. It shares the student's interest in sickle cell therapeutics but does not address oxygen binding, allosteric mechanisms, or hemoglobin structure, so it is background at most.",
+    "title": "Stroke Prevention With Hydroxyurea Enabled Through Research and Education (SPHERE)"
+  },
+  "nct-NCT03935854": {
+    "grade": 0,
+    "reason": "A ketogenic diet trial on metabolic and psychiatric outcomes in schizophrenia and bipolar patients has no bearing on hemoglobin oxygen binding, allosteric regulation, or hemoglobin variants.",
+    "title": "Impact of a Ketogenic Diet on Metabolic and Psychiatric Health in Patients With Bipolar or Schizophrenia Illness"
+  },
+  "nct-NCT07389109": {
+    "grade": 0,
+    "reason": "A topical acne drug safety trial has no connection to hemoglobin oxygen binding, allostery, or hemoglobinopathies.",
+    "title": "A Long-term Safety and Efficacy Study of N-Acetyl-GED-0507-34-LEVO Gel 5%, in Subjects With Acne Vulgaris (GEDACNE-LT)"
+  },
+  "nct-NCT05726136": {
+    "grade": 0,
+    "reason": "The trial uses hemoglobin concentration only as a dilution marker for measuring plasma volume expansion after a surgical fluid bolus, and has no bearing on oxygen binding, allostery, variants or modeling.",
+    "title": "Fluid Challenge and Plasma Volume, During Surgery"
+  },
+  "pmid-42898797": {
+    "grade": 3,
+    "reason": "The study computationally engineers a hemoglobin variant with altered oxygen affinity, using molecular dynamics and free-energy methods benchmarked against a known natural variant, which directly matches the student's focus on mutations, MD simulations and therapeutic applications.",
+    "title": "Engineering a hemoglobin variant with enhanced stability and oxygen affinity using a protein language model"
+  },
+  "nct-NCT07796542": {
+    "grade": 0,
+    "reason": "The record is a wearable-based anemia screening trial focused on detecting hemoglobin concentration, and it has no bearing on oxygen affinity, allosteric mechanisms, structural transitions, variants, or modeling of hemoglobin oxygen binding.",
+    "title": "Wearable Device-Based Screening for Anemia Risk"
+  },
+  "nct-NCT04610866": {
+    "grade": 2,
+    "reason": "Mitapivat activates pyruvate kinase to lower 2,3-BPG and raise hemoglobin oxygen affinity in sickle cell disease, a therapeutic application directly tied to the student's 2,3-BPG and SCD interests, though this trial focuses on clinical safety rather than mechanism.",
+    "title": "Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of Long-term Mitapivat Dosing in Subjects With Stable Sickle Cell Disease: An Extension of a Phase I Pilot Study of Mitapivat"
+  },
+  "pmid-42718929": {
+    "grade": 0,
+    "reason": "This review covers photoacoustic endoscopy imaging engineering, which uses hemoglobin oxygenation only as an imaging contrast and does not address oxygen-binding mechanisms, allostery, variants, or modeling.",
+    "title": "From lab design to clinical translation: photoacoustic endoscopy"
+  },
+  "nct-NCT07447817": {
+    "grade": 0,
+    "reason": "A myelofibrosis drug trial measuring spleen volume has no bearing on hemoglobin oxygen binding, allostery, variants or sickle cell therapeutics; it shares only a loose hematology/anemia context.",
+    "title": "Selinexor and Pacritinib in JAK Inhibitor-naïve MF Patients With Cytopenias"
+  },
+  "pmid-42922501": {
+    "grade": 2,
+    "reason": "It is a therapeutic application for sickle cell disease involving HbF induction and even reports oxygen affinity and sickling measurements, though it concerns gene-editing delivery rather than the allosteric/structural oxygen-binding mechanisms at the core of the project.",
+    "title": "LNP-mediated BCL11A Editing Corrects Sickling Phenotypes and Preserves HSPC Fitness Compared to Electroporation"
+  },
+  "nct-NCT05971433": {
+    "grade": 0,
+    "reason": "An observational trial of sympathetic activity, arrhythmias and sleep in combat-injured service members has no connection to hemoglobin oxygen binding, allostery or hemoglobin variants.",
+    "title": "Sympathetic Activity in Post-injury Outcomes: Impact on Sleep and caRdiovascular Health InvesTigation"
+  },
+  "nct-NCT06421987": {
+    "grade": 0,
+    "reason": "This trial measures cerebral blood flow and tissue oxygenation with NIRS in lymphoma survivors after chest radiation, which has nothing to do with hemoglobin's molecular oxygen-binding mechanisms, allostery, variants or modeling.",
+    "title": "Cardiopulmonary Function and Cerebral Blood Flow in Hodgkin Lymphoma Survivors"
+  },
+  "nct-NCT03299049": {
+    "grade": 0,
+    "reason": "An HIV long-acting antiretroviral dosing trial has no connection to hemoglobin oxygen binding, allostery, or sickle cell therapeutics.",
+    "title": "Efficacy, Safety and Tolerability Study of Long-acting Cabotegravir Plus Long-acting Rilpivirine (CAB LA + RPV LA) in Human-immunodeficiency Virus-1 (HIV-1) Infected Adults"
+  },
+  "nct-NCT07857538": {
+    "grade": 0,
+    "reason": "This perioperative warming trial measures peripheral perfusion index rather than hemoglobin oxygen binding, so its link to the student's work goes no further than temperature and blood gases appearing in both.",
+    "title": "Effect of Prewarming Duration on Blood Flow After Colon Resection Surgery"
+  },
+  "nct-NCT07696988": {
+    "grade": 0,
+    "reason": "The trial tests peripheral nerve stimulation for vascular perfusion in amputees and measures tissue oxygen saturation only as a clinical outcome, with no bearing on hemoglobin oxygen-binding mechanisms, allostery, variants or modeling.",
+    "title": "PNS to Improve Vascular Function and Limb Health in Veterans"
+  },
+  "nct-NCT06347094": {
+    "grade": 0,
+    "reason": "A dietary polyphenol trial on cardiometabolic risk has no bearing on hemoglobin oxygen binding, allostery, or its variants.",
+    "title": "Precision Nutrition to Improve Cardiometabolic Health With Dietary (Poly)Phenols"
+  },
+  "nct-NCT03741283": {
+    "grade": 0,
+    "reason": "A geriatric nutrition and medication-optimisation trial has no connection to hemoglobin oxygen binding, allostery, or hemoglobin variants.",
+    "title": "Optimisation of Nutrition and Medication for Acutely Admitted Older Medical Patients"
+  },
+  "nct-NCT04576455": {
+    "grade": 0,
+    "reason": "This breast cancer endocrine therapy trial has no connection to hemoglobin oxygen binding, allostery, or hemoglobinopathies.",
+    "title": "A Study Evaluating the Efficacy and Safety of Giredestrant Compared With Physician's Choice of Endocrine Monotherapy in Participants With Previously Treated Estrogen Receptor-Positive, HER2-Negative Locally Advanced or Metastatic Breast Cancer (acelERA Breast Cancer)"
+  },
+  "nct-NCT03593746": {
+    "grade": 0,
+    "reason": "An exercise and LED therapy trial in type 2 diabetes measuring glycemic control has no bearing on hemoglobin oxygen binding, allostery, variants or sickle cell therapeutics.",
+    "title": "Effects of High Intensity Interval Training and Combined Training in Type 2 Diabetic (T2D) Patients"
+  },
+  "nct-NCT06370884": {
+    "grade": 0,
+    "reason": "This fecal microbiota transplantation trial in colon surgery patients has nothing to do with hemoglobin oxygen binding; it shares only the incidental mention of carbon dioxide.",
+    "title": "Intestinal Microbiota Transplantation in Patients Undergoing Colon Resection"
+  },
+  "nct-NCT04293224": {
+    "grade": 0,
+    "reason": "A dietary weight-loss trial on cardiometabolic risk has no connection to hemoglobin oxygen binding, allostery, or hemoglobin variants.",
+    "title": "Metabolic and Bio-behavioral Effects of Following Recommendations in the Dietary Guidelines for Americans"
+  },
+  "nct-NCT07073781": {
+    "grade": 0,
+    "reason": "A probiotic trial on cognition and metabolic health in overweight adults has no bearing on hemoglobin oxygen binding, allostery, or hemoglobin variants.",
+    "title": "Probiotics, Cognition and Metabolic Health in Young Adults With Overweight or Obesity"
+  },
+  "nct-NCT07882719": {
+    "grade": 0,
+    "reason": "This ICU bed-cycling trial measures muscle activation, with NIRS muscle oxygenation only as a secondary outcome, and it has no bearing on hemoglobin oxygen-binding mechanisms, allostery, variants or modeling.",
+    "title": "Quadriceps Muscle Activation and Oxygenation Responses During Usual Care Compared to Individualized Interval and Constant Work Rate Bed-cycling. An Experimental Study."
+  },
+  "pmid-42758354": {
+    "grade": 1,
+    "reason": "This is a broad CRISPR review that mentions sickle cell disease and β-thalassemia gene therapy only in passing, so it relates to the student's therapeutic interest but does not address hemoglobin oxygen binding, allostery or structure.",
+    "title": "CRISPR-Cas9 genome editing: technological advances, delivery strategies and precision engineering of primary cells for therapeutic application in genetic disorders and diabetes mellitus"
+  },
+  "pmid-42913762": {
+    "grade": 0,
+    "reason": "The record uses hemoglobin only as a functional coating on nanoparticles for photodynamic drug delivery, and it does not address oxygen-binding physiology, allostery, variants or modeling.",
+    "title": "Haemoglobin-modified chitosan-coated magnetic nanoparticles for improved Chlorin e6 loading and photodynamic properties"
+  },
+  "pmid-42679337": {
+    "grade": 1,
+    "reason": "A clinical dosing trial of a fetal hemoglobin inducer in thalassemia is adjacent to the therapeutic side of hemoglobin disorders, but it does not address oxygen affinity, allosteric mechanisms, dissociation curves or computational modeling.",
+    "title": "Efficacy and safety of thalidomide (1 vs 2 mg/kg per day) in transfusion-dependent thalassemia: a noninferiority trial"
+  },
+  "pmid-42779985": {
+    "grade": 1,
+    "reason": "It addresses sickle cell/thalassemia therapy via gene editing, which is adjacent translational background, but says nothing about oxygen binding, allostery, or hemoglobin structural mechanisms central to the student's project.",
+    "title": "In vivo HSPC gene therapy of hemoglobinopathies without drug selection of corrected cells"
+  },
+  "nct-NCT06218355": {
+    "grade": 0,
+    "reason": "A postpartum telemedicine care-delivery trial has no connection to hemoglobin oxygen binding, allosteric regulation, variants, or sickle cell therapeutics.",
+    "title": "IMPACT: Improving Maternal Postpartum Access to Care Through Telemedicine"
+  },
+  "pmid-43100736": {
+    "grade": 0,
+    "reason": "This is a clinical nutrition study of erythrocyte indices and B12 status in vegetarians, with no bearing on hemoglobin oxygen binding, allostery or structural mechanisms.",
+    "title": "Erythrocyte alterations in older lacto-ovo-vegetarians with serum vitamin B12 within the laboratory reference interval: a cross-sectional study"
+  },
+  "nct-NCT07820111": {
+    "grade": 0,
+    "reason": "This is a GLP-1 agonist weight-loss trial in obese patients, and its only hemoglobin link is HbA1c as a glycemic marker, which has nothing to do with oxygen binding, allostery, or hemoglobin variants.",
+    "title": "Comparative Study of Different Weekly GLP-1 Receptor Agonists Among Diabetic and Non-Diabetic Patients: Clinical Trial"
+  },
+  "nct-NCT07837323": {
+    "grade": 0,
+    "reason": "This is a dietary oil trial in fatty liver disease, and it mentions hemoglobin only as glycated hemoglobin (HbA1c), a glycemic marker with no bearing on oxygen binding, allostery or hemoglobin variants.",
+    "title": "Flaxseed Oil, Olive Oil, and Their Combination on Hepatic and Metabolic Outcomes in Patients With Metabolic Dysfunction-Associated Fatty Liver Disease"
+  },
+  "nct-NCT05795140": {
+    "grade": 0,
+    "reason": "This trial tests a complement factor B inhibitor in atypical hemolytic uremic syndrome, a complement-mediated disorder with no bearing on hemoglobin oxygen binding, allostery, variants, or sickle cell therapeutics.",
+    "title": "Evaluate Long-term Safety, Tolerability and Efficacy of Iptacopan in Study Participants With aHUS"
+  },
+  "pmid-42817913": {
+    "grade": 1,
+    "reason": "This review covers sickle cell transfusion practice and alloimmunisation immunology rather than hemoglobin oxygen binding, allostery or variant structure, so it is only background in the same disease area.",
+    "title": "Red blood cell transfusion in sickle cell disease: From clinical necessity to immunological complexity"
   }
 }

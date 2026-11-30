@@ -5,7 +5,138 @@
   },
   "k": 40,
   "embeddings": false,
+  "labellingCostUsd": 0.2475,
+  "stopped": null,
   "results": [
+    {
+      "profile": "cdiff",
+      "discipline": "Microbiology",
+      "specificity": "moderate",
+      "strategy": {
+        "origin": "ai",
+        "angles": 9
+      },
+      "ranking": "lexical",
+      "labelled": 278,
+      "relevantPooled": 39,
+      "reference": {
+        "size": 60,
+        "relevant": 11,
+        "foundByOld": 0,
+        "foundByNew": 6,
+        "missedByNew": [
+          "From colonization to infection: Genomic evolution of Clostridioides difficile pathogenesis",
+          "The OMM(12) mice: a decade of dissecting host-microbiome interactions",
+          "Clostridioides difficile rewires the infant gut",
+          "Antibiotic pretreatment with ampicillin or streptomycin differentially shapes Salmonella infection kinetics and associated intestinal inflammation in mice",
+          "Dietary fiber selectively regulates intestinal persistence of probiotic bifidobacteria"
+        ]
+      },
+      "missedRelevantByNew": [
+        "From colonization to infection: Genomic evolution of Clostridioides difficile pathogenesis",
+        "Clostridioides difficile rewires the infant gut",
+        "The OMM(12) mice: a decade of dissecting host-microbiome interactions",
+        "Antibiotic pretreatment with ampicillin or streptomycin differentially shapes Salmonella infection kinetics and associated intestinal inflammation in mice",
+        "Dietary fiber selectively regulates intestinal persistence of probiotic bifidobacteria"
+      ],
+      "old": {
+        "retrieved": 300,
+        "passedFilter": 219,
+        "retrievalRecall": 0.05128205128205128,
+        "candidateRecall": 0.05128205128205128,
+        "precisionAtK": 0.05,
+        "relevantInTopK": 2,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.21010705432249804,
+        "anglesCovered": 2,
+        "costPerRelevant": 0.45999999999999996,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 5215,
+        "latencyMs": 15033
+      },
+      "new": {
+        "retrieved": 118,
+        "passedFilter": 116,
+        "retrievalRecall": 0.8717948717948718,
+        "candidateRecall": 0.6410256410256411,
+        "precisionAtK": 0.625,
+        "relevantInTopK": 25,
+        "highlyRelevantInTopK": 10,
+        "ndcgAtK": 0.72273802429466,
+        "anglesCovered": 8,
+        "costPerRelevant": 0.0368,
+        "estimatedUnlabelledRelevant": 4,
+        "scanned": 171,
+        "latencyMs": 45079
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "spectinomycin",
+      "discipline": "Experimental evolution",
+      "specificity": "niche",
+      "strategy": {
+        "origin": "ai",
+        "angles": 8
+      },
+      "ranking": "lexical",
+      "labelled": 193,
+      "relevantPooled": 6,
+      "reference": {
+        "size": 60,
+        "relevant": 2,
+        "foundByOld": 2,
+        "foundByNew": 1,
+        "missedByNew": [
+          "The Molecular Basis of Fitness Costs and Compensatory Evolution in Antimicrobial Resistance"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Predicting antibiotic resistance evolution by mapping the local fitness landscape",
+        "The Molecular Basis of Fitness Costs and Compensatory Evolution in Antimicrobial Resistance"
+      ],
+      "old": {
+        "retrieved": 133,
+        "passedFilter": 114,
+        "retrievalRecall": 0.5,
+        "candidateRecall": 0.5,
+        "precisionAtK": 0.07692307692307693,
+        "relevantInTopK": 3,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.4606718490801793,
+        "anglesCovered": 2,
+        "costPerRelevant": 0.30666666666666664,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 136,
+        "latencyMs": 3238
+      },
+      "new": {
+        "retrieved": 132,
+        "passedFilter": 124,
+        "retrievalRecall": 0.6666666666666666,
+        "candidateRecall": 0.5,
+        "precisionAtK": 0.075,
+        "relevantInTopK": 3,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.5556413869038799,
+        "anglesCovered": 3,
+        "costPerRelevant": 0.30666666666666664,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 425,
+        "latencyMs": 35750
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
     {
       "profile": "hemoglobin",
       "discipline": "Biochemistry / biophysics",
@@ -15,57 +146,194 @@
         "angles": 9
       },
       "ranking": "lexical",
-      "labelled": 244,
-      "relevantPooled": 25,
+      "labelled": 284,
+      "relevantPooled": 24,
       "reference": {
         "size": 60,
-        "relevant": 4,
+        "relevant": 5,
         "foundByOld": 0,
-        "foundByNew": 1,
+        "foundByNew": 2,
         "missedByNew": [
-          "Controlling Hemoglobin F Expression in Sickle Cell Disease and \u03b2-thalassemia",
-          "Clinical base editing for \u03b2-hemoglobinopathies across different genetic backgrounds",
+          "Controlling Hemoglobin F Expression in Sickle Cell Disease and β-thalassemia",
+          "Clinical base editing for β-hemoglobinopathies across different genetic backgrounds",
           "Core physical principles of allostery"
         ]
       },
       "missedRelevantByNew": [
-        "Controlling Hemoglobin F Expression in Sickle Cell Disease and \u03b2-thalassemia",
+        "Controlling Hemoglobin F Expression in Sickle Cell Disease and β-thalassemia",
         "Core physical principles of allostery",
-        "Clinical base editing for \u03b2-hemoglobinopathies across different genetic backgrounds"
+        "Clinical base editing for β-hemoglobinopathies across different genetic backgrounds"
       ],
       "old": {
-        "retrieved": 400,
-        "passedFilter": 286,
+        "retrieved": 300,
+        "passedFilter": 201,
         "retrievalRecall": 0,
         "candidateRecall": 0,
         "precisionAtK": 0,
         "relevantInTopK": 0,
         "highlyRelevantInTopK": 0,
-        "ndcgAtK": 0.1344181439367615,
+        "ndcgAtK": 0.12588740517128197,
         "anglesCovered": 0,
         "costPerRelevant": null,
         "estimatedUnlabelledRelevant": 0,
-        "scanned": 6149,
-        "latencyMs": 7024
+        "scanned": 5641,
+        "latencyMs": 15041
       },
       "new": {
-        "retrieved": 104,
-        "passedFilter": 98,
-        "retrievalRecall": 0.88,
-        "candidateRecall": 0.72,
-        "precisionAtK": 0.47368421052631576,
+        "retrieved": 91,
+        "passedFilter": 85,
+        "retrievalRecall": 0.875,
+        "candidateRecall": 0.75,
+        "precisionAtK": 0.45,
         "relevantInTopK": 18,
         "highlyRelevantInTopK": 2,
-        "ndcgAtK": 0.6351602785830915,
+        "ndcgAtK": 0.618486329187326,
         "anglesCovered": 6,
-        "costPerRelevant": 0.0511,
+        "costPerRelevant": 0.05111111111111111,
         "estimatedUnlabelledRelevant": 0,
-        "scanned": 158,
-        "latencyMs": 14504
+        "scanned": 129,
+        "latencyMs": 44529
       },
       "expanded": {
         "zenodoRetrieved": 0,
-        "regulatoryInWindow": 27,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "ripples",
+      "discipline": "Systems neuroscience",
+      "specificity": "moderate",
+      "strategy": {
+        "origin": "ai",
+        "angles": 8
+      },
+      "ranking": "lexical",
+      "labelled": 187,
+      "relevantPooled": 39,
+      "reference": {
+        "size": 60,
+        "relevant": 13,
+        "foundByOld": 13,
+        "foundByNew": 11,
+        "missedByNew": [
+          "Dual-mode dynamics in hippocampal populations enable rapid and precise spatial coding",
+          "Chemogenetic hyperpolarization in the entorhinal cortex during sleep facilitates delta oscillations and memory consolidation"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Chemogenetic hyperpolarization in the entorhinal cortex during sleep facilitates delta oscillations and memory consolidation",
+        "Sleep and Memory: Consolidation, Updating, and State-Dependent Control",
+        "Dual-mode dynamics in hippocampal populations enable rapid and precise spatial coding"
+      ],
+      "old": {
+        "retrieved": 300,
+        "passedFilter": 239,
+        "retrievalRecall": 0.8974358974358975,
+        "candidateRecall": 0.41025641025641024,
+        "precisionAtK": 0.4,
+        "relevantInTopK": 16,
+        "highlyRelevantInTopK": 4,
+        "ndcgAtK": 0.5733245533342655,
+        "anglesCovered": 5,
+        "costPerRelevant": 0.057499999999999996,
+        "estimatedUnlabelledRelevant": 21,
+        "scanned": 331,
+        "latencyMs": 2991
+      },
+      "new": {
+        "retrieved": 69,
+        "passedFilter": 61,
+        "retrievalRecall": 0.9230769230769231,
+        "candidateRecall": 0.6923076923076923,
+        "precisionAtK": 0.675,
+        "relevantInTopK": 27,
+        "highlyRelevantInTopK": 6,
+        "ndcgAtK": 0.6922752794463599,
+        "anglesCovered": 7,
+        "costPerRelevant": 0.03407407407407407,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 122,
+        "latencyMs": 19146
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "coral",
+      "discipline": "Marine ecology",
+      "specificity": "broad",
+      "strategy": {
+        "origin": "ai",
+        "angles": 9
+      },
+      "ranking": "lexical",
+      "labelled": 167,
+      "relevantPooled": 49,
+      "reference": {
+        "size": 60,
+        "relevant": 13,
+        "foundByOld": 13,
+        "foundByNew": 8,
+        "missedByNew": [
+          "Cell-cycle dynamics in cnidarian-dinoflagellate symbioses",
+          "Rapid coral bleaching recovery via symbiont transfer from healthy corals",
+          "Stepwise evolution of composite phenotypes underlies the emergence of photo-endosymbiosis",
+          "High-throughput phenotyping reveals nutrient availability alters thermal performance in two Symbiodiniaceae species",
+          "Signals of rapid genetic change in reef coral over time and following mass mortality"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Stepwise evolution of composite phenotypes underlies the emergence of photo-endosymbiosis",
+        "High-throughput phenotyping reveals nutrient availability alters thermal performance in two Symbiodiniaceae species",
+        "Colony geometric complexity predicts the co-occurrence of coral photosymbiont genera",
+        "Host genetics structure Symbiodiniaceae and prokaryotic assemblages and their co-variation in sympatric fire coral species",
+        "Cell-cycle dynamics in cnidarian-dinoflagellate symbioses",
+        "Rapid coral bleaching recovery via symbiont transfer from healthy corals",
+        "Signals of rapid genetic change in reef coral over time and following mass mortality",
+        "Self-generated oxygen limitation drives coral outcomes during marine heatwaves",
+        "CnidoSite: A Multi-Omics Database for Cnidarians",
+        "Turbid coastal reefs act as paradoxical climate refugia for corals",
+        "Cooling and shading corals: in-situ mitigation of bleaching through engineered refuges"
+      ],
+      "old": {
+        "retrieved": 277,
+        "passedFilter": 246,
+        "retrievalRecall": 0.9591836734693877,
+        "candidateRecall": 0.5510204081632653,
+        "precisionAtK": 0.675,
+        "relevantInTopK": 27,
+        "highlyRelevantInTopK": 11,
+        "ndcgAtK": 0.715691992467121,
+        "anglesCovered": 8,
+        "costPerRelevant": 0.03407407407407407,
+        "estimatedUnlabelledRelevant": 21,
+        "scanned": 283,
+        "latencyMs": 11602
+      },
+      "new": {
+        "retrieved": 55,
+        "passedFilter": 53,
+        "retrievalRecall": 0.7755102040816326,
+        "candidateRecall": 0.6122448979591837,
+        "precisionAtK": 0.75,
+        "relevantInTopK": 30,
+        "highlyRelevantInTopK": 17,
+        "ndcgAtK": 0.8163924131616674,
+        "anglesCovered": 8,
+        "costPerRelevant": 0.030666666666666665,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 78,
+        "latencyMs": 30906
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
         "passing": 0,
         "relevant": []
       }

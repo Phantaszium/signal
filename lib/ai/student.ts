@@ -115,12 +115,15 @@ export async function suggestSearchTerms(
   const started = Date.now();
   const meta = { workflow: "terms" as const, userId };
   try {
-    const message = await anthropic().messages.create({
+    // Server-side fallbacks: pathogen and resistance research is sometimes declined.
+    const message = await anthropic().beta.messages.create({
       model: env.model(),
       max_tokens: 4000,
       system: TERMS_PROMPT,
       messages: [{ role: "user", content: `<description>\n${description.slice(0, 5000)}\n</description>` }],
       output_config: { effort: "low", format: zodOutputFormat(termsSchema) },
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
     });
     await track(meta, env.model(), started, { message });
     const parsed = termsSchema.safeParse(readJson(message));

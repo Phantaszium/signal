@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "profileHash": "3b72ecbe54457382",
+  "angles": [
+    {
+      "id": "spectinomycin-resistance-mechani",
+      "label": "Spectinomycin resistance mechanisms",
+      "kind": "core",
+      "groups": [
+        [
+          "spectinomycin",
+          "spectinomycin resistance",
+          "spectinomycin-resistant"
+        ],
+        [
+          "resistance mutation",
+          "resistant mutants",
+          "adaptation",
+          "evolution",
+          "mechanism of resistance"
+        ]
+      ]
+    },
+    {
+      "id": "vibrio-natriegens-antibiotics",
+      "label": "Vibrio natriegens antibiotics",
+      "kind": "core",
+      "groups": [
+        [
+          "Vibrio natriegens",
+          "V. natriegens"
+        ],
+        [
+          "antibiotic",
+          "antimicrobial",
+          "resistance",
+          "spectinomycin",
+          "aminoglycoside"
+        ]
+      ]
+    },
+    {
+      "id": "ribosomal-protein-s5-mutations",
+      "label": "Ribosomal protein S5 mutations",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "rpsE",
+          "ribosomal protein S5",
+          "16S rRNA",
+          "30S subunit",
+          "helix 34"
+        ],
+        [
+          "mutation",
+          "substitution",
+          "resistance",
+          "variant"
+        ]
+      ]
+    },
+    {
+      "id": "morbidostat-evolution",
+      "label": "Morbidostat evolution",
+      "kind": "method",
+      "groups": [
+        [
+          "morbidostat",
+          "continuous culture",
+          "chemostat",
+          "turbidostat"
+        ],
+        [
+          "antibiotic resistance",
+          "drug resistance",
+          "experimental evolution",
+          "adaptive evolution"
+        ]
+      ]
+    },
+    {
+      "id": "experimental-evolution-of-resist",
+      "label": "Experimental evolution of resistance",
+      "kind": "method",
+      "groups": [
+        [
+          "experimental evolution",
+          "adaptive laboratory evolution",
+          "laboratory evolution",
+          "evolution experiment"
+        ],
+        [
+          "antibiotic resistance",
+          "aminoglycoside",
+          "spectinomycin",
+          "resistance mutations"
+        ]
+      ]
+    },
+    {
+      "id": "fitness-cost-of-resistance",
+      "label": "Fitness cost of resistance",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "fitness cost",
+          "fitness trade-off",
+          "compensatory mutation",
+          "growth rate cost"
+        ],
+        [
+          "antibiotic resistance",
+          "ribosomal mutation",
+          "resistant mutants"
+        ]
+      ]
+    },
+    {
+      "id": "aminoglycoside-resistance-in-vib",
+      "label": "Aminoglycoside resistance in Vibrio",
+      "kind": "application",
+      "groups": [
+        [
+          "aminoglycoside",
+          "streptomycin",
+          "kanamycin",
+          "gentamicin"
+        ],
+        [
+          "resistance"
+        ],
+        [
+          "Vibrio",
+          "Vibrionaceae"
+        ]
+      ]
+    },
+    {
+      "id": "v-natriegens-chassis",
+      "label": "V. natriegens chassis",
+      "kind": "exploratory",
+      "groups": [
+        [
+          "Vibrio natriegens",
+          "V. natriegens"
+        ]
+      ]
+    }
+  ],
+  "origin": "ai",
+  "model": "claude-opus-5",
+  "generatedAt": "2026-11-30T13:47:45.854Z"
+}

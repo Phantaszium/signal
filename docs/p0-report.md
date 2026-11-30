@@ -42,18 +42,33 @@ Reading:
 * The new pipeline puts far more relevant papers in front of the AI in every
   profile except the niche one, where both find almost nothing (6 relevant
   records exist in the pool at all).
-* **Retrieval recall regresses on broad fields.** For coral, the old single OR
-  query retrieved 96% of the pooled relevant records and the new angles 78%;
-  PubMed's best-match list found 5 relevant coral papers the new searches
-  missed. The old pipeline then could not get most of them into its top 40
-  (candidate recall 0.55 vs 0.61), but the gap in retrieval is real. Likely
-  fix: raise the per-angle limit (40) and the exploratory limit (25) for broad
-  topics; this costs API calls, not AI. Not yet tested.
+* **Coral retrieval "regression": mostly source noise; caps are not the
+  cause (validated 2026-11-30).** The first report showed coral retrieval
+  recall at 96% old vs 78% new. Reruns showed this swings with live-source
+  health (Europe PMC had a multi-hour outage on 2026-11-30; one run got
+  nothing for coral from any source). Benchmark runs now record per-source
+  health and flag degraded runs as not comparable. In a run with every source
+  healthy (coral):
+
+  | | Retrieval recall | Relevant in top 40 | Highly relevant in top 40 | nDCG | Angles at cap |
+  |---|---|---|---|---|---|
+  | old | 0.94 | 27 | 11 | 0.69 | — |
+  | new (base) | 0.85 | 28 | 16 | 0.80 | 0 |
+  | new (base, repeated) | 0.91 | 29 | 18 | 0.84 | 0 |
+  | new, wider caps (100 per angle, 40 exploratory) | 0.81 | 27 | 17 | 0.82 | 0 |
+
+  No coral angle reaches its cap, so raising caps cannot help, and the wide
+  variant is within run-to-run noise of the base. The remaining gap in raw
+  retrieval (old fetches ~280 records, new ~70) does not reach the ranked
+  list: the new pipeline puts as many relevant and more highly relevant papers
+  in the top 40. **Decision: caps unchanged.** Healthy rows for the other
+  profiles agree (base, repeat and wide within noise).
 * Live sources change daily, so repeated runs over the same window differ by a
   few records (new indexing).
-* Retrieval and ranking latency: 19–45 s new vs 3–15 s old, almost all of it
-  PubMed angles at NCBI's keyless rate of 3 requests/s. A free NCBI API key
-  (10/s) would cut this roughly threefold.
+* Retrieval and ranking latency: 19–45 s new vs 3–15 s old. Correction: some
+  earlier benchmark runs did not load `.env.local` and ran PubMed without the
+  NCBI key that production already has; those latencies are overstated.
+  Benchmarks now load the app's keys themselves.
 
 ## 2. The cheap screen (measured)
 
@@ -74,7 +89,26 @@ fails) computed from those answers.
   recall-first instruction); switching it off is a one-line change if a larger
   labelled set confirms Haiku alone holds recall.
 * Caveat: the labels come from Claude Opus, so this measures agreement with
-  Opus's judgement, not with a person's.
+  Opus's judgement, not with a person's. A blind human review of 62 papers
+  (stratified by AI grade, Haiku rejections, old/new disagreement, and broad
+  vs niche topics) is in progress; see `benchmark/review/`.
+
+**Escalation, measured separately (rerun 2026-11-30, 1,017 records).** An
+earlier rerun was invalid (no API key loaded, every call failed open); the
+benchmark now refuses to run without a key, a missing key is classified as a
+blocking auth failure, and failed answers are never cached.
+
+* Haiku alone: recall of grade ≥ 2 = 1.0 on every profile.
+* Escalation sent 269 records to Sonnet and ruled out 51. Cost of escalation
+  ≈ $1.09; full assessments avoided ≈ $1.02 (at $0.02 each). Net: roughly
+  break-even.
+* It ruled out one grade-2 spectinomycin paper that Haiku alone would have
+  passed (policy recall 0.83 on that profile).
+* Kept for now, as instructed. Production now records Haiku's own answer
+  next to the final one, and a deterministic 10% of escalation rejections are
+  still fully assessed (`SIGNAL_ESCALATION_AUDIT_RATE`), so the admin cost
+  report shows escalation's cost, the assessments it avoided, and how often
+  it rejected something the full read judged relevant.
 
 ## 3. Token usage and costs
 
@@ -153,8 +187,8 @@ unread-candidate caveat.
 
 ## 7. Remaining issues
 
-1. **Retrieval recall on broad topics** (coral −18 points). Try larger
-   per-angle limits for topics whose angles hit the limit.
+1. ~~Retrieval recall on broad topics~~: resolved as source noise; caps
+   unchanged (section 1).
 2. **Embeddings unmeasured.** Needs `VOYAGE_API_KEY` locally and in Vercel.
 3. **Labels unreviewed.** About 935 AI-drafted labels; a person should review
    at least the grade-2/3 ones and a sample of grade-0/1.
@@ -162,7 +196,7 @@ unread-candidate caveat.
    0006 (and 0005).
 5. **Sweep capacity.** Four accounts at a time within a 240 s budget handles
    the 10–20 student pilot; beyond ~50 accounts, fan out per account.
-6. **Latency**: an NCBI API key would make PubMed searches ~3× faster.
+6. ~~Latency: add an NCBI key~~: production already has one (see section 1).
 7. Two labelling calls were still declined after fallback (pathogen
    abstracts); they are simply unlabelled.
 
@@ -176,8 +210,17 @@ unread-candidate caveat.
   `publications`, `evaluations`, `profiles`. Extension `vector`.
 * **Existing data unaffected**, verified by the migration test: every
   pre-existing row is byte-identical after applying both, twice.
-* One default changes: new accounts get `digest_frequency = 'smart'`.
-  Existing accounts keep their setting.
+* **Verified against production data (2026-11-30, read-only).** Production's
+  tables and columns match migrations 0001–0004 exactly. A copy of every
+  production row (2 profiles, 2 topics, 221 publications, 143 evaluations, 8
+  runs, 1 approved email) was loaded into a test database; 0005, 0006 (twice)
+  and 0006c left every row unchanged; 0006b would move only the 2026-11-15
+  account; the rollbacks restored the copy exactly.
+* **Correction:** the default change to `'smart'` is no longer in 0006. The
+  code now in production reads `FREQUENCY_LABEL[digestFrequency]` and would
+  crash for a new account created with `'smart'` before the deploy. It is in
+  `0006c_default_smart_briefings.sql`, applied **after** the deploy. Existing
+  accounts keep their setting.
 * `0006b` (separate, not automatic) moves only accounts that never chose a
   mode. On production that is the account created 2026-11-15 (pre-onboarding,
   still on the old default). Your test account chose "daily" during
@@ -186,5 +229,9 @@ unread-candidate caveat.
   the migrations added; the test confirms the original data is restored
   exactly. Rolling back loses cost and analytics history and screened-out
   verdicts.
-* Order: apply 0005, then 0006 in the Supabase SQL editor; then (optional)
-  0006b. Then deploy. The current production code works with the new schema.
+* Order: apply 0005, then 0006 in the Supabase SQL editor (safe for the code
+  now in production). Test the preview. Deploy. Then 0006c, then (optional)
+  0006b. Undo for 0006c: set the default back to `'daily'`.
+* **Testing without emailing existing users:** `SIGNAL_RESTRICT_TO_EMAILS`
+  (addresses or `@domain` entries) limits both email sending and the sweep's
+  account list. Set it on Preview while testing against the shared database.

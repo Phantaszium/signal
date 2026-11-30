@@ -2,7 +2,19 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { collectBatch, submitBatch, type BatchRequest } from "@/lib/ai/batch";
-import { evaluateNow, mapWithConcurrency } from "@/lib/ai/evaluate";
+import Anthropic from "@anthropic-ai/sdk";
+import { evaluateNow, mapWithConcurrency, type EvaluationOutcome } from "@/lib/ai/evaluate";
+import {
+  AI_FAILURE_COPY,
+  averageCost,
+  BLOCKING_KINDS,
+  BUDGET,
+  checkBudget,
+  classifyAiError,
+  recordUsage,
+  type AiErrorKind,
+} from "@/lib/ai/usage";
+import { env } from "@/lib/env";
 import {
   claimDigestPeriod,
   claimOnDemandSlot,
@@ -29,7 +41,7 @@ import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db
 import { listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
 import { digestDue, digestWindow, selectDigestEntries } from "@/lib/digests/plan";
-import { emailConfigured, sendAlertEmail, sendDigestEmail } from "@/lib/email/digest";
+import { emailConfigured, recentAdminAlert, sendAdminAlert, sendAlertEmail, sendDigestEmail } from "@/lib/email/digest";
 import { angleMatches, deriveStrategy, describeAngle, foldText, strategyIsCurrent } from "@/lib/discovery/angles";
 import { rankTopicRecords, runEmbeddings, topicEmbeddings, type StrategyWithEmbeddings } from "@/lib/discovery/rank";
 import { generateStrategy } from "@/lib/discovery/strategy";
@@ -42,7 +54,7 @@ import { searchPubMedAngles } from "@/lib/ingestion/pubmed";
 import { fetchRegulatory } from "@/lib/ingestion/regulatory";
 import { searchZenodoAngles } from "@/lib/ingestion/zenodo";
 import { tfidfSimilarities, topicQueryText } from "@/lib/ranking/hybrid";
-import { costUsd } from "@/lib/monitoring/cost";
+import { costUsd, ESTIMATE } from "@/lib/monitoring/cost";
 import { diagnoseTopic } from "@/lib/monitoring/diagnosis";
 import { topicStatus } from "@/lib/monitoring/status";
 import { allocateCandidates, BACKFILL_DAYS, daysBefore, topicWindow, type Candidate } from "@/lib/monitoring/plan";
@@ -164,6 +176,7 @@ async function ensureStrategy(
   topic: MonitoringTopic,
   context: string,
   deadline: number,
+  userId: string,
 ): Promise<{ strategy: StrategyWithEmbeddings; changed: boolean }> {
   const cached = topic.strategy as StrategyWithEmbeddings | null | undefined;
   if (
@@ -175,7 +188,7 @@ async function ensureStrategy(
   const left = deadline - Date.now();
   const strategy =
     left > 40_000
-      ? await generateStrategy(topic.profile, { context, timeoutMs: Math.min(25_000, left - 15_000) })
+      ? await generateStrategy(topic.profile, { context, timeoutMs: Math.min(25_000, left - 15_000), userId, topicId: topic.id })
       : deriveStrategy(topic.profile);
   return { strategy, changed: true };
 }
@@ -215,7 +228,7 @@ async function gather(
   // ---- 1. strategies, then retrieval, topic by topic (NCBI rate limit)
   const perTopicRecords: { topic: MonitoringTopic; strategy: StrategyWithEmbeddings; check: TopicCheck; records: Retrieved[]; changed: boolean }[] = [];
   for (const topic of activeTopics) {
-    const { strategy, changed } = await ensureStrategy(topic, context, opts.deadline);
+    const { strategy, changed } = await ensureStrategy(topic, context, opts.deadline, account.id);
     const window = topicWindow(topic, opts.now);
     const has = (s: SourceKey) => topic.sources.includes(s);
     const lim = window.backfill ? LIMITS.backfill : LIMITS.monitoring;
@@ -482,6 +495,10 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
         const kind = e.assessment.relevanceKind ?? "unknown";
         rejected[kind] = (rejected[kind] ?? 0) + 1;
       }
+      const failedKinds: Record<string, number> = {};
+      for (const e of searched) {
+        if (e.status === "failed") failedKinds[kindOfError(e.error)] = (failedKinds[kindOfError(e.error)] ?? 0) + 1;
+      }
       const cost = searched.reduce(
         (n, e) => n + (e.assessment?.usage ? costUsd(e.assessment.usage, e.assessment.model) : 0),
         0,
@@ -489,6 +506,7 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
       return {
         ...check,
         rejected,
+        failedKinds,
         costUsd: Math.round(cost * 10000) / 10000,
         assessed: searched.filter((e) => e.status === "done").length,
         failedAssessments: searched.filter((e) => e.status === "failed").length,
@@ -503,13 +521,24 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
   const assessed = diagnostics.topics.reduce((n, t) => n + (t.assessed ?? 0), 0);
   const allFailed = queued > 0 && evaluations.length > 0 && evaluations.every((e) => e.status === "failed");
   const completedAt = new Date().toISOString();
+  // The most common AI failure, if failures dominated: reported as "could
+  // not assess", never as a quiet topic.
+  const kinds = new Map<string, number>();
+  for (const e of evaluations) if (e.status === "failed") kinds.set(kindOfError(e.error), (kinds.get(kindOfError(e.error)) ?? 0) + 1);
+  const [topKind, topCount] = [...kinds.entries()].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
+  if (topKind && topKind in AI_FAILURE_COPY) diagnostics.aiFailure = { kind: topKind, count: topCount };
 
   await updateRun(run.id, {
     status: allFailed ? "failed" : "complete",
     diagnostics,
-    error: allFailed ? "No candidates could be assessed. They will be retried in the next check." : null,
+    error: allFailed
+      ? topKind && topKind in AI_FAILURE_COPY
+        ? aiFailureMessage(topKind as AiErrorKind)
+        : "No candidates could be assessed. They will be retried in the next check."
+      : null,
     completedAt,
   });
+  if (topKind && BLOCKING_KINDS.has(topKind as AiErrorKind)) await alertAdmins(topKind as AiErrorKind, `run ${run.id}`);
 
   if (!allFailed) {
     // Fully checked: every source answered and every candidate was assessed.
@@ -598,11 +627,86 @@ export async function failIfStale(run: RunRecord): Promise<boolean> {
 }
 
 /** Fail a run and its pending assessments. Its topics are not marked checked. */
-async function abandonRun(runId: string, itemReason: string, message: string): Promise<void> {
+async function abandonRun(runId: string, itemReason: string, message: string, kind?: AiErrorKind): Promise<void> {
   for (const p of await pendingEvaluations(runId)) {
-    await saveEvaluation(p.userId, p.publicationId, runId, { ok: false, reason: itemReason });
+    await saveEvaluation(p.userId, p.publicationId, runId, { ok: false, reason: itemReason, kind });
   }
-  await updateRun(runId, { status: "failed", error: message, completedAt: new Date().toISOString() });
+  const run = kind ? await getRun(runId) : null;
+  await updateRun(runId, {
+    status: "failed",
+    error: message,
+    completedAt: new Date().toISOString(),
+    ...(run && kind ? { diagnostics: { ...run.diagnostics, aiFailure: { kind, count: run.diagnostics.topics.reduce((n, t) => n + t.queued, 0) } } } : {}),
+  });
+}
+
+/** The failure kind stored at the start of an evaluation's error ("no_credit: ..."). */
+function kindOfError(error: string | null): string {
+  const m = error?.match(/^([a-z_]+):/);
+  return m ? m[1] : "unknown";
+}
+
+/** A run that cannot assess anything: say why, in the words a student sees. */
+function aiFailureMessage(kind: AiErrorKind): string {
+  return `${AI_FAILURE_COPY[kind]} They will be assessed in the next check.`;
+}
+
+/**
+ * Assess candidates now, with direct calls (manual and onboarding checks).
+ * Checks the spending limit first, and stops sending work as soon as a
+ * failure that will hit every call (no credit, bad key, limit) appears.
+ */
+async function assessDirect(
+  account: Account,
+  topicsList: MonitoringTopic[],
+  candidates: Candidate[],
+  runId: string,
+  workflow: "monitoring" | "onboarding",
+): Promise<void> {
+  if (!candidates.length) return;
+  const estimate = candidates.length * (await averageCost("assessment", false, ESTIMATE.assessmentDirect));
+  const budget = await checkBudget(estimate, account.isAdmin ? undefined : account.id);
+  if (!budget.ok) {
+    log("budget", { run: runId, user: account.id, scope: budget.scope, spent: budget.spent, limit: budget.limit });
+    for (const c of candidates) {
+      await saveEvaluation(account.id, c.publication.id, runId, { ok: false, reason: "daily spending limit reached", kind: "budget_exceeded" });
+    }
+    await recordUsage([{ workflow, stage: "assessment", userId: account.id, runId, model: env.model(), ok: false, errorKind: "budget_exceeded" }]);
+    return;
+  }
+  let blocked: AiErrorKind | null = null;
+  await mapWithConcurrency(candidates, 8, async (c) => {
+    const outcome: EvaluationOutcome = blocked
+      ? { ok: false, reason: "not sent after an earlier failure", kind: blocked }
+      : await evaluateNow(topicsList, c.publication, account.student, { workflow, userId: account.id, runId, topicId: c.topicId });
+    if (!outcome.ok && outcome.kind && BLOCKING_KINDS.has(outcome.kind)) blocked = outcome.kind;
+    await saveEvaluation(account.id, c.publication.id, runId, outcome);
+  });
+}
+
+/**
+ * Email the admins when AI work is blocked for everyone (no credit, bad key,
+ * spending limit). At most once per kind every 12 hours.
+ */
+async function alertAdmins(kind: AiErrorKind, context: string): Promise<void> {
+  try {
+    if (!emailConfigured() || !env.adminEmails().length) return;
+    const recent = await recentAdminAlert(kind, 12 * 3_600_000);
+    if (recent) return;
+    await sendAdminAlert(
+      `PaperPuffin: AI assessments blocked (${kind})`,
+      `PaperPuffin could not assess papers: ${kind}. ${
+        kind === "no_credit"
+          ? "The Anthropic account is out of credit; add credit in the Anthropic Console."
+          : kind === "budget_exceeded"
+            ? `The daily AI spending limit was reached (SIGNAL_DAILY_AI_BUDGET_USD = $${BUDGET.dailyUsd}).`
+            : "The Anthropic API key was rejected."
+      } Affected work is retried in the next check. Context: ${context}.`,
+    );
+    await recordUsage([{ workflow: "system", stage: "admin_alert", model: kind, ok: true }]);
+  } catch (error) {
+    console.error("[paperpuffin:admin-alert] failed", error);
+  }
 }
 
 /** Run a manual check to completion. */
@@ -637,10 +741,7 @@ export async function runManual(account: Account, runId: string): Promise<void> 
       })),
     );
 
-    await mapWithConcurrency(candidates, 8, async (c) => {
-      const outcome = await evaluateNow(active, c.publication, account.student);
-      await saveEvaluation(account.id, c.publication.id, runId, outcome);
-    });
+    await assessDirect(account, active, candidates, runId, "monitoring");
 
     const run = (await getRun(runId))!;
     await completeRun(run, active);
@@ -685,6 +786,10 @@ export async function runScheduledSweep(): Promise<SweepReport> {
   );
 
   const report: SweepReport = { accounts: due.length, runs: 0, requests: 0, batchIds: [], skipped: 0 };
+  // Set when the AI service refuses all work (no credit, bad key, limit):
+  // later accounts are still searched, but their runs fail with that reason
+  // instead of each paying for a rejected submission.
+  let blocked: AiErrorKind | null = null;
   for (const { account, active } of due) {
     if (Date.now() - started > SWEEP_BUDGET_MS) {
       report.skipped += 1;
@@ -728,6 +833,17 @@ export async function runScheduledSweep(): Promise<SweepReport> {
       // failed by failIfStale and its topics re-checked next time.
       await createRun({ id: runId, userId: account.id, mode: "scheduled", status: "running", diagnostics });
       openRun = runId;
+      const estimate = requests.length * (await averageCost("assessment", true, ESTIMATE.assessmentBatch));
+      const budget = blocked ? null : await checkBudget(estimate, account.isAdmin ? undefined : account.id);
+      const stop: AiErrorKind | null = blocked ?? (budget && !budget.ok ? "budget_exceeded" : null);
+      if (stop) {
+        await upsertPublications(candidates.map((c) => c.publication));
+        await insertPendingEvaluations(candidates.map((c) => ({ userId: account.id, runId, topicId: c.topicId, publicationId: c.publication.id, prefilterScore: c.prefilter, discovery: c.discovery, profileHash: c.profileHash })));
+        await abandonRun(runId, "not submitted", aiFailureMessage(stop), stop);
+        if (stop === "budget_exceeded") await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId, model: env.model(), ok: false, errorKind: stop }]);
+        report.runs += 1;
+        continue;
+      }
       await upsertPublications(candidates.map((c) => c.publication));
       await insertPendingEvaluations(
         candidates.map((c, i) => ({
@@ -749,10 +865,22 @@ export async function runScheduledSweep(): Promise<SweepReport> {
       report.batchIds.push(batchId);
     } catch (error) {
       console.error(`[paperpuffin:run] scheduled sweep failed for account ${account.id}`, error);
+      // Tell an AI failure (credit, key, rate limit) apart from our own bugs.
+      const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : null;
+      if (kind) {
+        await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId: openRun, model: env.model(), ok: false, errorKind: kind }]);
+        if (BLOCKING_KINDS.has(kind)) {
+          blocked = kind;
+          await alertAdmins(kind, "scheduled sweep");
+        }
+      }
       if (openRun) {
-        await abandonRun(openRun, "not submitted", "The scheduled check could not be submitted. It will run again tomorrow.").catch(
-          () => {},
-        );
+        await abandonRun(
+          openRun,
+          "not submitted",
+          kind ? aiFailureMessage(kind) : "The scheduled check could not be submitted. It will run again tomorrow.",
+          kind ?? undefined,
+        ).catch(() => {});
       }
     }
   }
@@ -792,10 +920,15 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
     if (run.mode !== "scheduled" || !run.batchId || run.status !== "evaluating") continue;
     report.batchesChecked += 1;
     try {
-      const status = await collectBatch(run.batchId, run.diagnostics.topicOrder);
+      const pending = await pendingEvaluations(run.id);
+      const byCustomId = new Map(pending.map((p) => [p.customId, p.publicationId]));
+      const status = await collectBatch(run.batchId, run.diagnostics.topicOrder, {
+        userId: run.userId,
+        runId: run.id,
+        publicationOf: (id) => byCustomId.get(id),
+      });
       if (!status.done) continue;
       const [account, active] = await Promise.all([getAccount(run.userId), listTopics(run.userId)]);
-      const pending = await pendingEvaluations(run.id);
       const declined: string[] = [];
       for (const p of pending) {
         const outcome = (p.customId && status.results.get(p.customId)) || {
@@ -813,7 +946,12 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
         .filter((t): t is MonitoringTopic => Boolean(t));
       const retry = (await publicationsByIds(declined)).slice(0, MAX_DECLINED_RETRIES);
       await mapWithConcurrency(retry, 6, async (pub) => {
-        await saveEvaluation(run.userId, pub.id, run.id, await evaluateNow(ordered, pub, account?.student));
+        await saveEvaluation(
+          run.userId,
+          pub.id,
+          run.id,
+          await evaluateNow(ordered, pub, account?.student, { workflow: "monitoring", userId: run.userId, runId: run.id }),
+        );
       });
       for (const id of declined) {
         if (!retry.some((p) => p.id === id)) {

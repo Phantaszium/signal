@@ -84,6 +84,8 @@ export interface TopicCheck {
   rejected?: Partial<Record<string, number>>;
   /** Estimated AI cost of this topic's assessments, in US dollars. */
   costUsd?: number;
+  /** Failed assessments by kind of failure (no_credit, rate_limited, ...). */
+  failedKinds?: Partial<Record<string, number>>;
 }
 
 export interface AngleCheck {
@@ -105,6 +107,12 @@ export interface RunDiagnostics {
   topicOrder: string[];
   topics: TopicCheck[];
   durationMs?: number;
+  /**
+   * Set when the AI service failed for the run as a whole (no credit,
+   * spending limit, rate limit...), so the run is reported as "could not
+   * assess", never as "nothing relevant".
+   */
+  aiFailure?: { kind: string; count: number };
 }
 
 export type RunMode = "scheduled" | "manual";

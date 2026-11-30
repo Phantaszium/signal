@@ -3,6 +3,7 @@ import { evidenceCaveat, KIND_INFO, kindOf } from "@/lib/discovery/kinds";
 
 import { Resend } from "resend";
 import { env } from "@/lib/env";
+import { db } from "@/lib/supabase/admin";
 import type { Account } from "@/lib/db/accounts";
 import type { DigestRecord } from "@/lib/db/digests";
 import { RELEVANCE_LABEL, SIGNIFICANCE_LABEL, relevanceClass } from "@/lib/developments";
@@ -134,4 +135,26 @@ export async function sendAlertEmail(
   const intro = `PaperPuffin found ${entries.length === 1 ? "a new paper" : `${entries.length} new papers`} you should read first: directly relevant to your research and significant for the field.`;
   const body = entries.map((e) => entryHtml(e, topicNames.get(e.topicId) ?? "Topic", site)).join("");
   return send(account.email, subject, shell("Worth reading first", intro, body, site));
+}
+
+/** A plain operational email to every admin (ADMIN_EMAILS). */
+export async function sendAdminAlert(subject: string, text: string): Promise<void> {
+  const site = env.siteUrl();
+  for (const to of env.adminEmails()) {
+    await send(to, subject, shell("Operations alert", escapeHtml(text), "", site));
+  }
+}
+
+/** Whether an admin alert of this kind was sent within `withinMs`. */
+export async function recentAdminAlert(kind: string, withinMs: number): Promise<boolean> {
+  const { data, error } = await db()
+    .from("ai_usage")
+    .select("id")
+    .eq("stage", "admin_alert")
+    .eq("model", kind)
+    .gte("created_at", new Date(Date.now() - withinMs).toISOString())
+    .limit(1);
+  // Before migration 0006 there is no record: send (the caller limits frequency anyway).
+  if (error) return false;
+  return Boolean(data?.length);
 }

@@ -5,6 +5,7 @@
  * when part of it could not be checked.
  */
 
+import { AI_FAILURE_COPY, type AiErrorKind } from "@/lib/ai/failures";
 import type { RunStatus, SourceCheck, TopicCheck } from "@/lib/monitoring/types";
 import type { SourceKey } from "@/lib/types";
 
@@ -187,8 +188,11 @@ export function diagnoseTopic(check: TopicCheck, runStatus: RunStatus): TopicDia
   // Candidates the AI could not assess were not checked either: they are
   // retried, but until then the topic is not fully checked.
   const failedAssessments = check.failedAssessments ?? 0;
+  const topFailure = Object.entries(check.failedKinds ?? {}).sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))[0]?.[0];
   const assessmentNote = failedAssessments
-    ? `${plural(failedAssessments, "candidate")} could not be assessed and will be retried in the next check.`
+    ? `${plural(failedAssessments, "candidate")} could not be assessed and will be retried in the next check.${
+        topFailure && topFailure in AI_FAILURE_COPY ? ` ${AI_FAILURE_COPY[topFailure as AiErrorKind]}` : ""
+      }`
     : null;
   const notes = [incompleteNote, assessmentNote].filter(Boolean).join(" ") || null;
   const incomplete = failedSources.length > 0 || failedAssessments > 0;

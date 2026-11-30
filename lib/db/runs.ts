@@ -25,6 +25,7 @@ const toRun = (r: RunRow): RunRecord => ({
     topicOrder: r.diagnostics?.topicOrder ?? [],
     topics: r.diagnostics?.topics ?? [],
     durationMs: r.diagnostics?.durationMs,
+    aiFailure: r.diagnostics?.aiFailure,
   },
   batchId: r.batch_id,
   error: r.error,

@@ -13,9 +13,9 @@ import type { SourceKey, TopicProfile } from "@/lib/types";
  * the first check does not wait for them. Failures fall back to angles
  * derived from the terms, and the run retries the AI later.
  */
-async function refreshStrategy(topicId: string, profile: TopicProfile, context: string): Promise<void> {
+async function refreshStrategy(topicId: string, profile: TopicProfile, context: string, userId: string): Promise<void> {
   try {
-    const strategy = await generateStrategy(profile, { context, timeoutMs: 25_000 });
+    const strategy = await generateStrategy(profile, { context, timeoutMs: 25_000, userId, topicId });
     await saveTopicStrategy(topicId, strategy);
   } catch (error) {
     console.warn(`[paperpuffin:strategy] could not store strategy for ${topicId}`, error);
@@ -62,7 +62,7 @@ export async function saveTopicAction(id: string | null, input: unknown): Promis
     const before = await getTopic(account.id, valid.data);
     await updateTopic(account.id, valid.data, parsed.data);
     if (!strategyIsCurrent(before?.strategy, parsed.data.profile)) {
-      await refreshStrategy(valid.data, parsed.data.profile, account.student?.projectDescription ?? "");
+      await refreshStrategy(valid.data, parsed.data.profile, account.student?.projectDescription ?? "", account.id);
     }
     revalidatePath("/", "layout");
     return { ok: true, id: valid.data };
@@ -78,7 +78,7 @@ export async function saveTopicAction(id: string | null, input: unknown): Promis
   const extra: SourceKey[] = ["zenodo", ...(looksClinical(topicInput.profile) ? (["clinicaltrials", "regulatory"] as const) : [])];
   topicInput.sources = [...new Set([...topicInput.sources, ...extra])];
   const created = await createTopic(account.id, topicInput);
-  await refreshStrategy(created, topicInput.profile, account.student?.projectDescription ?? "");
+  await refreshStrategy(created, topicInput.profile, account.student?.projectDescription ?? "", account.id);
   revalidatePath("/", "layout");
   return { ok: true, id: created };
 }

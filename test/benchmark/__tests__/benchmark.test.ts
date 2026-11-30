@@ -1,9 +1,12 @@
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { it } from "vitest";
+import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
+import { BLOCKING_KINDS, classifyAiError, recordUsage } from "@/lib/ai/usage";
+import { costUsd, usageOf } from "@/lib/monitoring/cost";
 import { angleMatches, foldText, type SearchStrategy } from "@/lib/discovery/angles";
 import { embeddingsEnabled } from "@/lib/discovery/embeddings";
 import { rankTopicRecords, runEmbeddings, topicEmbeddings } from "@/lib/discovery/rank";
@@ -45,6 +48,13 @@ const REFERENCE_SIZE = 60;
 /** Estimated cost of one scheduled (batch) assessment on Opus 5.5; see docs/discovery-pipeline.md. */
 const COST_PER_ASSESSMENT = 0.023;
 const OUT = "benchmark";
+
+/**
+ * Spending cap for one benchmark process (labelling only), calculated from
+ * reported token usage. Set with SIGNAL_BENCHMARK_BUDGET_USD.
+ */
+const BENCH_BUDGET_USD = Number(process.env.SIGNAL_BENCHMARK_BUDGET_USD) || 20;
+const spend: { usd: number; stopped: string | null } = { usd: 0, stopped: null };
 
 const labelSchema = z.object({
   grade: z.number().describe("0 not relevant, 1 adjacent background, 2 relevant, 3 highly relevant"),
@@ -176,8 +186,9 @@ async function labelOnce(bp: BenchProfile, pubs: Publication[], labels: Labels):
   let next = 0;
   await Promise.all(
     Array.from({ length: 8 }, async () => {
-      while (next < todo.length) {
+      while (next < todo.length && !spend.stopped) {
         const p = todo[next++];
+        const started = Date.now();
         try {
           const msg = await anthropic().beta.messages.create({
             betas: ["server-side-fallback-2026-07-01"],
@@ -193,11 +204,21 @@ async function labelOnce(bp: BenchProfile, pubs: Publication[], labels: Labels):
             ],
             output_config: { effort: "low", format: zodOutputFormat(labelSchema) },
           });
+          const usage = usageOf(msg.usage);
+          spend.usd += usage ? costUsd(usage, msg.model) : 0;
+          await recordUsage([{ workflow: "benchmark", stage: "generation", model: msg.model, usage, ok: msg.stop_reason === "end_turn", latencyMs: Date.now() - started }]);
+          if (spend.usd > BENCH_BUDGET_USD) spend.stopped = `spending limit $${BENCH_BUDGET_USD} reached`;
           if (msg.stop_reason !== "end_turn") throw new Error(`stop_reason ${msg.stop_reason}`);
           const text = [...msg.content].reverse().find((b) => b.type === "text");
           const parsed = labelSchema.parse(JSON.parse(text && "text" in text ? text.text : "{}"));
           labels[p.id] = { grade: Math.max(0, Math.min(3, Math.round(parsed.grade))), reason: parsed.reason, title: p.title };
         } catch (error) {
+          const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : null;
+          if (kind) {
+            await recordUsage([{ workflow: "benchmark", stage: "generation", model: env.model(), ok: false, errorKind: kind }]);
+            // Stop instead of sending hundreds of calls that will all fail.
+            if (BLOCKING_KINDS.has(kind)) spend.stopped = kind;
+          }
           console.warn(`label failed for ${p.id}: ${error instanceof Error ? error.message : error}`);
         }
       }
@@ -313,5 +334,21 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
     console.log(JSON.stringify(result, null, 2));
     results.push(result);
   }
-  writeFileSync(`${OUT}/results.json`, JSON.stringify({ window: WINDOW, k: K, embeddings: embeddingsEnabled(), results }, null, 2));
+  writeFileSync(
+    `${OUT}/results.json`,
+    JSON.stringify(
+      {
+        window: WINDOW,
+        k: K,
+        embeddings: embeddingsEnabled(),
+        // Calculated from reported token usage at list rates, labelling only.
+        labellingCostUsd: Number(spend.usd.toFixed(4)),
+        stopped: spend.stopped,
+        results,
+      },
+      null,
+      2,
+    ),
+  );
+  if (spend.stopped) throw new Error(`Benchmark stopped early: ${spend.stopped}. Results for unlabelled profiles are incomplete.`);
 });

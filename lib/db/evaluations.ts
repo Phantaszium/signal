@@ -240,7 +240,7 @@ export async function saveEvaluation(
         error: null,
         ...(outcome.assessment.topicId ? { topic_id: outcome.assessment.topicId } : {}),
       }
-    : { status: "failed", error: outcome.reason };
+    : { status: "failed", error: outcome.kind ? `${outcome.kind}: ${outcome.reason}` : outcome.reason };
   const { error } = await db()
     .from("evaluations")
     .update(patch)
@@ -272,11 +272,11 @@ export async function pendingEvaluations(
 export async function runEvaluations(
   runId: string,
 ): Promise<
-  { publicationId: string; topicId: string | null; status: string; assessment: AiAssessment | null }[]
+  { publicationId: string; topicId: string | null; status: string; assessment: AiAssessment | null; error: string | null }[]
 > {
   const { data, error } = await db()
     .from("evaluations")
-    .select("publication_id, topic_id, status, assessment")
+    .select("publication_id, topic_id, status, assessment, error")
     .eq("run_id", runId);
   if (error) throw error;
   return (data ?? []).map((r) => ({
@@ -284,6 +284,7 @@ export async function runEvaluations(
     topicId: r.topic_id as string | null,
     status: r.status as string,
     assessment: r.assessment as AiAssessment | null,
+    error: (r.error as string | null) ?? null,
   }));
 }
 

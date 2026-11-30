@@ -110,7 +110,7 @@ export async function suggestTermsAction(input: {
     })
     .safeParse(input);
   if (!parsed.success) return { ok: false, error: "That description is too long." };
-  const result = await suggestSearchTerms(parsed.data);
+  const result = await suggestSearchTerms(parsed.data, account.id);
   return result.ok ? { ok: true, value: result.value } : { ok: false, error: result.reason };
 }
 

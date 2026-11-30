@@ -156,8 +156,16 @@ export async function explainPaperAction(input: unknown): Promise<Result<{ id: s
   const topics = (await listTopics(account.id)).filter((t) => t.active);
   if (!topics.length) return { ok: false, error: "Follow at least one research topic first." };
 
-  const outcome = await evaluateNow(topics, pub, account.student);
-  if (!outcome.ok) return { ok: false, error: "PaperPuffin couldn't explain this paper right now. Try again shortly." };
+  const outcome = await evaluateNow(topics, pub, account.student, { workflow: "explain", userId: account.id });
+  if (!outcome.ok) {
+    return {
+      ok: false,
+      error:
+        outcome.kind === "no_credit" || outcome.kind === "auth"
+          ? "PaperPuffin's AI service is temporarily unavailable. Try again later."
+          : "PaperPuffin couldn't explain this paper right now. Try again shortly.",
+    };
+  }
   await saveDirectAssessment(account.id, pub.id, topics[0].id, outcome.assessment);
   revalidatePath("/", "layout");
   return { ok: true, value: { id: pub.id } };
@@ -177,7 +185,7 @@ export async function generateGuideAction(
   if (cached) return { ok: true, value: cached };
 
   const topics = (await listTopics(account.id)).filter((t) => t.active);
-  const result = await generateGuide(item.publication, parsedLevel.data, { topics, student: account.student });
+  const result = await generateGuide(item.publication, parsedLevel.data, { topics, student: account.student, userId: account.id });
   if (!result.ok) return { ok: false, error: result.reason };
   await saveGuide(account.id, item.publication.id, result.value);
   return { ok: true, value: result.value };

@@ -4,7 +4,9 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
 import { deriveStrategy, normalizeAngles, profileHash, type SearchStrategy } from "@/lib/discovery/angles";
+import { classifyAiError, recordUsage } from "@/lib/ai/usage";
 import { env } from "@/lib/env";
+import { usageOf } from "@/lib/monitoring/cost";
 import type { TopicProfile } from "@/lib/types";
 
 /**
@@ -60,10 +62,12 @@ function topicText(p: TopicProfile, context?: string): string {
 /** Generate a strategy with AI; on any failure, return the derived one. */
 export async function generateStrategy(
   profile: TopicProfile,
-  opts: { context?: string; timeoutMs?: number } = {},
+  opts: { context?: string; timeoutMs?: number; userId?: string; topicId?: string } = {},
 ): Promise<SearchStrategy> {
   const fallback = deriveStrategy(profile);
   if (!process.env.ANTHROPIC_API_KEY) return fallback;
+  const started = Date.now();
+  const meta = { workflow: "strategy" as const, stage: "generation" as const, userId: opts.userId, topicId: opts.topicId };
   try {
     const message = await anthropic().messages.create(
       {
@@ -75,8 +79,9 @@ export async function generateStrategy(
       },
       { timeout: opts.timeoutMs ?? 30_000, maxRetries: 1 },
     );
+    await recordUsage([{ ...meta, model: message.model, usage: usageOf(message.usage), ok: true, latencyMs: Date.now() - started }]);
     if (message.stop_reason === "refusal" || message.stop_reason === "max_tokens") return fallback;
-    const text = message.content.find((b) => b.type === "text");
+    const text = [...message.content].reverse().find((b) => b.type === "text");
     const parsed = strategySchema.safeParse(JSON.parse(text && "text" in text ? text.text : "null"));
     if (!parsed.success) return fallback;
     const angles = normalizeAngles(parsed.data.angles.map((a) => ({ ...a, id: a.label })));
@@ -90,6 +95,7 @@ export async function generateStrategy(
       generatedAt: new Date().toISOString(),
     };
   } catch (error) {
+    await recordUsage([{ ...meta, model: env.model(), ok: false, errorKind: classifyAiError(error), latencyMs: Date.now() - started }]);
     console.warn(`[paperpuffin:strategy] falling back to derived angles: ${error instanceof Error ? error.message : error}`);
     return fallback;
   }

@@ -79,11 +79,12 @@ describe("parseEvaluation", () => {
   });
 
   it("reports refusals, truncation and malformed output", () => {
-    expect(parseEvaluation(message("", "refusal"), [])).toEqual({ ok: false, reason: "declined by model" });
-    expect(parseEvaluation(message("{", "max_tokens"), [])).toEqual({ ok: false, reason: "response truncated" });
-    expect(parseEvaluation(message("not json"), [])).toEqual({ ok: false, reason: "response was not JSON" });
+    expect(parseEvaluation(message("", "refusal"), [])).toEqual({ ok: false, reason: "declined by model", kind: "declined" });
+    expect(parseEvaluation(message("{", "max_tokens"), [])).toEqual({ ok: false, reason: "response truncated", kind: "malformed" });
+    expect(parseEvaluation(message("not json"), [])).toEqual({ ok: false, reason: "response was not JSON", kind: "malformed" });
     expect(parseEvaluation(message(JSON.stringify({ relevance: 1 })), [])).toEqual({
       ok: false,
+      kind: "malformed",
       reason: "response did not match schema",
     });
   });

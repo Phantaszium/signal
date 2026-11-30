@@ -46,3 +46,16 @@ export function usageOf(
     ...(batch ? { batch } : {}),
   };
 }
+
+/**
+ * Fallback per-call cost estimates (US dollars), used only for budget checks
+ * until a week of measured usage exists (lib/ai/usage.ts averageCost).
+ * Assumptions, not measurements: Opus 5.5 assessment ~2.5k in / 1.8k out;
+ * Haiku 5.5 triage ~1.2k in / 0.2k out.
+ */
+export const ESTIMATE = {
+  assessmentBatch: 0.023,
+  assessmentDirect: 0.046,
+  triage: 0.0003,
+  escalation: 0.005,
+} as const;

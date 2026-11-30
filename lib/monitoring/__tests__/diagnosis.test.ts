@@ -191,4 +191,24 @@ describe("diagnoseTopic: hybrid discovery", () => {
     );
     expect(d.fix).toBeNull();
   });
+
+  it("explains candidates ruled out by the quick first read, without calling them already assessed", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 40, matched: 10, queued: 0, triaged: 10, screenedOut: 10, screenedKinds: { superficial: 7, unrelated: 3 } }),
+      "complete",
+    );
+    expect(d.state).toBe("quiet");
+    expect(d.detail).toContain("10 candidates got a quick first read");
+    expect(d.detail).toContain("7 shared terms but not substance, 3 unrelated");
+    expect(d.detail).not.toContain("already assessed");
+  });
+
+  it("reports screened-out candidates alongside full assessments", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 60, matched: 30, queued: 5, assessed: 5, triaged: 20, screenedOut: 15 }),
+      "complete",
+    );
+    expect(d.detail).toContain("5 candidates assessed");
+    expect(d.detail).toContain("15 other candidates were ruled out by a quick first read");
+  });
 });

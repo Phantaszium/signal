@@ -86,6 +86,17 @@ export interface TopicCheck {
   costUsd?: number;
   /** Failed assessments by kind of failure (no_credit, rate_limited, ...). */
   failedKinds?: Partial<Record<string, number>>;
+  // --- Cheap relevance screen (absent when it is off, and on earlier runs) ---
+  /** Candidates the cheap screen looked at. */
+  triaged?: number;
+  /** Of those, ruled out without a full assessment. */
+  screenedOut?: number;
+  /** Ruled out, by the screen's kind of relevance (superficial, unrelated, ...). */
+  screenedKinds?: Partial<Record<string, number>>;
+  /** Unsure on the cheap model, so a stronger model decided. */
+  escalated?: number;
+  /** Could not be screened, so passed to the full assessment anyway. */
+  screenFailedOpen?: number;
 }
 
 export interface AngleCheck {

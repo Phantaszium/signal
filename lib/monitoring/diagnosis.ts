@@ -100,6 +100,15 @@ function rejectionSummary(check: TopicCheck): string {
   return parts.length ? ` Of those: ${parts.join(", ")}.` : "";
 }
 
+/** " (5 shared terms only, 2 unrelated)", from the cheap screen's verdicts. */
+function screenSummary(check: TopicCheck): string {
+  const parts = Object.entries(check.screenedKinds ?? {})
+    .filter(([k, n]) => n && KIND_PHRASE[k])
+    .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
+    .map(([k, n]) => `${n} ${KIND_PHRASE[k]}`);
+  return parts.length ? ` (${parts.join(", ")})` : "";
+}
+
 /** Where records stopped in the funnel, for a topic with no developments. */
 function quietReason(check: TopicCheck): string {
   const window = `${check.window.from} and ${check.window.to}`;
@@ -111,16 +120,24 @@ function quietReason(check: TopicCheck): string {
       check.excluded ? ` (${plural(check.excluded, "was", "were")} excluded by your exclusion terms)` : ""
     }.`;
   }
-  if (check.queued === 0 && check.deferred === 0) {
+  const screenedOut = check.screenedOut ?? 0;
+  if (check.queued === 0 && check.deferred === 0 && screenedOut === 0) {
     return `${plural(check.matched, "matching record")} found, all already assessed in earlier checks. No genuinely new work has appeared since.`;
   }
   const assessed = check.assessed ?? 0;
-  if (assessed === 0) return "No candidate could be assessed yet.";
   const waiting = promisingUnassessed(check);
   const over = check.deferred && !waiting
     ? ` ${plural(check.deferred, "lower-ranked match", "lower-ranked matches")} ${check.deferred === 1 ? "was" : "were"} over this check's assessment limit.`
     : "";
-  const base = `${plural(assessed, "candidate")} assessed; none was relevant enough to recommend.${rejectionSummary(check)}${over}`;
+  // The cheap screen's verdicts, said plainly: these were looked at, briefly.
+  const screened = screenedOut
+    ? ` ${plural(screenedOut, "other candidate")} ${screenedOut === 1 ? "was" : "were"} ruled out by a quick first read${screenSummary(check)}.`
+    : "";
+  if (assessed === 0 && !screenedOut) return "No candidate could be assessed yet.";
+  const base =
+    assessed === 0
+      ? `${plural(check.triaged ?? screenedOut, "candidate")} got a quick first read; none looked close enough for a full assessment${screenSummary(check)}.${over}`
+      : `${plural(assessed, "candidate")} assessed; none was relevant enough to recommend.${rejectionSummary(check)}${screened}${over}`;
   if (waiting) {
     // Never call a topic empty while promising candidates are still unread.
     return `${base} ${plural(waiting, "more candidate")} ranked well but ${waiting === 1 ? "was" : "were"} over this check's limit; ${

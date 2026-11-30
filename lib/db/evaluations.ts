@@ -112,7 +112,7 @@ export async function upsertPublications(pubs: Publication[]): Promise<void> {
 
 export interface AssessedKey {
   publicationId: string;
-  status: "done" | "pending";
+  status: "done" | "pending" | "screened";
   topicId: string | null;
   createdAt: string;
 }
@@ -133,7 +133,8 @@ export async function assessedKeys(
       .from("evaluations")
       .select("publication_id, status, topic_id, created_at, publications!inner(doi)")
       .eq("user_id", userId)
-      .in("status", ["done", "pending"])
+      // Screened-out records count as seen: the cheap screen is not re-run daily.
+      .in("status", ["done", "pending", "screened"])
       .order("publication_id")
       .range(from, from + 999);
     if (error) throw error;
@@ -179,14 +180,14 @@ export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void
     .from("evaluations")
     .select("publication_id, status")
     .eq("user_id", rows[0].userId)
-    .in("status", ["pending", "done"])
+    .in("status", ["pending", "done", "screened"])
     .in("publication_id", rows.map((r) => r.publicationId));
   if (readError) throw readError;
   const status = new Map((taken ?? []).map((t) => [t.publication_id as string, t.status as string]));
-  // Pending always blocks (another run owns it); done blocks unless re-assessing.
+  // Pending always blocks (another run owns it); done and screened block unless re-assessing.
   rows = rows.filter((r) => {
     const s = status.get(r.publicationId);
-    return !s || (s === "done" && r.reassess);
+    return !s || ((s === "done" || s === "screened") && r.reassess);
   });
   if (!rows.length) return;
   const payload = rows.map((r) => ({
@@ -217,6 +218,47 @@ export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void
   });
   const { error: retry } = await db().from("evaluations").upsert(legacy, { onConflict: "user_id,publication_id" });
   if (retry) throw retry;
+}
+
+/**
+ * Store records the cheap screen ruled out, with its verdict, so they are not
+ * screened again every day and the run can say why they were not read. Like
+ * pending rows, a record already assessed is only replaced when re-assessing.
+ */
+export async function saveScreened(rows: (PendingRow & { triage: unknown })[]): Promise<void> {
+  if (!rows.length) return;
+  const { data: taken, error: readError } = await db()
+    .from("evaluations")
+    .select("publication_id, status")
+    .eq("user_id", rows[0].userId)
+    .in("status", ["pending", "done", "screened"])
+    .in("publication_id", rows.map((r) => r.publicationId));
+  if (readError) throw readError;
+  const status = new Map((taken ?? []).map((t) => [t.publication_id as string, t.status as string]));
+  rows = rows.filter((r) => {
+    const s = status.get(r.publicationId);
+    return !s || ((s === "done" || s === "screened") && r.reassess);
+  });
+  if (!rows.length) return;
+  const payload = rows.map((r) => ({
+    user_id: r.userId,
+    publication_id: r.publicationId,
+    run_id: r.runId,
+    topic_id: r.topicId,
+    prefilter_score: r.prefilterScore,
+    custom_id: null,
+    assessment: null,
+    relevance: null,
+    significance: null,
+    evaluated_at: null,
+    status: "screened",
+    error: null,
+    triage: r.triage,
+    discovery: r.discovery ?? null,
+    profile_hash: r.profileHash ?? null,
+  }));
+  const { error } = await db().from("evaluations").upsert(payload, { onConflict: "user_id,publication_id" });
+  if (error) throw error;
 }
 
 /**

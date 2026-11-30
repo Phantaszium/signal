@@ -133,7 +133,7 @@ async function fetchAbstracts(
     const url = withKey(
       `${EUTILS}/efetch.fcgi?db=pubmed&id=${ids.join(",")}&rettype=abstract&retmode=text`,
     );
-    const res = await fetchWithDeadline(url, deadline);
+    const res = await ncbi(url, deadline);
     if (!res.ok) return out;
     const text = await res.text();
     // efetch text mode numbers each record: "1. Journal. 2026 ..."
@@ -186,7 +186,7 @@ async function fetchDetails(ids: string[], deadline: number): Promise<Publicatio
   const out: Publication[] = [];
   for (let i = 0; i < ids.length; i += 200) {
     const chunk = ids.slice(i, i + 200);
-    const sumRes = await fetchWithDeadline(
+    const sumRes = await ncbi(
       withKey(`${EUTILS}/esummary.fcgi?db=pubmed&id=${chunk.join(",")}&retmode=json`),
       deadline,
     );
@@ -195,15 +195,31 @@ async function fetchDetails(ids: string[], deadline: number): Promise<Publicatio
       return out.length ? out : null;
     }
     const sumJson = await sumRes.json();
-    await pause();
     const abstracts = await fetchAbstracts(chunk, deadline);
     out.push(...toPublications(chunk, sumJson, abstracts));
   }
   return out;
 }
 
-/** NCBI allows 3 requests a second without a key and 10 with one. */
-const pause = () => new Promise((r) => setTimeout(r, process.env.NCBI_API_KEY ? 110 : 350));
+/**
+ * NCBI allows 3 requests a second per IP without a key and 10 with one.
+ * Every request in this process waits for its own slot, so accounts and
+ * angles searched in parallel still stay under the limit together.
+ */
+let nextNcbiSlot = 0;
+async function ncbiSlot(): Promise<void> {
+  const gap = process.env.NCBI_API_KEY ? 110 : 350;
+  const now = Date.now();
+  const at = Math.max(now, nextNcbiSlot);
+  nextNcbiSlot = at + gap;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
+/** fetch() for an NCBI E-utilities URL, rate limited. */
+async function ncbi(url: string, deadline: number): Promise<Response> {
+  await ncbiSlot();
+  return fetchWithDeadline(url, deadline);
+}
 
 export async function fetchPubMed(
   profile: QueryTerms,
@@ -215,7 +231,7 @@ export async function fetchPubMed(
     const searchUrl = withKey(
       `${EUTILS}/esearch.fcgi?db=pubmed&term=${query}&retmax=${limit}&sort=${sort}&retmode=json`,
     );
-    const searchRes = await fetchWithDeadline(searchUrl, deadline);
+    const searchRes = await ncbi(searchUrl, deadline);
     if (!searchRes.ok) {
       logSourceFailure("pubmed", `esearch HTTP ${searchRes.status}`);
       return null;
@@ -224,7 +240,6 @@ export async function fetchPubMed(
     const ids: string[] = searchJson?.esearchresult?.idlist ?? [];
     const scanned = Number(searchJson?.esearchresult?.count ?? ids.length);
     if (!ids.length) return { publications: [], scanned };
-    await pause();
     const publications = await fetchDetails(ids, deadline);
     if (!publications) return null;
     const complete = scanned <= ids.length;
@@ -258,7 +273,7 @@ export async function searchPubMedAngles(
     const limit = angle.kind === "exploratory" ? opts.exploratoryLimit : opts.perAngle;
     try {
       const term = encodeURIComponent(pubmedQuery(angle, opts.from, opts.to));
-      const res = await fetchWithDeadline(
+      const res = await ncbi(
         withKey(`${EUTILS}/esearch.fcgi?db=pubmed&term=${term}&retmax=${limit}&sort=date&retmode=json`),
         opts.deadline,
       );
@@ -281,7 +296,6 @@ export async function searchPubMedAngles(
       perAngle[angle.id] = { count: 0, read: 0, failed: true };
       complete = false;
     }
-    await pause();
   }
   if (!anyOk) return null;
   const ids = order.slice(0, opts.max);

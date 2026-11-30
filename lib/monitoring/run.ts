@@ -35,8 +35,10 @@ import {
   releaseAlerts,
   runEvaluations,
   saveEvaluation,
+  saveScreened,
   upsertPublications,
 } from "@/lib/db/evaluations";
+import { triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
 import { listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
@@ -82,6 +84,11 @@ import type { MonitoringTopic, Publication, SourceKey } from "@/lib/types";
  * waits.
  */
 
+/**
+ * The cheap relevance screen looks at this many times the full-assessment
+ * budget, so the budget reaches further down the ranking for little cost.
+ */
+const SCREEN_FACTOR = Number(process.env.SIGNAL_SCREEN_FACTOR) || 2;
 /** Items assessed per user per scheduled run, beyond first look-backs. The main cost lever. */
 const SCHEDULED_CANDIDATES = Number(process.env.SIGNAL_NIGHTLY_CANDIDATES) || 25;
 /** Smaller, so a manual check finishes in a minute or two. */
@@ -154,8 +161,13 @@ function sourceCheck(result: SourceResult | null, kept: number, shared = false):
 }
 
 interface Gathered {
+  /** Candidates for the cheap screen (or, with it off, for assessment), in allocation order. */
   candidates: Candidate[];
   checks: TopicCheck[];
+  /** Per topic, ranked candidates over the budget: carried to the next run. */
+  leftover: Map<string, Candidate[]>;
+  /** How many may go to the full assessment this run. */
+  assessCap: number;
 }
 
 /** Don't retry AI strategy generation more than daily after a failure. */
@@ -432,9 +444,11 @@ async function gather(
 
   // ---- 4. allocate the run's budget
   const backfills = checks.filter((c) => c.backfill).length;
+  const assessCap = Math.min(opts.max, opts.cap + backfills * BACKFILL_CANDIDATES);
+  // With the cheap screen on, allocate a larger list for it to screen.
   const { chosen, deferred, leftover, duplicates } = allocateCandidates(
     perTopic,
-    Math.min(opts.max, opts.cap + backfills * BACKFILL_CANDIDATES),
+    triageEnabled() ? assessCap * SCREEN_FACTOR : assessCap,
   );
   for (const check of checks) {
     const mine = chosen.filter((c) => c.topicId === check.topicId);
@@ -449,18 +463,127 @@ async function gather(
     }
   }
 
-  // ---- 5. carry promising leftovers to the next run
+  return { candidates: chosen, checks, leftover, assessCap };
+}
+
+/**
+ * Carry promising leftovers to the next run: candidates over the screening
+ * budget, plus candidates the screen passed that did not fit the assessment
+ * budget. Replaces the user's pool.
+ */
+async function carryForward(userId: string, checks: TopicCheck[], leftover: Map<string, Candidate[]>, now: number): Promise<void> {
   const toPool = new Map(
-    [...leftover].map(([id, list]) => [id, list.filter((c) => c.prefilter >= POOL_MIN_SCORE).slice(0, POOL_PER_TOPIC)]),
+    [...leftover].map(([id, list]) => [
+      id,
+      [...list].sort((a, b) => b.prefilter - a.prefilter).filter((c) => c.prefilter >= POOL_MIN_SCORE).slice(0, POOL_PER_TOPIC),
+    ]),
   );
   try {
     await upsertPublications([...toPool.values()].flat().map((c) => c.publication));
-    const carried = await savePool(account.id, toPool, opts.now);
-    for (const check of checks) check.carriedOut = Math.min(toPool.get(check.topicId)?.length ?? 0, carried);
+    const carried = await savePool(userId, toPool, now);
+    for (const check of checks) check.carriedOut = carried ? (toPool.get(check.topicId)?.length ?? 0) : 0;
   } catch (error) {
-    console.warn(`[paperpuffin:pool] could not carry leftovers for ${account.id}`, error);
+    console.warn(`[paperpuffin:pool] could not carry leftovers for ${userId}`, error);
   }
-  return { candidates: chosen, checks };
+}
+
+interface Screened {
+  /** Candidates for the full assessment, within its budget. */
+  toAssess: Candidate[];
+  /** Set when the AI service refused all work; nothing more should be sent. */
+  blocked: AiErrorKind | null;
+}
+
+/**
+ * Stage 3: the cheap relevance screen, over a candidate list about twice the
+ * size of the assessment budget. Screened-out records are stored with their
+ * verdict; passing records beyond the budget go back into `leftover`. Order
+ * is kept, so the round-robin fairness of the allocation carries through.
+ */
+async function screenCandidates(
+  account: Account,
+  topicsList: MonitoringTopic[],
+  candidates: Candidate[],
+  checks: TopicCheck[],
+  leftover: Map<string, Candidate[]>,
+  opts: { assessCap: number; runId: string; workflow: "monitoring" | "onboarding" },
+): Promise<Screened> {
+  const byTopic = new Map(checks.map((c) => [c.topicId, c]));
+  if (!triageEnabled() || !candidates.length) {
+    const toAssess = candidates.slice(0, opts.assessCap);
+    for (const c of candidates.slice(opts.assessCap)) leftover.set(c.topicId, [...(leftover.get(c.topicId) ?? []), c]);
+    return { toAssess, blocked: null };
+  }
+  const budget = await checkBudget(
+    candidates.length * (await averageCost("triage", false, ESTIMATE.triage)),
+    account.isAdmin ? undefined : account.id,
+  );
+  if (!budget.ok) return { toAssess: [], blocked: "budget_exceeded" };
+
+  let blocked: AiErrorKind | null = null;
+  const verdicts = await mapWithConcurrency(candidates, 12, async (c) =>
+    blocked
+      ? null
+      : triage(topicsList, c.publication, account.student, { workflow: opts.workflow, userId: account.id, runId: opts.runId, topicId: c.topicId }).then(
+          (outcome) => {
+            if (!outcome.ok) blocked = outcome.kind;
+            return outcome.ok ? outcome.verdict : null;
+          },
+        ),
+  );
+  if (blocked) return { toAssess: [], blocked };
+
+  const toAssess: Candidate[] = [];
+  const screenedOut: { c: Candidate; v: TriageVerdict }[] = [];
+  candidates.forEach((c, i) => {
+    const v = verdicts[i]!;
+    const check = byTopic.get(c.topicId);
+    if (check) {
+      check.triaged = (check.triaged ?? 0) + 1;
+      if (v.escalated) check.escalated = (check.escalated ?? 0) + 1;
+      if (v.failedOpen) check.screenFailedOpen = (check.screenFailedOpen ?? 0) + 1;
+    }
+    if (!v.pass) {
+      screenedOut.push({ c, v });
+      if (check) {
+        check.screenedOut = (check.screenedOut ?? 0) + 1;
+        const kind = v.relevanceKind ?? "unknown";
+        check.screenedKinds = { ...(check.screenedKinds ?? {}), [kind]: (check.screenedKinds?.[kind] ?? 0) + 1 };
+      }
+    } else if (toAssess.length < opts.assessCap) {
+      toAssess.push(c);
+    } else {
+      leftover.set(c.topicId, [...(leftover.get(c.topicId) ?? []), c]);
+    }
+  });
+  await upsertPublications(screenedOut.map((s) => s.c.publication));
+  await saveScreened(
+    screenedOut.map(({ c, v }) => ({
+      userId: account.id,
+      runId: opts.runId,
+      topicId: c.topicId,
+      publicationId: c.publication.id,
+      prefilterScore: c.prefilter,
+      reassess: c.reassess,
+      discovery: c.discovery,
+      profileHash: c.profileHash,
+      triage: { decision: v.decision, relevanceKind: v.relevanceKind, reason: v.reason, models: v.models, escalated: v.escalated },
+    })),
+  );
+  return { toAssess, blocked: null };
+}
+
+/** After screening, the queue counts reflect what goes to the full assessment. */
+function recountQueued(checks: TopicCheck[], toAssess: Candidate[], leftover: Map<string, Candidate[]>): void {
+  for (const check of checks) {
+    const mine = toAssess.filter((c) => c.topicId === check.topicId);
+    check.queued = mine.length;
+    check.queuedIds = mine.map((c) => c.publication.id);
+    const rest = leftover.get(check.topicId) ?? [];
+    check.deferred = rest.length;
+    check.bestDeferredScore = Math.max(0, ...rest.map((c) => c.prefilter));
+    for (const a of check.angles ?? []) a.queued = mine.filter((c) => c.angle === a.id).length;
+  }
 }
 
 /** Which source key a stored record belongs to. */
@@ -709,6 +832,59 @@ async function alertAdmins(kind: AiErrorKind, context: string): Promise<void> {
   }
 }
 
+/**
+ * Retrieve, screen and assess now, while someone may be waiting: manual
+ * checks and onboarding look-backs. `searched` are the topics to search;
+ * `labelled` are all the user's active topics, which the AI judges against.
+ */
+async function checkAndAssessNow(
+  account: Account,
+  searched: MonitoringTopic[],
+  labelled: MonitoringTopic[],
+  runId: string,
+  opts: { cap: number; max: number; deadline: number; now: number; shared: SharedFeeds; workflow: "monitoring" | "onboarding" },
+): Promise<void> {
+  const { candidates, checks, leftover, assessCap } = await gather(account, searched, opts.shared, opts);
+  const diagnostics: RunDiagnostics = { topicOrder: labelled.map((t) => t.id), topics: checks };
+  await updateRun(runId, { status: candidates.length ? "evaluating" : "running", diagnostics });
+
+  const { toAssess, blocked } = await screenCandidates(account, labelled, candidates, checks, leftover, {
+    assessCap,
+    runId,
+    workflow: opts.workflow,
+  });
+  recountQueued(checks, toAssess, leftover);
+  await updateRun(runId, { diagnostics });
+  await carryForward(account.id, checks, leftover, opts.now);
+  if (blocked) {
+    // Record what would have been assessed, so it is retried and counted.
+    const unread = candidates.filter((c) => !toAssess.includes(c));
+    await upsertPublications(unread.map((c) => c.publication));
+    await insertPendingEvaluations(unread.map((c) => pendingRow(account.id, runId, c)));
+    await abandonRun(runId, "not screened", aiFailureMessage(blocked), blocked);
+    if (BLOCKING_KINDS.has(blocked)) await alertAdmins(blocked, `${opts.workflow} run ${runId}`);
+    return;
+  }
+
+  await upsertPublications(toAssess.map((c) => c.publication));
+  await insertPendingEvaluations(toAssess.map((c) => pendingRow(account.id, runId, c)));
+  await assessDirect(account, labelled, toAssess, runId, opts.workflow);
+}
+
+function pendingRow(userId: string, runId: string, c: Candidate, customId?: string) {
+  return {
+    userId,
+    runId,
+    topicId: c.topicId,
+    publicationId: c.publication.id,
+    prefilterScore: c.prefilter,
+    customId,
+    reassess: c.reassess,
+    discovery: c.discovery,
+    profileHash: c.profileHash,
+  };
+}
+
 /** Run a manual check to completion. */
 export async function runManual(account: Account, runId: string): Promise<void> {
   try {
@@ -718,30 +894,14 @@ export async function runManual(account: Account, runId: string): Promise<void> 
     // bioRxiv pages at ~30 records per 2s: a manual check reads two days of
     // the feeds; Europe PMC covers anything older.
     const shared = await fetchSharedFeeds(active, { from: isoDay(now - 2 * DAY), to: isoDay(now) }, deadline);
-    const { candidates, checks } = await gather(account, active, shared, {
+    await checkAndAssessNow(account, active, active, runId, {
       cap: MANUAL_CANDIDATES,
       max: MANUAL_MAX,
       deadline,
       now,
+      shared,
+      workflow: "monitoring",
     });
-    const diagnostics: RunDiagnostics = { topicOrder: active.map((t) => t.id), topics: checks };
-    await updateRun(runId, { status: candidates.length ? "evaluating" : "running", diagnostics });
-
-    await upsertPublications(candidates.map((c) => c.publication));
-    await insertPendingEvaluations(
-      candidates.map((c) => ({
-        userId: account.id,
-        runId,
-        topicId: c.topicId,
-        publicationId: c.publication.id,
-        prefilterScore: c.prefilter,
-        reassess: c.reassess,
-        discovery: c.discovery,
-        profileHash: c.profileHash,
-      })),
-    );
-
-    await assessDirect(account, active, candidates, runId, "monitoring");
 
     const run = (await getRun(runId))!;
     await completeRun(run, active);
@@ -770,6 +930,121 @@ export interface SweepReport {
  * a run that nothing will finish; accounts not reached are picked up by a
  * re-run.
  */
+/** Accounts checked at once in the scheduled sweep. */
+const SWEEP_CONCURRENCY = 4;
+
+interface SweepState {
+  blocked: AiErrorKind | null;
+}
+
+/**
+ * One account's scheduled check: retrieve, screen, then submit the full
+ * assessments as a Message Batch, collected by finalizeRuns().
+ */
+async function sweepAccount(
+  account: Account,
+  active: MonitoringTopic[],
+  shared: SharedFeeds,
+  state: SweepState,
+  report: SweepReport,
+): Promise<void> {
+  let openRun: string | null = null;
+  try {
+    // Cron can retry or be triggered by hand: one scheduled run per user
+    // per 12 hours.
+    const [previous] = await recentRuns(account.id, { limit: 1, mode: "scheduled" });
+    if (previous && Date.now() - Date.parse(previous.createdAt) < 12 * 3_600_000) return;
+
+    const now = Date.now();
+    const { candidates, checks, leftover, assessCap } = await gather(account, active, shared, {
+      cap: SCHEDULED_CANDIDATES,
+      max: SCHEDULED_MAX,
+      // Room for one AI strategy (only when a topic has none) plus searches.
+      deadline: now + 50_000,
+      now,
+    });
+    const runId = randomUUID();
+    const diagnostics: RunDiagnostics = { topicOrder: active.map((t) => t.id), topics: checks };
+    // The run row exists before anything is paid for, so a failure part-way
+    // can never orphan a batch. A run left without a batch is failed by
+    // failIfStale and its topics re-checked next time.
+    await createRun({ id: runId, userId: account.id, mode: "scheduled", status: "running", diagnostics });
+    openRun = runId;
+
+    const unread = async (list: Candidate[], kind: AiErrorKind) => {
+      await upsertPublications(list.map((c) => c.publication));
+      await insertPendingEvaluations(list.map((c) => pendingRow(account.id, runId, c)));
+      await abandonRun(runId, "not submitted", aiFailureMessage(kind), kind);
+      report.runs += 1;
+    };
+    if (state.blocked && candidates.length) return await unread(candidates, state.blocked);
+
+    const { toAssess, blocked } = await screenCandidates(account, active, candidates, checks, leftover, {
+      assessCap,
+      runId,
+      workflow: "monitoring",
+    });
+    recountQueued(checks, toAssess, leftover);
+    await updateRun(runId, { diagnostics });
+    await carryForward(account.id, checks, leftover, now);
+    if (blocked) {
+      if (BLOCKING_KINDS.has(blocked)) {
+        state.blocked = blocked;
+        await alertAdmins(blocked, "scheduled sweep (screening)");
+      }
+      return await unread(candidates, blocked);
+    }
+
+    if (!toAssess.length) {
+      await completeRun((await getRun(runId))!, active);
+      report.runs += 1;
+      return;
+    }
+
+    const estimate = toAssess.length * (await averageCost("assessment", true, ESTIMATE.assessmentBatch));
+    const budget = await checkBudget(estimate, account.isAdmin ? undefined : account.id);
+    if (!budget.ok) {
+      await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId, model: env.model(), ok: false, errorKind: "budget_exceeded" }]);
+      return await unread(toAssess, "budget_exceeded");
+    }
+
+    // Batch custom ids allow only [A-Za-z0-9_-], up to 64 characters.
+    const compact = runId.replace(/-/g, "");
+    const requests: BatchRequest[] = toAssess.map((c, i) => ({
+      customId: `${compact}_${i}`,
+      topics: active,
+      publication: c.publication,
+      student: account.student,
+    }));
+    await upsertPublications(toAssess.map((c) => c.publication));
+    await insertPendingEvaluations(toAssess.map((c, i) => pendingRow(account.id, runId, c, requests[i].customId)));
+    const batchId = await submitBatch(requests);
+    await updateRun(runId, { status: "evaluating", batchId });
+    report.runs += 1;
+    report.requests += requests.length;
+    report.batchIds.push(batchId);
+  } catch (error) {
+    console.error(`[paperpuffin:run] scheduled sweep failed for account ${account.id}`, error);
+    // Tell an AI failure (credit, key, rate limit) apart from our own bugs.
+    const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : null;
+    if (kind) {
+      await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId: openRun, model: env.model(), ok: false, errorKind: kind }]);
+      if (BLOCKING_KINDS.has(kind)) {
+        state.blocked = kind;
+        await alertAdmins(kind, "scheduled sweep");
+      }
+    }
+    if (openRun) {
+      await abandonRun(
+        openRun,
+        "not submitted",
+        kind ? aiFailureMessage(kind) : "The scheduled check could not be submitted. It will run again tomorrow.",
+        kind ?? undefined,
+      ).catch(() => {});
+    }
+  }
+}
+
 export async function runScheduledSweep(): Promise<SweepReport> {
   const started = Date.now();
   const [accounts, allTopics] = await Promise.all([listApprovedAccounts(), topicsByUser()]);
@@ -789,101 +1064,16 @@ export async function runScheduledSweep(): Promise<SweepReport> {
   // Set when the AI service refuses all work (no credit, bad key, limit):
   // later accounts are still searched, but their runs fail with that reason
   // instead of each paying for a rejected submission.
-  let blocked: AiErrorKind | null = null;
-  for (const { account, active } of due) {
+  const state: SweepState = { blocked: null };
+  // A few accounts at a time: searching and screening are mostly waiting on
+  // the network. PubMed requests share one rate limiter across accounts.
+  await mapWithConcurrency(due, SWEEP_CONCURRENCY, async ({ account, active }) => {
     if (Date.now() - started > SWEEP_BUDGET_MS) {
       report.skipped += 1;
-      continue;
+      return;
     }
-    let openRun: string | null = null;
-    try {
-      // Cron can retry or be triggered by hand: one scheduled run per user
-      // per 12 hours.
-      const [previous] = await recentRuns(account.id, { limit: 1, mode: "scheduled" });
-      if (previous && Date.now() - Date.parse(previous.createdAt) < 12 * 3_600_000) continue;
-
-      const now = Date.now();
-      const { candidates, checks } = await gather(account, active, shared, {
-        cap: SCHEDULED_CANDIDATES,
-        max: SCHEDULED_MAX,
-        // Room for one AI strategy (only when a topic has none) plus searches.
-        deadline: now + 50_000,
-        now,
-      });
-      const runId = randomUUID();
-      const diagnostics: RunDiagnostics = { topicOrder: active.map((t) => t.id), topics: checks };
-
-      if (!candidates.length) {
-        await createRun({ id: runId, userId: account.id, mode: "scheduled", status: "running", diagnostics });
-        await completeRun((await getRun(runId))!, active);
-        report.runs += 1;
-        continue;
-      }
-
-      // Batch custom ids allow only [A-Za-z0-9_-], up to 64 characters.
-      const compact = runId.replace(/-/g, "");
-      const requests: BatchRequest[] = candidates.map((c, i) => ({
-        customId: `${compact}_${i}`,
-        topics: active,
-        publication: c.publication,
-        student: account.student,
-      }));
-      // The run row exists before the batch is paid for, so a failure after
-      // submitting can never orphan a batch. A run left without a batch is
-      // failed by failIfStale and its topics re-checked next time.
-      await createRun({ id: runId, userId: account.id, mode: "scheduled", status: "running", diagnostics });
-      openRun = runId;
-      const estimate = requests.length * (await averageCost("assessment", true, ESTIMATE.assessmentBatch));
-      const budget = blocked ? null : await checkBudget(estimate, account.isAdmin ? undefined : account.id);
-      const stop: AiErrorKind | null = blocked ?? (budget && !budget.ok ? "budget_exceeded" : null);
-      if (stop) {
-        await upsertPublications(candidates.map((c) => c.publication));
-        await insertPendingEvaluations(candidates.map((c) => ({ userId: account.id, runId, topicId: c.topicId, publicationId: c.publication.id, prefilterScore: c.prefilter, discovery: c.discovery, profileHash: c.profileHash })));
-        await abandonRun(runId, "not submitted", aiFailureMessage(stop), stop);
-        if (stop === "budget_exceeded") await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId, model: env.model(), ok: false, errorKind: stop }]);
-        report.runs += 1;
-        continue;
-      }
-      await upsertPublications(candidates.map((c) => c.publication));
-      await insertPendingEvaluations(
-        candidates.map((c, i) => ({
-          userId: account.id,
-          runId,
-          topicId: c.topicId,
-          publicationId: c.publication.id,
-          prefilterScore: c.prefilter,
-          customId: requests[i].customId,
-          reassess: c.reassess,
-          discovery: c.discovery,
-          profileHash: c.profileHash,
-        })),
-      );
-      const batchId = await submitBatch(requests);
-      await updateRun(runId, { status: "evaluating", batchId });
-      report.runs += 1;
-      report.requests += requests.length;
-      report.batchIds.push(batchId);
-    } catch (error) {
-      console.error(`[paperpuffin:run] scheduled sweep failed for account ${account.id}`, error);
-      // Tell an AI failure (credit, key, rate limit) apart from our own bugs.
-      const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : null;
-      if (kind) {
-        await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId: openRun, model: env.model(), ok: false, errorKind: kind }]);
-        if (BLOCKING_KINDS.has(kind)) {
-          blocked = kind;
-          await alertAdmins(kind, "scheduled sweep");
-        }
-      }
-      if (openRun) {
-        await abandonRun(
-          openRun,
-          "not submitted",
-          kind ? aiFailureMessage(kind) : "The scheduled check could not be submitted. It will run again tomorrow.",
-          kind ?? undefined,
-        ).catch(() => {});
-      }
-    }
-  }
+    await sweepAccount(account, active, shared, state, report);
+  });
   log("sweep", { ...report, durationMs: Date.now() - started });
   return report;
 }

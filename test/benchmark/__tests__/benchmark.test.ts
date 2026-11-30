@@ -299,6 +299,18 @@ it.skipIf(!process.env.SIGNAL_BENCHMARK)("benchmarks old vs new discovery", { ti
     for (const p of reference) pool.set(p.id, p);
     await label(bp, [...pool.values()], labels);
     writeFileSync(labelFile, JSON.stringify(labels, null, 2));
+    // The labelled records themselves, for the screening benchmark.
+    mkdirSync(`${OUT}/pool`, { recursive: true });
+    writeFileSync(
+      `${OUT}/pool/${bp.id}.json`,
+      JSON.stringify(
+        [...pool.values()]
+          .filter((p) => labels[p.id])
+          .map((p) => ({ id: p.id, title: p.title, abstract: p.abstract, source: p.source, type: p.type, kind: p.kind, origin: p.origin, publishedAt: p.publishedAt })),
+        null,
+        2,
+      ),
+    );
 
     const core = new Set([...oldRun.retrieved, ...newRun.retrieved, ...reference].map((p) => p.id));
     const allRelevant = new Set(Object.entries(labels).filter(([id, l]) => l.grade >= 2 && core.has(id)).map(([id]) => id));

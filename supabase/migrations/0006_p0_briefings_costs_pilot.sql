@@ -60,8 +60,8 @@ alter table public.profiles
   -- Last "still watching" status note, for quiet stretches.
   add column if not exists last_status_at timestamptz;
 
--- New accounts get content-triggered briefings. Existing rows are unchanged.
-alter table public.profiles alter column digest_frequency set default 'smart';
+-- The new default ('smart') is NOT set here: code deployed before P0 cannot
+-- display that mode, so it is applied after the deploy by 0006c.
 
 -- ----------------------------------------------------------------- topics
 -- Claimed once when a topic's first look-back is started from onboarding,

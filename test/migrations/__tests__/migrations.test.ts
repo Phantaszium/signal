@@ -87,15 +87,20 @@ describe("migrations 0005 and 0006", { timeout: 60_000 }, () => {
     expect(await snapshot(db)).toBe(before);
     for (const t of ["publication_embeddings", "candidate_pool", "ai_usage", "events"]) expect(await tableExists(db, t)).toBe(true);
 
-    // New accounts default to content-triggered briefings; existing ones keep theirs.
+    // 0006 leaves the default alone, so code deployed before P0 never sees "smart".
+    await db.exec(`insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000008', 'early@example.edu')`);
+    // 0006c (after the deploy): new accounts default to "smart"; existing ones keep theirs.
+    await db.exec(sql("0006c_default_smart_briefings.sql"));
     await db.exec(`insert into auth.users (id, email) values ('00000000-0000-0000-0000-000000000009', 'new@example.edu')`);
     const modes = (await db.query<{ email: string; digest_frequency: string }>(`select email, digest_frequency from public.profiles order by email`)).rows;
     expect(Object.fromEntries(modes.map((m) => [m.email, m.digest_frequency]))).toEqual({
+      "early@example.edu": "daily",
       "legacy@example.edu": "daily",
       "new@example.edu": "smart",
       "student@example.edu": "daily",
       "weekly@example.edu": "weekly",
     });
+    await db.exec(`delete from public.profiles where email = 'early@example.edu'; delete from auth.users where email = 'early@example.edu';`);
 
     // New columns and tables are usable.
     await db.exec(`

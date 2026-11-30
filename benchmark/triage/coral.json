@@ -1,0 +1,2052 @@
+{
+  "ppr-PPR1325760": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint directly studies thermal tolerance of Cladocopium (Symbiodiniaceae) under heat stress, linking to the student's focus on symbiont-driven coral heat tolerance and restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021820000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.23.753667": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly studies coral heatwave bleaching and mortality in an Acropora reef-building coral, matching the student's thermal tolerance focus, though it does not mention symbionts or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001773
+    },
+    "sonnet": null
+  },
+  "pmid-43076017": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Field study of coral mortality, community change and thermal acclimatization during marine heatwaves on the Great Barrier Reef, directly bearing on the student's coral bleaching and thermal tolerance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002177
+    },
+    "sonnet": null
+  },
+  "pmid-42893634": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Characterizes Symbiodiniaceae communities in Acropora and other corals under extreme heat in the Persian Gulf using ITS2 sequencing, closely matching the student's symbiont and thermotolerance focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002278
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.02.763014": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies heat-evolved Symbiodiniaceae symbionts and their effect on coral bleaching tolerance in Acropora larvae, directly matching the student's thermal tolerance and symbiont focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002056
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.24.769030": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "The record concerns coral community change after a marine heatwave bleaching event and Acropora decline, which bears on the student's bleaching focus, though it is about eDNA monitoring rather than symbiont thermal tolerance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019020000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42892048": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly studies coral bleaching under marine heatwave-like thermal stress with Symbiodiniaceae community shifts, matching the student's symbiont shuffling and thermal tolerance interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002023
+    },
+    "sonnet": null
+  },
+  "pmid-43069217": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Study directly examines coral bleaching under heat stress, Symbiodiniaceae symbiont responses, and ITS2 metabarcoding relevant to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002199
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.07.757404": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies coral bleaching, heatwave-driven mortality, and Acropora responses, which bear directly on the student's thermal tolerance and bleaching research, though it does not address symbionts or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002067
+    },
+    "sonnet": null
+  },
+  "pmid-42998329": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A coral restoration nursery study through a 2025 bleaching event bears on assisted restoration and bleaching outcomes, though it lacks symbiont or thermal tolerance mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002056
+    },
+    "sonnet": null
+  },
+  "pmid-43031455": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies coral thermal tolerance under heat stress and population differences in bleaching susceptibility, directly matching the student's focus on coral heat tolerance and assisted evolution, though it does not address Symbiodiniaceae symbionts or shuffling.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002215
+    },
+    "sonnet": null
+  },
+  "pmid-42991083": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record documents coral bleaching and mortality during a marine heatwave on a Red Sea reef, directly bearing on the student's coral thermal tolerance and heatwave focus, though it does not address symbionts or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020170000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42967001": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies coral bleaching from marine heatwaves and colony-level mortality, directly overlapping the student's coral thermal tolerance topic, though it does not address symbionts or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001805
+    },
+    "sonnet": null
+  },
+  "pmid-42838781": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record tests an antioxidant delivery film on Stylophora pistillata during heat-induced bleaching, measuring Symbiodiniaceae density and oxidative stress, which bears directly on coral bleaching and thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001889
+    },
+    "sonnet": null
+  },
+  "pmid-42992325": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Describes a new Symbiodiniaceae species of coral photosymbionts using ITS2 markers, bearing on the researcher's symbiont identity and thermal tolerance work, though it is taxonomic rather than thermal-focused.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020030000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42683109": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A trait-based framework for Symbiodiniaceae explicitly covering thermal tolerance and host interaction bears directly on the student's work on symbiont function in coral heat tolerance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002034
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1314694": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint addresses coral bleaching during marine heatwaves, coral-algal symbiosis preservation, and interventions relevant to restoration and conservation, overlapping the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017570000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.08.757541": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies coral bleaching and mortality during marine heatwaves, a core topic of the student's research, though it focuses on oxygen microenvironments rather than symbionts or thermal tolerance genetics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017820000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.15.758670": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A multi-omics database for cnidarians explicitly covering coral thermal tolerance, bleaching and symbiosis breakdown, which could serve the student's research resources, though it is a database rather than a symbiont-focused study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002033
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.30.755578": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Preprint on coral bleaching initiation under thermal stress involving Symbiodiniaceae symbiosis breakdown, directly matching the student's coral bleaching and symbiont research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001933
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1314617": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal ecology of mangrove nursery fish, elasmobranchs and crabs, sharing only general themes of marine heatwaves and thermal tolerance with the student's coral symbiont-focused research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021810000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42802139": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper models marine heatwave impacts on global food web biomass, touching coral bleaching only as one example, with no focus on symbionts, thermal tolerance mechanisms, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000212
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Global food-web modelling of marine heatwave impacts mentions coral bleaching only in passing and does not address symbionts or coral thermal tolerance, but it covers acclimation and adaptation scenarios under heatwaves.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00433
+    }
+  },
+  "ppr-PPR1312583": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal acclimation and marine heatwave effects on juvenile European plaice, sharing only the marine heatwave theme with the student's coral symbiont and thermal tolerance research, with no shared mechanism, organism, or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000222
+    },
+    "sonnet": null
+  },
+  "pmid-42717262": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns coral reef structural complexity loss after a marine heatwave with thermally sensitive morphologies, but not symbionts, thermal tolerance mechanisms, or assisted evolution, so it only loosely bears on the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002298
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers coral mortality in a marine heatwave and morphology-level thermal tolerance differences, but focuses on reef structural complexity rather than symbionts, shuffling, or assisted evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004456
+    }
+  },
+  "pmid-42804818": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The paper concerns coral bleaching severity monitoring protocols and genus-level sensitivity, which bears on the student's bleaching interest, but does not address symbionts, thermal tolerance mechanisms, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001899
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Field bleaching severity protocols with genus-specific resistance and sensitivity during marine heatwaves relate to coral thermal tolerance, though the paper does not address symbionts or assisted evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003698
+    }
+  },
+  "pmid-43033334": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies thermal bleaching tolerance in reef-building corals under heat stress, including Acropora, directly matching the student's coral thermal tolerance and restoration interests, though it focuses on lipid metabolism rather than symbionts.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002095
+    },
+    "sonnet": null
+  },
+  "pmid-42943498": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies Acropora millepora holobiont responses to acidification and pollution, including Symbiodiniaceae density and community stability, which bears on the student's coral stress and symbiont work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020210000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42877932": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "Uses ITS2 metabarcoding to profile Symbiodiniaceae community shifts in giant clams, a close analogue to the student's symbiont-community and ITS2 methods, though not coral or heat tolerance directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001906
+    },
+    "sonnet": null
+  },
+  "pmid-42769506": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record examines Symbiodiniaceae lineage composition (ITS-2 profiles) in corals under disease stress, closely overlapping the student's symbiont-based thermal tolerance and shuffling interests, though the stressor is disease rather than heat.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002098
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.14.766699": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies Acropora coral recruits inoculated with Symbiodiniaceae cultures before reef deployment, directly addressing symbiont shuffling/establishment and restoration relevant to the researcher's assisted evolution and restoration interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021160000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1378621": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "Studies Symbiodiniaceae symbiont diversity in a sea anemone using ITS2 metabarcoding and SymPortal, methods and symbiont genera overlapping the student's work, though not on coral thermal tolerance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000215
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.17.758147": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies Symbiodiniaceae community assembly, host genetic control of symbiont composition, and ITS2 metabarcoding in a coral-like cnidarian holobiont, closely matching the student's symbiont and host-genotype interests, though it does not address heat tolerance directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002198
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1340373": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies coral–Symbiodiniaceae symbiosis breakdown (bleaching) with host and symbiont transcriptomics, directly bearing on the student's bleaching and symbiont research, though it uses chemical rather than heat-induced bleaching.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021960000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43063757": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Transcriptomics of Acropora hyacinthus and its Symbiodiniaceae across gametogenesis stages shares organism and symbiont focus with the topic but not its thermal tolerance, bleaching, or restoration question.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002144
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies Acropora and its Symbiodiniaceae during gametogenesis, not heat tolerance or bleaching, but the host-symbiont transcriptomics and reproduction are relevant background for assisted evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004248
+    }
+  },
+  "biorxiv-10.64898_2026.10.08.757676": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies Acropora Symbiodiniaceae communities via ITS2 metabarcoding after a marine heatwave bleaching event, directly matching the student's symbiont and heatwave focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002074
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.14.751348": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Bacteria from Acropora corals screened for H2O2 scavenging to mitigate thermal bleaching, bearing on the student's bleaching tolerance and holobiont interests, though it focuses on bacteria rather than Symbiodiniaceae.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002246
+    },
+    "sonnet": null
+  },
+  "pmid-43094496": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance in invasive pink salmon fish physiology, sharing only general thermal-tolerance and stress-recovery themes with the student's coral symbiosis and bleaching research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001999
+    },
+    "sonnet": null
+  },
+  "pmid-43102340": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns spider range expansion and kleptoparasitism in the Iberian Peninsula, sharing only generic climate-warming themes with coral thermal tolerance and symbiont biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002015
+    },
+    "sonnet": null
+  },
+  "pmid-43094160": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns fluorinated electrolytes for lithium-metal batteries, which share no mechanism, method, system, or application with coral thermal tolerance or Symbiodiniaceae symbiosis beyond generic words like thermal.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021030000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43099065": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Studies thermal stress, algal bleaching and host-algal genetic background in a cnidarian model with links to reef corals, though focused on bacteriome rather than Symbiodiniaceae symbionts.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001895
+    },
+    "sonnet": null
+  },
+  "pmid-43044846": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies Symbiodinium symbionts infecting Acropora tenuis and Exaiptasia, directly bearing on coral-symbiont biology central to the student's symbiont-focused research, though it does not address thermal tolerance or shuffling.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002041
+    },
+    "sonnet": null
+  },
+  "pmid-43090483": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns heat acclimation and HSP20 genes in a crop pest beetle, sharing only general thermal-tolerance themes with the coral symbiosis and heatwave focus of the topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000201
+    },
+    "sonnet": null
+  },
+  "pmid-42800824": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Coral-associated denitrifiers and nitrogen cycling in Acropora and Symbiodiniaceae-hosting corals relate to the holobiont and symbiosis context, but the paper does not address heat tolerance, symbiont shuffling, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002076
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Coral-associated denitrification regulates N limitation that stabilizes coral-Symbiodiniaceae symbiosis and varies with temperature, which bears on bleaching and thermal tolerance mechanisms in Acropora.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004012
+    }
+  },
+  "pmid-43081900": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns hypothalamic transcriptomic responses to marine heatwaves in a wild fish, sharing only the marine heatwave theme with the student's coral symbiont and thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020690000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43082071": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns insect midgut trypsins, detoxification, and thermal stress in diamondback moth, sharing only generic thermal-stress terms with the student's coral bleaching and symbiont research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000179
+    },
+    "sonnet": null
+  },
+  "pmid-43074714": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a leather sea star's immune, metabolic and behavioural responses to heat and food restriction, not coral symbionts, bleaching or assisted evolution; only the marine heatwave theme overlaps.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001766
+    },
+    "sonnet": null
+  },
+  "pmid-43069733": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal acclimation in coastal fish via mitochondrial physiology and transcriptomics, sharing only general heat-stress themes with the student's coral symbiont and bleaching research and no coral or Symbiodiniaceae link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002149
+    },
+    "sonnet": null
+  },
+  "pmid-43046581": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance in ant colonies, sharing only the general thermal-tolerance theme with the student's coral symbiosis and bleaching research, with no overlapping mechanism, organism, or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001864
+    },
+    "sonnet": null
+  },
+  "pmid-43045728": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns North Atlantic sea-surface marine heatwave physics and climate modeling, not coral thermal tolerance, Symbiodiniaceae symbionts, or restoration, sharing only the marine heatwave theme.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001823
+    },
+    "sonnet": null
+  },
+  "pmid-43027325": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns fever-range temperature effects on cancer cells and immunity, with no connection to coral symbionts, bleaching, or thermal tolerance in reef organisms beyond the shared word 'thermal'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002134
+    },
+    "sonnet": null
+  },
+  "pmid-43063193": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record covers temperature effects on coastal O2 and pH across habitats including coral reefs and marine heatwave experiments, which touches the student's heat-stress context but not coral symbiosis, thermal tolerance, or restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000213
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers temperature-driven O2/pH variability including coral reefs and notes implications for designing marine heatwave experiments, but does not address symbionts, bleaching, or thermal tolerance directly.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00416
+    }
+  },
+  "pmid-43079644": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "The record concerns microbial symbiont-mediated heat tolerance in birch trees, sharing the thermal-tolerance and symbiosis-as-resilience theme with coral symbiont work but in a different organism and system.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000186
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies symbiont-mediated host thermotolerance and microbial manipulation for resilience in trees, a conceptual parallel to coral-symbiont heat tolerance, but it involves a different organism and symbiosis.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00372
+    }
+  },
+  "pmid-43038813": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns zebrafish parental heat exposure and offspring fitness, sharing only general heat-stress and thermal-tolerance themes with the coral symbiosis topic, with no coral, Symbiodiniaceae, or restoration link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002099
+    },
+    "sonnet": null
+  },
+  "pmid-43050552": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Addresses marine heatwave impacts on thermal performance of mariculture species, not corals or Symbiodiniaceae, but shares the heatwave and thermal tolerance theme that could inform assisted evolution framing.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001782
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Models marine heatwave effects on growth of mariculture species (not corals or symbionts), so it shares only the heatwave and thermal performance context with the coral thermal tolerance topic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003444
+    }
+  },
+  "pmid-43026940": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Turbinaria peltata is a reef-building coral studied under repeated marine heatwaves and recovery, which bears directly on coral thermal tolerance and bleaching, though symbiont-specific work is not confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001459
+    },
+    "sonnet": null
+  },
+  "pmid-43025800": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns critical thermal limits in water beetles and ramping-rate methodology, sharing only general thermal tolerance terminology with the coral bleaching and symbiont research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000196
+    },
+    "sonnet": null
+  },
+  "pmid-43040084": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A commentary on marine heatwaves may touch the student's bleaching context, but with no abstract and no coral or symbiont content visible, the link cannot be confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001357
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A commentary on marine heatwaves and El Niño research likely concerns the stressor driving coral bleaching, but with no abstract it is unclear whether corals or thermal tolerance are covered.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002804
+    }
+  },
+  "pmid-43021719": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance of a terrestrial hoverfly biocontrol agent under fluctuating air temperatures, sharing only generic thermal-tolerance framing with the student's coral symbiosis and heatwave research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002129
+    },
+    "sonnet": null
+  },
+  "pmid-43020540": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns the dinoflagellate Ostreopsis blooms and warming in the Mediterranean, sharing only marine heatwave and thermal themes with the student's coral symbiont and bleaching research rather than any mechanism, method, or organism overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000198
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.01.748716": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns thermal tolerance in a paper wasp, sharing only the general theme of thermal tolerance with the student's coral bleaching and symbiont research, with no overlapping mechanism, organism, or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018480000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42842665": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns machine-learning-guided engineering of plant Rubisco enzyme, which shares no meaningful mechanism, method, or system with coral thermal tolerance or Symbiodiniaceae symbiosis beyond generic 'evolution' wording.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001933
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1318043": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A coral heat-stress and thermal tolerance study on a reef-building coral with acclimatization mechanisms bears directly on the student's focus, though it does not address symbionts or assisted evolution explicitly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002045
+    },
+    "sonnet": null
+  },
+  "pmid-42809721": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies thermal performance and physiology of Symbiodiniaceae species (Durusdinium trenchii, a heat-tolerant symbiont relevant to shuffling), directly bearing on the student's coral-symbiont thermal tolerance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020270000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42825847": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This record covers rainfall, nutrients, and bottom oxygen in a Philippine bay with harmful algal blooms, with no link to coral thermal tolerance, Symbiodiniaceae, or reef restoration beyond generic marine heatwave mention.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002105
+    },
+    "sonnet": null
+  },
+  "pmid-43022445": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies coral heat stress, bleaching and Symbiodiniaceae photophysiology under marine heatwave conditions, closely matching the student's thermal tolerance and symbiont focus, though it uses Pocillopora rather than Acropora.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002068
+    },
+    "sonnet": null
+  },
+  "pmid-42885441": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal stress in seagrasses (Phyllospadix), a different organism group, sharing only the marine heatwave theme with the coral symbiosis research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015969999999999998
+    },
+    "sonnet": null
+  },
+  "pmid-42743418": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns human physiology and heat tolerance during work in uncompensable heat, sharing only the generic term 'heat tolerance' with the coral bleaching and symbiont research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00014260000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.03.749106": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fish colonization of the Mediterranean via the Suez Canal and warming trends, sharing only the marine heatwave theme with the student's coral symbiont and thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001825
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1349992": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns nighttime warming and boro rice yields in Bangladesh, which shares no meaningful mechanism, system, or method with coral bleaching, Symbiodiniaceae symbiosis, or coral thermal tolerance beyond the generic idea of warming.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001996
+    },
+    "sonnet": null
+  },
+  "pmid-42812833": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns lobster climate, contaminant and disease dynamics, sharing only general marine warming and stress themes with the student's coral symbiont thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001835
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1320736": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns CTmax warming-rate methodology in temperate fishes, which shares only general thermal-tolerance framing with the student's coral heat-stress and symbiont research, with no coral or symbiont link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002063
+    },
+    "sonnet": null
+  },
+  "pmid-42681185": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns directed protein evolution via phage-assisted mutagenesis with no connection to coral bleaching, Symbiodiniaceae, or thermal tolerance, sharing only the general word 'evolution'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001729
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1315555": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record studies marine heatwave effects on juvenile spider crab metabolism and behavior, sharing only the marine heatwave theme with the student's coral symbiosis and thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001961
+    },
+    "sonnet": null
+  },
+  "pmid-42699571": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns thermal ecology of terrestrial agamid lizards, sharing only general thermal-tolerance framing with the student's coral symbiosis and bleaching research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002234
+    },
+    "sonnet": null
+  },
+  "pmid-43000008": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance and microhabitat partitioning in terrestrial darkling beetles, sharing only the general theme of heat tolerance with the student's coral heat-stress research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1361500": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns thermal tolerance and restoration of marine shellfish reefs under warming, which shares restoration and thermal-tolerance themes with coral work, but involves bivalves rather than corals or Symbiodiniaceae.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019690000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Shellfish reef restoration with thermal tolerance modelling shares the heat-tolerance and restoration-planning framing, but involves bivalves rather than corals or symbionts.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003778
+    }
+  },
+  "pmid-42883386": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns heat stress in sturgeon embryos and larvae, sharing only general thermal-stress themes with the coral bleaching and symbiont research topic and no coral, symbiont, or restoration link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002023
+    },
+    "sonnet": null
+  },
+  "pmid-42739391": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns maize seed germination under water and temperature stress in crop agronomy, sharing only general thermal-tolerance wording with the coral heatwave and symbiont research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002049
+    },
+    "sonnet": null
+  },
+  "pmid-42699981": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns giant kelp forests and dive tourism economics, sharing only the marine heatwave theme with the student's coral symbiont thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019810000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1337546": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies Acropora millepora coral-associated bacterial microbiome and dysbiosis across seasons, which is related to coral health but not symbionts, heat tolerance, or Symbiodiniaceae shuffling.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019920000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies the bacterial microbiome of Acropora millepora along environmental gradients (dysbiosis, Endozoicomonas loss), which is related to coral health and stress but not to Symbiodiniaceae, heat tolerance, or restoration.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004084
+    }
+  },
+  "pmid-43003002": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance physiology in a freshwater mussel (respirometry, CTmax, ETS assays), sharing only the general theme of thermal tolerance with the student's coral symbiosis and bleaching research, with no overlap in organism, symbionts, or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000225
+    },
+    "sonnet": null
+  },
+  "pmid-42721086": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns directed enzyme evolution for tyrosine biosynthesis in a lab setting, sharing only the word 'evolution' with the student's coral thermal tolerance and symbiont research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001439
+    },
+    "sonnet": null
+  },
+  "pmid-42939255": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns dietary GABA effects on rainbow trout growth and thermal stress physiology, with no link to coral symbionts, bleaching, or reef thermal tolerance beyond the generic word 'thermal'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002135
+    },
+    "sonnet": null
+  },
+  "pmid-42860105": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns developmental thermal plasticity and heat tolerance in Xenopus frogs, sharing only general heat-tolerance and thermal-stress themes with the student's coral symbiosis work, with no mechanistic, methodological, or system overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002033
+    },
+    "sonnet": null
+  },
+  "pmid-42905811": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns ocean physics of submesoscale heat transport driving marine heatwaves, sharing only the phrase 'marine heatwaves' with the student's coral bleaching and symbiont research, with no biological or thermal tolerance link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42939114": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance and stress pathways in an endemic freshwater fish in arid rivers, sharing only general themes of heat stress and conservation with coral heat tolerance research, with no link to Symbiodiniaceae, corals, or reef systems.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002116
+    },
+    "sonnet": null
+  },
+  "pmid-42899508": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies thermal tolerance of reef-building coral early life stages under marine heatwave temperatures, closely matching the student's coral bleaching and thermal tolerance topic, though it does not address symbionts or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018820000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42868656": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal responses of a red macroalga (Gracilaria caudata) to simulated marine heatwaves, sharing only the heatwave theme with the student's coral symbiont and thermal tolerance research, with no overlap in organisms, symbiosis, or bleaching mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022170000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.08.749829": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies heat-evolved Cladocopium proliferum, a Symbiodiniaceae symbiont, on thermal tolerance of coral bleaching and explicitly addresses assisted evolution for reef restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001786
+    },
+    "sonnet": null
+  },
+  "pmid-42781253": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies heat-stressed Acropora palmata with Durusdinium symbionts and assisted gene flow for restoration, directly matching the student's topics of thermal tolerance, symbiont role, and assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001967
+    },
+    "sonnet": null
+  },
+  "pmid-42823893": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly addresses heat-evolved Symbiodiniaceae symbionts, post-bleaching recovery, and assisted-evolution delivery for coral restoration, matching the student's core topics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001934
+    },
+    "sonnet": null
+  },
+  "pmid-42770768": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Review of in vivo coral microbiome manipulation for fitness and restoration, which bears on the student's interest in restoration tools and coral-microbe (symbiont) interactions, though it does not focus on Symbiodiniaceae or thermal tolerance specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001682
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.11.750923": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies coral bleaching under heat stress with Symbiodiniaceae community responses and thermal priming, closely matching the researcher's thermal tolerance and symbiont focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001889
+    },
+    "sonnet": null
+  },
+  "pmid-43003086": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Field study of coral bleaching across repeated marine heatwaves on the Great Barrier Reef, including shifts in heat-sensitive Acropora assemblages, closely matches the student's interest in heatwave tolerance and bleaching dynamics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002019
+    },
+    "sonnet": null
+  },
+  "pmid-43069706": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies heat stress transcriptomic responses and thermal history provenancing in Acropora coral offspring, directly bearing on assisted evolution and thermal tolerance of corals.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000199
+    },
+    "sonnet": null
+  },
+  "pmid-42916240": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies heat-stressed reef-building coral bleaching and dinoflagellate symbiosis, with antioxidant feeding as a restoration intervention that bears on the student's thermal tolerance and restoration interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001885
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.02.763747": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Profiles sperm small RNAs in Acropora hyacinthus, a reef coral, but does not address heat tolerance, symbionts, or bleaching, so the link to the student's topic is indirect.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers sperm small RNAs in Acropora hyacinthus and possible paternal epigenetic inheritance, which could bear on heritability of heat tolerance in assisted evolution, but it has no thermal or symbiont focus.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004094
+    }
+  },
+  "pmid-42981424": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies coral symbiont community shifts under heat stress, directly addressing symbiont shuffling and thermal tolerance in reef corals.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001663
+    },
+    "sonnet": null
+  },
+  "pmid-42692023": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies Acropora corals under marine heatwave stress and their bacterial microbiome, which bears directly on the student's bleaching and thermal tolerance interests, though it focuses on probiotics rather than Symbiodiniaceae.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000187
+    },
+    "sonnet": null
+  },
+  "pmid-43102935": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies coral thermotolerance under heat stress and holobiont-associated microbes, which bears on the student's interest in heat tolerance and symbiont-related resilience, though it focuses on bacteria rather than Symbiodiniaceae.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018830000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42960469": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers coral fluorescent proteins' photoprotective role with Symbiodiniaceae during thermal stress and bleaching, which bears on the student's symbiosis and bleaching focus, though it is primarily about optics rather than thermal tolerance or restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023610000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42762579": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record studies Pocillopora coral holobiont responses to a stressor, including Symbiodiniaceae stress resistance and heat shock proteins, which overlaps with the student's interest in coral stress tolerance and symbionts, though the stressor is an antibiotic rather than heat.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002061
+    },
+    "sonnet": null
+  },
+  "pmid-42880730": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record assesses extinction risk of reef-building corals from projected bleaching and thermal stress, which bears directly on the student's focus on coral bleaching and marine heatwaves.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019130000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43044502": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a coral reef condition study that includes a 2024 bleaching event, Acropora declines, and bleaching severity across sites, which touches the student's interest in coral bleaching, though its focus is nutrient pollution indicators rather than symbiont thermal tolerance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000214
+    },
+    "sonnet": null
+  },
+  "pmid-42878457": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "A mechanistic model of coral-like photosymbiosis breakdown under temperature and nutrient disturbance bears on symbiont-driven heat sensitivity and bleaching, though it is theoretical and not coral-specific.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022360000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42852384": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns Acropora reef fish assemblages and mentions the 2023-2024 bleaching event, but it does not address coral thermal tolerance, symbionts, or assisted evolution, so it is only adjacent to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022170000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The paper surveys fish assemblages on Acropora patches and mentions the 2023-2024 bleaching event only as context, with no work on symbionts, thermal tolerance, or assisted evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004314
+    }
+  },
+  "pmid-42958596": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns eDNA biomonitoring of coral reefs rather than coral thermal tolerance or symbionts, but it is a reef-health method that could plausibly relate to restoration monitoring, and it has no abstract to confirm scope.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001505
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Coral reef eDNA biomonitoring in Hawai'i could loosely support restoration and monitoring work, but there is no abstract and no evident focus on bleaching, symbionts, or thermal tolerance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00292
+    }
+  },
+  "nct-NCT07840508": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A resistance-training trial in Parkinson's disease patients has no bearing on coral bleaching, Symbiodiniaceae symbiosis, or thermal tolerance of reef corals.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001688
+    },
+    "sonnet": null
+  },
+  "pmid-42979614": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies winter quiescence and symbiont status in a temperate coral, touching on symbiosis and thermal cues, but not on heat tolerance, symbiont shuffling after bleaching, or restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018720000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns cold-driven quiescence in a temperate symbiotic coral (symbiotic vs aposymbiotic), not heat tolerance or bleaching, but it touches on symbiont-host thermal physiology and warming effects that may be worth a read.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003914
+    }
+  },
+  "pmid-42859286": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies coral lineage-specific acclimatization and metabolomic responses to environmental change relevant to coral restoration and adaptation, closely related to the student's interest in coral stress tolerance and assisted evolution, though it does not address symbionts or heatwaves directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001978
+    },
+    "sonnet": null
+  },
+  "pmid-43075181": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a reef disturbance and recovery study at Heron Reef that may involve coral bleaching responses, but with no abstract the link to symbiont thermal tolerance is unclear.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001417
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Reef disturbance and recovery at Heron Reef likely covers bleaching impacts on corals, but with no abstract it is unclear whether it addresses thermal tolerance, symbionts, or restoration.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002914
+    }
+  },
+  "biorxiv-10.64898_2026.10.22.761076": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Coral population connectivity and larval dispersal relevant to restoration and bleaching recovery, but it lacks any focus on thermal tolerance, symbionts, or heat stress.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001855
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Acropora population connectivity and larval dispersal underpin reef recovery after bleaching and the spread of heat-tolerant genotypes for restoration, though it does not study symbionts or thermal tolerance directly.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00381
+    }
+  },
+  "pmid-42675081": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns cement-graphite electrodes for molten salt aluminum batteries, sharing only the generic word 'thermal tolerance' with the coral heat-stress topic and no biological or mechanistic link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019240000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42856349": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns de novo haemprotein design for enzymatic C-H amination, which shares no mechanism, method, or system with coral thermal tolerance or Symbiodiniaceae symbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42910735": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers symbiont biomass regulation and breakdown of cnidarian-Symbiodiniaceae symbioses, which mechanistically bears on coral bleaching and symbiont dynamics, though it does not address heat tolerance directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018970000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42803996": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Wolbachia-infected mosquito release modeling for Aedes aegypti, which shares only the general theme of thermal effects on a symbiont with the student's coral-Symbiodiniaceae work and no mechanism, system, or method overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001934
+    },
+    "sonnet": null
+  },
+  "pmid-42744324": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns seagrass (Posidonia oceanica) responses to CO2 fertilization and marine heatwaves, not coral symbionts, bleaching, or Symbiodiniaceae, sharing only the broad marine heatwave theme.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016510000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42845434": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns frog neural synaptic plasticity and thermal tolerance of neurotransmission, sharing only the general theme of thermal tolerance with the student's coral heat-stress research and no mechanism, method, or system overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001871
+    },
+    "sonnet": null
+  },
+  "pmid-42897878": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal tolerance of estuarine fishes to marine heatwaves, sharing only general heatwave and thermal-tolerance themes with the coral symbiosis research and lacking any coral, symbiont, or assisted-evolution link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002195
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1327754": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Bleaching in a jellyfish host with Cladocopium and Durusdinium symbionts shares symbiosis and bleaching mechanisms with coral work, though the organism differs and it is not a reef-coral study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020459999999999999
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Documents bleaching in a Symbiodiniaceae-hosting cnidarian (Cassiopea with Cladocopium and Durusdinium symbionts), which bears on symbiont identity and bleaching responses, though it is a jellyfish rather than a reef coral.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004272
+    }
+  },
+  "pmid-42957663": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies chromosome organization in Symbiodinium and related dinoflagellates using Hi-C, which is genomic background for symbionts but not about heat tolerance, bleaching, or shuffling.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019690000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It studies chromosome architecture of Symbiodiniaceae species (Symbiodinium, Breviolum, Fugacium), the coral symbionts, but not bleaching, heat tolerance or restoration, so the link is only indirect via symbiont genomics.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004148
+    }
+  },
+  "pmid-42740698": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on marine heatwaves affecting aquatic systems may touch on coral heat stress, but the record has no abstract and fish-focused framing makes direct relevance unclear.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000139
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A commentary on marine heatwave impacts on aquatic systems likely touches on coral bleaching context, but with no abstract it is unclear whether it addresses corals or symbionts.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00278
+    }
+  },
+  "pmid-42736328": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This freshwater fish histology and thermal tolerance study shares only general heat-tolerance themes with the student's coral symbiosis and bleaching research, with no overlap in organisms, symbionts, or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001941
+    },
+    "sonnet": null
+  },
+  "pmid-42867638": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns vertebrate immune responses to heat and climate warming, sharing only the general theme of thermal tolerance with coral bleaching and Symbiodiniaceae research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001727
+    },
+    "sonnet": null
+  },
+  "pmid-42873873": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly addresses coral bleaching recovery through symbiont reacquisition, a core topic of the student's work on symbiont shuffling and bleaching responses.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000189
+    },
+    "sonnet": null
+  },
+  "pmid-42702966": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "A marine heatwave study on a sponge's symbiont-mediated thermal response shares the mechanism of host-symbiont thermal tolerance with coral bleaching work, though the host and symbiont organisms differ.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies how symbiont microbiomes modulate a marine invertebrate host's heat response under simulated marine heatwaves, which parallels coral-symbiont thermal tolerance, but the host is a sponge and the symbionts are bacteria, not Symbiodiniaceae.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004004
+    }
+  },
+  "pmid-42759167": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Mediterranean mussel energetics and mortality under heatwaves and hypoxia using DEB modelling, sharing only the general marine heatwave theme with coral symbiont thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002031
+    },
+    "sonnet": null
+  },
+  "pmid-42671277": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns photonic optical diodes and liquid crystals for circularly polarized light, sharing only the word 'tolerance' and 'thermal' with the coral heat-tolerance topic and no biological or methodological link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020420000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42783274": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a sugarcane borer insect's heat-stress transcriptomics, sharing only general heat-stress and transcriptomic methods with the student's coral bleaching and symbiont research, with no clear mechanistic or applied link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000206
+    },
+    "sonnet": null
+  },
+  "pmid-42896061": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns crab hybridization and fisheries management after a Bering Sea marine heatwave, sharing only the marine heatwave theme with the coral symbiosis and thermal tolerance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001823
+    },
+    "sonnet": null
+  },
+  "pmid-42674629": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns global phytoplankton primary productivity under marine heatwaves and microplastics, sharing only the marine heatwave theme with the student's coral symbiont thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001849
+    },
+    "sonnet": null
+  },
+  "pmid-42781322": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermophilic cyanobacteria and amphibian tadpole trophic links in hot springs, sharing only thermal-tolerance and metabarcoding terms with the student's coral symbiont research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001984
+    },
+    "sonnet": null
+  },
+  "pmid-42964598": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies chitosan's effects on Acropora cervicornis health amid dredging turbidity, touching coral symbiont light stress and restoration context but not thermal tolerance, symbionts, or heatwaves.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001881
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies Acropora cervicornis health under a turbidity mitigation treatment, not heat tolerance, symbionts, or assisted evolution, though it concerns coral stress and conservation.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003692
+    }
+  },
+  "pmid-42947423": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Reef fish community responses to degree heating weeks share the marine heatwave driver with the student's coral thermal tolerance topic but do not address coral symbionts, bleaching physiology, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001863
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It concerns marine heatwave and degree heating week effects on reef fish communities via coral loss, not coral thermal tolerance, symbionts or restoration, but it gives useful ecological context.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003666
+    }
+  },
+  "pmid-42781966": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Histopathology of coral growth anomalies in Acropora mentions endosymbiont depletion, but it focuses on disease etiology rather than thermal tolerance, symbiont shuffling, or restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020280000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The paper is a histopathology study of coral growth anomalies in the Maldives, with no focus on thermal tolerance, bleaching, symbiont shuffling or assisted evolution; the only overlap is Acropora and some endosymbiont depletion in lesions.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004246
+    }
+  },
+  "pmid-42817554": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns photosynthetic thermal tolerance in tropical land plants via PSII fluorescence, which shares only general heat-tolerance themes with coral symbiont-driven bleaching and restoration research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001885
+    },
+    "sonnet": null
+  },
+  "pmid-43080229": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Studies coral recruitment and settlement on reefs with Acropora larvae and microbial assemblages, but not thermal tolerance, Symbiodiniaceae, or heatwaves, so it bears on coral ecology rather than the student's core topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001999
+    },
+    "sonnet": null
+  },
+  "pmid-42958614": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers dinoflagellate chromosome packaging and mentions Symbiodiniaceae Hi-C genomics, which touches the symbiont biology domain but not thermal tolerance, bleaching, or shuffling.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002219
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of dinoflagellate chromosome and nuclear architecture, including Symbiodiniaceae Hi-C genomics, which is symbiont biology but not about thermal tolerance, bleaching or restoration.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004408
+    }
+  },
+  "pmid-42792531": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies coral reef benthic community recovery after blast fishing in Tanzania, touching on Acropora and coral assemblages but not on thermal tolerance, symbionts, or heatwaves.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000196
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The paper surveys benthic community change after blast fishing; it mentions Acropora but has no bleaching, thermal tolerance, symbiont or restoration-selection content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00384
+    }
+  },
+  "pmid-42880065": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a bivalve clam's physiological response to repeated marine heatwaves and Vibrio infection, sharing only the heatwave theme with coral bleaching and symbiont-based thermal tolerance research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001976
+    },
+    "sonnet": null
+  },
+  "pmid-42781190": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns crown-of-thorns seastar predation and post-predation regeneration of coral feeding scars, which is coral ecology but does not address thermal tolerance, Symbiodiniaceae symbionts, bleaching, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002115
+    },
+    "sonnet": null
+  },
+  "pmid-42765460": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns introgression and thermal advantage in a plant reed, sharing only generic thermal-tolerance wording with coral bleaching and symbiont research, with no clear mechanistic or methodological link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00014419999999999998
+    },
+    "sonnet": null
+  },
+  "pmid-42925804": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies symbiotic cnidarian (sea anemone) with Symbiodiniaceae and seasonal temperature/light oxidative stress, which bears on symbiont-host stress biology, but not on corals, bleaching, or thermal tolerance directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002026
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Symbiotic cnidarian (Anemonia viridis) study of Symbiodiniaceae density and oxidative stress under temperature variation, a mechanism central to coral bleaching and holobiont thermal tolerance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003942
+    }
+  },
+  "pmid-43084681": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The title describes rapid genetic change in a reef coral after mass mortality, which bears directly on thermal tolerance, selection, and restoration questions, though no abstract is available to confirm the details.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001385
+    },
+    "sonnet": null
+  },
+  "pmid-42892832": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns marine heatwaves and Vibrio risk in European coastal waters, which shares the heatwave driver but not coral biology, symbionts, or thermal tolerance mechanisms; with no abstract, the link cannot be confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001508
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Marine heatwave effects on Vibrio in European coastal waters share the heatwave driver but concern human health, not corals, though Vibrio-coral disease links are possible.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002766
+    }
+  },
+  "pmid-42858516": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns thermal and salinity tolerance of a freshwater shrimp, sharing only generic thermal-tolerance framing with the student's coral heat-stress and symbiont research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001912
+    },
+    "sonnet": null
+  },
+  "pmid-42683006": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns an estuarine fish's evolutionary potential under warming, sharing only the broad theme of climate-driven evolution with coral thermal tolerance research and no coral or symbiont link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001421
+    },
+    "sonnet": null
+  },
+  "pmid-42968578": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns spatio-temporal statistical models of fish population density in the Bering Sea, sharing only the general marine heatwave theme with coral thermal tolerance research and no mechanism, organism, or method overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002019
+    },
+    "sonnet": null
+  },
+  "pmid-42978129": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This study examines thermal tolerance and hematology in an estuarine catfish, sharing only generic thermal-tolerance framing with the student's coral symbiosis and bleaching research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021140000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42733454": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "A chromosome-level genome of a staghorn Acropora coral could provide a reference resource for studying coral host genetics in thermal tolerance and assisted evolution, though it does not address symbionts or heat stress directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001666
+    },
+    "sonnet": null
+  },
+  "pmid-42950224": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns root-knot nematode thermal tolerance and competitive displacement in plant pathology, sharing only general thermal-tolerance framing with the student's coral heat-stress and symbiont research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002004
+    },
+    "sonnet": null
+  },
+  "pmid-42899596": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a biochemical study of a coral UV-sensitive opsin engineered as an optogenetic tool, sharing only the coral and reef organism context with the student's thermal tolerance and symbiont research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002032
+    },
+    "sonnet": null
+  },
+  "pmid-42998576": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns thermal tolerance of an intertidal bivalve (common cockle) under air temperature and salinity stress, with no link to coral symbionts, bleaching, or reef restoration.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020020000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43011915": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns norovirus surrogate aggregation and thermal tolerance in food virology, sharing only the phrase 'thermal tolerance' with the coral heat-stress research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001877
+    },
+    "sonnet": null
+  },
+  "pmid-43005673": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This paper studies heat-stress adaptation in a high-elevation ghost moth via HSP60A genetics, sharing only generic thermal-tolerance and heat-stress terms with the coral symbiosis, bleaching and Symbiodiniaceae topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023210000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42998575": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns heatwave effects on ant colony demography and worker thermal resistance, sharing only generic heat-stress and thermal-tolerance terms with the coral bleaching and symbiont research topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017920000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43068872": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns heat stress biomarkers in subarctic juvenile salmon, sharing only the general theme of thermal stress with coral heat tolerance and not the coral symbiosis, bleaching, or restoration science.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001521
+    },
+    "sonnet": null
+  },
+  "pmid-42945609": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns heat stress physiology in an invasive intertidal mussel, sharing only general thermal-tolerance themes with the student's coral symbiosis and bleaching research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019
+    },
+    "sonnet": null
+  },
+  "pmid-42957573": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A review of trait-based plant ecology and vegetation biome zonation shares only the general thermal tolerance theme with coral bleaching and symbiont biology, so the link is superficial.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001736
+    },
+    "sonnet": null
+  },
+  "pmid-42801933": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns CTmax and thermal tolerance in Pacific salmon fry, which shares only general thermal-tolerance themes with the student's coral symbiont and bleaching research, with no overlap in organisms, symbionts, or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019070000000000003
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.30.755836": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies Symbiodiniaceae symbiont community composition, genus co-occurrence (Durusdinium and Cladocopium) and ITS2 sequencing in reef corals, which directly overlaps the student's symbiont-focused research, though it does not address heat tolerance or bleaching.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002255
+    },
+    "sonnet": null
+  },
+  "pmid-42983100": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Broad review of marine microbiomes under ocean warming and heatwaves touches coral host-microbiome and restoration themes but does not specifically address coral thermal tolerance or Symbiodiniaceae.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001929
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Broad review of marine microbiomes under warming and marine heatwaves, with host-microbiome disruption and microbiome stewardship for restoration that likely covers coral symbioses, but coral and Symbiodiniaceae focus is not explicit.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003988
+    }
+  },
+  "biorxiv-10.64898_2026.09.16.749314": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record concerns Symbiodiniaceae (Cladocopium) symbiont diversity and host specificity using ITS2 comparisons, which bears on the student's symbiont biology, though it is not about coral thermal tolerance or bleaching.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002225
+    },
+    "sonnet": null
+  },
+  "pmid-42962418": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "A seagrass marine heatwave study shares the heat-stress and photosynthetic physiology framing of coral thermal tolerance but addresses a different organism and does not involve symbionts, bleaching, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001999
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Seagrass marine heatwave and light stress experiment with no corals or symbionts, but its PSII photophysiology and heat-stress assay methods and interacting-stressor findings may loosely inform coral thermal tolerance work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004028
+    }
+  },
+  "pmid-43016752": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The paper targets bacterial 16S microbiomes of Symbiodiniaceae cultures, which is a methodological neighbor to the student's symbiont work but does not address coral thermal tolerance or symbiont shuffling directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001874
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It benchmarks nanopore 16S sequencing for bacterial microbiomes of Symbiodiniaceae cultures, which touches the symbiont system but not bleaching, thermal tolerance, or ITS2 typing.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003748
+    }
+  },
+  "pmid-43012063": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Study concerns anemonefish behaviour during a heatwave where host anemone bleaching and symbiont loss occur, touching on coral-symbiont bleaching ecology but not on coral thermal tolerance, symbiont shuffling, or assisted evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019140000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It concerns anemone bleaching and symbiont loss during a marine heatwave, but the focus is anemonefish behaviour rather than coral thermal tolerance, Symbiodiniaceae shuffling, or restoration.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003708
+    }
+  }
+}

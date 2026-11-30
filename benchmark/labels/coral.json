@@ -833,5 +833,60 @@
     "grade": 1,
     "reason": "This preprint examines thermal-tolerance assay methodology (fast vs. slow warming CTmax) in temperate fishes, with no link to corals or symbionts. Its point that acute assays may not predict tolerance to slower warming is only loosely analogous to coral heat-stress assays, so it serves as background at most.",
     "title": "Does tolerance to fast warming predict tolerance to slow warming in fishes?"
+  },
+  "ppr-PPR1372520": {
+    "grade": 1,
+    "reason": "This is an ecological monitoring study of reef decline after the 2023–2024 bleaching event in a Sri Lankan MPA; it does not address symbiont mechanisms, shuffling, or thermal tolerance for restoration, so it serves only as background context.",
+    "title": "Global and Local Stressors Cause the Decline of a Coral Reef in a No-Take Marine Protected Area"
+  },
+  "ppr-PPR1341379": {
+    "grade": 3,
+    "reason": "This eco-evolutionary model of coral heat-tolerance evolution under marine heatwaves directly informs the student's question of whether heat-tolerant populations can be harnessed for restoration, and how to prioritise where to restore.",
+    "title": "Delaying conservation at heatwave hotspots can undermine long-term eco-evolutionary benefits"
+  },
+  "biorxiv-10.64898_2026.09.08.750055": {
+    "grade": 1,
+    "reason": "This climate attribution study links emitters to bleaching events, which is useful context on heat stress trends, but it does not address symbiont roles, shuffling, or thermal tolerance and assisted evolution mechanisms.",
+    "title": "Contributions of human-caused climate change and individual emitters to global coral bleaching"
+  },
+  "ppr-PPR1348319": {
+    "grade": 1,
+    "reason": "A regional ecosystem-risk assessment of South Asian reefs that includes marine heatwave and bleaching exposure, but it does not address symbiont-mediated thermal tolerance, shuffling, or assisted evolution, so it serves only as background.",
+    "title": "IUCN Red List of Ecosystems: Coral Reefs of South Asia"
+  },
+  "ppr-PPR1319465": {
+    "grade": 1,
+    "reason": "Satellite/CMIP6 thermal-stress projections and conservation prioritization for South China Sea reefs provide regional heatwave-exposure context but do not address symbiont biology, shuffling, or assisted evolution mechanisms.",
+    "title": "Assessment of Thermal Stress on South China Sea Coral Reefs in Response to Climate Change and Differentiated Conservation Strategies"
+  },
+  "ppr-PPR1371904": {
+    "grade": 2,
+    "reason": "This is a field study of within-colony and size-dependent variation in bleaching and mortality of heat-tolerant Porites during the 2024 marine heatwave, which bears on coral thermal tolerance and acclimatization, but it does not address symbionts, shuffling or assisted evolution directly.",
+    "title": "Size-dependent spatial variation in bleaching and mortality in massive Porites corals during the extreme thermal stress"
+  },
+  "ppr-PPR1348323": {
+    "grade": 1,
+    "reason": "This is a regional conservation risk assessment that documents heatwave-driven bleaching and the risk of reef collapse, so it offers background context only; it does not address symbiont roles, symbiont shuffling, thermal tolerance mechanisms or assisted evolution.",
+    "title": "IUCN Red List of Ecosystems: Coral Reefs of the Western Indian Ocean"
+  },
+  "ppr-PPR1368385": {
+    "grade": 2,
+    "reason": "Field documentation of spatially heterogeneous bleaching during a marine heatwave, shaped by thermal history and taxa, bears on coral thermal tolerance and identifying resilient populations, but it lacks symbiont or mechanistic data.",
+    "title": "Early and Heterogeneous Coral Bleaching Across the Eastern Tropical Pacific During the Fourth Global Coral Bleaching Event"
+  },
+  "pmid-42845342": {
+    "grade": 1,
+    "reason": "A genome resource for a key restoration coral species is useful background infrastructure for genomic studies of thermal tolerance, but it does not address bleaching, symbionts or heat tolerance directly.",
+    "title": "The chromosomal genome sequence of the staghorn coral, Acropora cervicornis (Lamarck, 1816) (Scleractinia: Acroporidae) and its associated microbial metagenome sequences"
+  },
+  "ppr-PPR1348321": {
+    "grade": 1,
+    "reason": "This regional IUCN collapse-risk assessment names thermal stress and bleaching as key drivers in Eastern Tropical Pacific reefs, but it does not address symbiont roles, symbiont shuffling, or heat-tolerance mechanisms, so it serves only as conservation-context background.",
+    "title": "IUCN Red List of Ecosystems: Coral Reefs of the Eastern Tropical Pacific"
+  },
+  "biorxiv-10.64898_2026.09.26.754506": {
+    "grade": 3,
+    "reason": "A long-term reciprocal transplant of stress-tolerant corals that captures bleaching responses during the 2024 marine heatwave bears directly on whether heat-tolerant populations can be used in restoration, a core part of the student's project.",
+    "title": "Acclimatization potential in stress tolerant Caribbean corals - outcomes of a 5 year cross-shelf reciprocal transplant experiment"
   }
 }

@@ -1,0 +1,2285 @@
+{
+  "pmid-42771687": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record models hippocampal replay during sharp-wave ripples in rat recordings, directly matching the student's SWR replay and place-sequence focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018380000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.28.755157": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies CA1 pyramidal cell recruitment during sharp-wave ripples, directly bearing on the student's SWR and place-cell work, though it uses awake head-fixed mice and whole-cell recordings rather than sleep consolidation in rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001985
+    },
+    "sonnet": null
+  },
+  "pmid-43078099": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Studies sharp-wave ripples and replay in relation to memory consolidation, closely matching the student's SWR-based consolidation topic, though it uses mice and dopamine readouts rather than rat sleep-spindle coordination.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002063
+    },
+    "sonnet": null
+  },
+  "pmid-43052403": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies sharp-wave ripple power and duration in dorsal CA1/CA2 LFP recordings in relation to memory consolidation in mice, closely matching the student's SWR and consolidation topic, though it focuses on social memory and adult-born neurons in mice rather than rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002064
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.21.753161": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record models sleep-dependent consolidation through slow oscillations, spindles, and hippocampal ripples with replay of encoded spike sequences and STDP, closely matching the student's SWR/replay/spindle coordination topic, though it is a computational model in an AD context rather than rat recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002474
+    },
+    "sonnet": null
+  },
+  "pmid-42833457": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies sharp-wave ripple amplitude, frequency and propagation in hippocampus with cell-type-specific manipulation, directly overlapping the student's SWR and memory-consolidation topic though not sleep-focused or replay-focused.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43067618": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Human study of sharp-wave ripple-associated reactivation during sleep and memory consolidation directly bears on the student's SWR replay focus, with explicit comparison to rodent place-cell replay, though it is in humans not rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001851
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.02.748785": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Human study of hippocampal CA1 network dynamics during NREM sleep and sleep-dependent memory consolidation, touching on the same spindle/SO coordination framework, though it uses theta power in humans rather than ripples in rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021410000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43018772": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns acupuncture's EEG effects on sleep spindles and slow oscillations, sharing only general sleep-microarchitecture vocabulary with the student's rodent hippocampal ripple and replay work, with no hippocampal, SWR, or memory-replay content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002163
+    },
+    "sonnet": null
+  },
+  "pmid-42877572": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human nap study on speech-sound memory and sleep spindles/slow oscillations shares only the general sleep-consolidation theme with the rat hippocampal ripple work and no hippocampal, SWR, or animal methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001839
+    },
+    "sonnet": null
+  },
+  "pmid-42879336": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The review covers sleep-dependent memory consolidation with SWR-spindle coupling and reactivation, closely matching the student's topic, though it is a human/general review rather than rat-specific methods work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001953
+    },
+    "sonnet": null
+  },
+  "pmid-42881120": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human daytime nap study on spindles and declarative memory is related to sleep-dependent consolidation but does not involve rat hippocampal SWRs, replay, or LFP recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001979
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Human nap study linking sleep spindles to declarative memory consolidation; spindles are part of the student's topic (hippocampal-cortical coordination), though it lacks ripples, rodents or hippocampal recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004058
+    }
+  },
+  "pmid-42838291": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review invokes hippocampal sharp-wave ripples, spindle-slow oscillation coupling and closed-loop neurostimulation as consolidation infrastructure in AD, overlapping the student's SWR and closed-loop ripple disruption work, though it is a conceptual review without rat recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002049
+    },
+    "sonnet": null
+  },
+  "pmid-42872322": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers hippocampal place cells, memory consolidation and optogenetics in rodents, but centers on virtual reality spatial coding and never mentions sharp-wave ripples, sleep, or replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018170000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of rodent hippocampal place-cell coding and memory consolidation in VR; it does not focus on sharp-wave ripples or sleep replay, but the shared place-cell systems and methods could be useful background.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003654
+    }
+  },
+  "pmid-42899235": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "A theoretical review on meaning, purpose and flow that only briefly names sharp-wave ripples and memory consolidation as possible neural markers, with no rat hippocampal data or methods matching the student's work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018790000000000001
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A theoretical review of meaning, purpose and flow that mentions sharp-wave ripples only as a proposed neural marker, with no ripple, replay or consolidation data or methods relevant to rat recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003778
+    }
+  },
+  "pmid-43102873": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a human EEG study of sleep spindles and memory consolidation, sharing the spindle and consolidation theme with the student's rodent hippocampal ripple work but not its system, recording method, or ripple focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001843
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG nap study on spindle-SO coupling and memory consolidation shares the spindle/consolidation theme but has no ripples, hippocampal recordings, or rodent work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003586
+    }
+  },
+  "biorxiv-10.64898_2026.11.25.769023": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies CA1 sharp-wave ripple reactivation of novelty-formed assemblies and their post-exposure consolidation, closely matching the student's SWR replay and memory consolidation topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021260000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42818500": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns human TMS-measured corticospinal excitability and GABAergic inhibition during sleep spindles, sharing only the sleep-spindle theme with the student's rat hippocampal ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000207
+    },
+    "sonnet": null
+  },
+  "pmid-42919667": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Human EEG closed-loop TMR during sleep spindles on motor memory shares the sleep-consolidation and spindle-coupled reactivation mechanism with the student's topic, but it is human, non-hippocampal, and lacks ripple or rodent methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002129
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Closed-loop, spindle-locked memory reactivation during NREM sleep in humans bears on the student's spindle-linked consolidation and closed-loop intervention work, though it uses EEG and motor memory rather than rat hippocampal SWRs.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004188
+    }
+  },
+  "pmid-42818032": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human sleep EEG toolbox for transient oscillations shares only sleep spindles and memory terms with the rat hippocampal ripple and replay study, with no ripple, LFP or hippocampal methods overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022820000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42818128": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG study of sleep spindles in childhood absence epilepsy; shares spindle and memory-consolidation themes with the student's topic but not rat hippocampal SWRs or replay, so it's only loosely connected.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002045
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human scalp EEG study of sleep spindles in childhood absence epilepsy; spindles relate to memory consolidation but the study has no SWR, hippocampal, or rodent content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00397
+    }
+  },
+  "biorxiv-10.64898_2026.10.20.760527": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns sleep spindles in human infants via EEG and developmental factors, sharing only the sleep-memory theme with the student's rat hippocampal sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002198
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.12.766222": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies hippocampal replay during population burst events in adult male rats, a core topic of the student's work on sharp-wave ripple replay, though it focuses on decoding models rather than ripples or sleep.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001831
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.11.765971": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies hippocampal ripples during NREM sleep in rats and their coupling to prefrontal activity, closely matching the student's SWR-based consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001729
+    },
+    "sonnet": null
+  },
+  "pmid-42779681": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human intracranial study of sleep spindles and interictal epileptiform discharges, which touches on sleep spindles coordinated with memory-related thalamocortical activity but not on hippocampal ripples, rats, or replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001887
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human intracranial study of sleep spindles and epileptic discharges in thalamocortical networks; it touches spindles in sleep-dependent consolidation but not hippocampal ripples, replay or rats.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003714
+    }
+  },
+  "biorxiv-10.64898_2026.11.26.769206": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This human twin study of heritability of sleep spindle features is only loosely related to rat hippocampal sharp-wave ripples and replay, though it touches on spindles and memory consolidation, so a full read is warranted.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002379
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human twin sleep EEG study on spindle heritability and slow-oscillation coupling; touches spindles and consolidation but has no hippocampal ripples, replay or rodent recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004688
+    }
+  },
+  "biorxiv-10.64898_2026.10.02.756298": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record models SWR-dependent replay and consolidation via orexinergic modulation of SWR statistics, which bears on the student's SWR replay and consolidation topic although it is a computational rather than recording study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002016
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.29.754885": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record examines sharp-wave ripples and their coordination with cortical activity, though in awake mice rather than sleep consolidation in rats, so it bears directly on the student's SWR focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015910000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.20.768147": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG sleep spindle classes across the lifespan share the spindle-consolidation theme and slow-oscillation coupling but not rat hippocampal ripples, replay, or LFP methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000223
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG study of spindle-like oscillations and slow-oscillation coupling tied to memory consolidation; it shares the spindle component of T1 but lacks hippocampal ripples, rodents, or invasive recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00455
+    }
+  },
+  "ppr-PPR1375059": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human trial of spermidine on slow oscillation-spindle coupling and sleep-dependent memory consolidation; shares sleep spindle and consolidation themes with the student's topic but not hippocampal ripples or rodent recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002388
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human trial of spermidine on slow oscillation-spindle coupling and sleep-dependent memory consolidation shares the spindle/consolidation theme but has no hippocampal ripple or rodent recording component.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004696
+    }
+  },
+  "biorxiv-10.64898_2026.10.13.758910": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG/dMRI study of sleep spindles, slow oscillations and TMR for motor memory, sharing the sleep-consolidation theme but not rat hippocampal SWR recordings, so it may be worth a full read for spindle-related methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000235
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG/dMRI study of TMR, spindles and slow oscillations in sleep consolidation; it shares the spindle and consolidation themes but has no hippocampal ripples, rodents or invasive recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00459
+    }
+  },
+  "biorxiv-10.64898_2026.10.09.758064": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This human MEG study of sleep spindles and slow oscillations shares the memory-consolidation and NREM-oscillation theme with the student's rat SWR work but does not address ripples, replay, or rodent hippocampal recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023620000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human MEG mapping of sleep spindles and slow oscillations (including hippocampal sources) relates to the spindle-memory consolidation side of the topic, but it does not address sharp-wave ripples, replay, or rodent recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004754
+    }
+  },
+  "ppr-PPR1318904": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Human infant study linking nap spindle-slow oscillation coupling to memory consolidation shares the sleep consolidation mechanism but not the rat hippocampal SWR focus, so a full read is warranted.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001754
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Infant study linking sleep spindle–slow oscillation coupling to episodic memory consolidation, a mechanism central to the student's hippocampal-cortical coordination work, though human EEG rather than rat SWR recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003558
+    }
+  },
+  "pmid-42866610": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Studies sleep-loss effects on hippocampal-prefrontal LFP coordination and memory-task learning in rats, sharing the sleep-dependent consolidation mechanism and LFP methods, though it does not examine ripples or replay directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019030000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.08.30.748102": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies human infant slow oscillation–spindle coupling during sleep, which is related to the student's spindle–memory consolidation theme but not to rat hippocampal ripples or replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001794
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Slow oscillation-spindle coupling is a key cortical mechanism of sleep-dependent memory consolidation that coordinates with hippocampal ripples, though this study is in human infants using EEG rather than rat hippocampus.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003748
+    }
+  },
+  "ppr-PPR1328556": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A meta-analytic commentary on sleep spindles and declarative memory in humans, which touches the spindle-memory consolidation theme but not rat hippocampal ripples or recording methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001699
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "It reassesses the sleep spindle-memory consolidation link in human studies, which bears on the student's spindle-ripple coordination question, though it is a human meta-analysis commentary and not about hippocampal ripples.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003478
+    }
+  },
+  "pmid-43104062": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies sharp-wave ripple reactivation and closed-loop SWR disruption in hippocampus, overlapping the student's SWR and ripple-disruption methods, though its focus is stress recovery and breathing rather than sleep consolidation in rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001895
+    },
+    "sonnet": null
+  },
+  "pmid-43037717": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Concerns ripple-band events in prefrontal cortex during awake working memory in monkeys, sharing the ripple mechanism but not the rat sleep consolidation focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001874
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Prefrontal ripple-like events in awake monkeys during working memory share the SWR/LFP mechanism and bear on hippocampal-cortical ripple coordination, though the species, region, and state differ from the student's sleep-consolidation work in rats.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003988
+    }
+  },
+  "pmid-43099025": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human behavioral study of vibrotactile stimulation and motor sequence memory in adults with ADHD, sharing only the general theme of sleep-related memory consolidation with the student's rodent hippocampal ripple work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002174
+    },
+    "sonnet": null
+  },
+  "pmid-42990266": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a computational study of retrosplenial cortex gamma and spline rhythms and interhemispheric phase, which is a different hippocampal oscillation (not sharp-wave ripples or replay), though it shares rodent LFP oscillation and memory-consolidation framing.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002167
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Retrosplenial 'spline' oscillations (100-160 Hz) are ripple-band events tied to memory consolidation and hippocampal-cortical circuits, but this is a computational model of interhemispheric theta/gamma rhythms, not hippocampal SWRs or sleep replay.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004404
+    }
+  },
+  "pmid-42834252": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a drug study in APP/PS1 mice that measures hippocampal LFP and sharp-wave ripple properties, which overlaps with the student's recording methods, but it does not address ripple-driven memory consolidation, replay, or spindle coordination.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023660000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Records hippocampal LFP including sharp-wave ripple properties in AD mice, but the focus is drug neuroprotection and signaling, not SWR-driven consolidation, replay, or sleep.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004552
+    }
+  },
+  "pmid-43075942": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A human systematic review on sleep, aging and motor memory consolidation shares the general theme of sleep-dependent memory consolidation but not the hippocampal rodent ripple mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019280000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43074047": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a pharmacokinetic bioequivalence trial of rasagiline in humans; the only overlap with the student's topic is the acronym SWR, which here means within-subject standard deviation, not sharp-wave ripples.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.08.757608": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human intracranial hippocampal LFP study of theta-gamma coupling and theta sweeps during navigation; shares hippocampal LFP and place-cell-sequence theme with the student's rat SWR/replay work but not ripples, sleep, or consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020590000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns hippocampal theta sweeps and sequence coding in human LFP during navigation, not sharp-wave ripples or sleep consolidation, but it shares place-cell sequence/replay-like themes and LFP methods.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003998
+    }
+  },
+  "pmid-43102881": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns hippocampal CA3 network bursting and memory consolidation in mice via synaptic release proteins, but does not study sharp-wave ripples, sleep, replay, or in vivo recordings in rats, so the link is indirect.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000243
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "CA3 hypersynchronous bursts that drive CA1 are the cellular substrate of sharp-wave ripples, but this slice study in juvenile mice never measures SWRs, replay or sleep.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00476
+    }
+  },
+  "pmid-43066394": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human EEG study of developmental sleep spindle trends in children and adolescents shares only sleep spindles with the student's rat hippocampal sharp-wave ripple and replay work, with no hippocampal, rodent, or ripple-based content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020520000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43060271": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Mouse study measuring hippocampal CA2 sharp-wave ripple rates in relation to social memory, sharing the SWR measurement system though not focused on sleep consolidation or replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001918
+    },
+    "sonnet": null
+  },
+  "pmid-43059986": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record studies hippocampal LFP and reactivation during post-learning quiet wakefulness in rodents, including sharp wave ripples and place cells, which overlaps with the student's SWR and replay methods, though its focus is amyloid oligomer pathology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002123
+    },
+    "sonnet": null
+  },
+  "pmid-43057503": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This philosophical review on whether neural memory involves symbolic storage mentions hippocampal replay only in passing and does not address sharp-wave ripples, sleep consolidation, or the student's rodent electrophysiology methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001986
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.01.748506": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Human sleep TMS study inspired by hippocampal ripples and spindle-trough nesting, but it does not record rat hippocampal SWRs or replay, so only indirectly related to the student's rodent SWR work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021160000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Human closed-loop EEG-triggered stimulation at ripple frequency targeted to sleep spindle phases, motivated by hippocampal ripple nesting in spindle troughs and memory consolidation, bears on the student's spindle-ripple coordination and closed-loop work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004432
+    }
+  },
+  "pmid-43066397": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A consciousness theory review that mentions memory consolidation oscillations and ephaptic coupling, but it does not address hippocampal sharp-wave ripples, replay, or rodent recording methods, so the link is only loosely topical.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020810000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A theoretical review of EMF theories of consciousness that only mentions oscillations in memory consolidation in passing, with no sharp-wave ripple, replay, or hippocampal recording content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004032
+    }
+  },
+  "pmid-43052299": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns prefrontal-BST circuits and glucocorticoid-independent control of aversive contextual memory specificity, not hippocampal sharp-wave ripples, sleep, or replay during consolidation, so only the general word memory consolidation overlaps.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000206
+    },
+    "sonnet": null
+  },
+  "pmid-43047461": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns astrocytic glutamate uptake and fear memory via pharmacology, sharing only the hippocampal memory-consolidation theme with the student's SWR and sleep-replay work, with no ripples, sleep, or electrophysiological replay link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002096
+    },
+    "sonnet": null
+  },
+  "pmid-43067434": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human sleep and declarative memory study with sleep spindles and slow oscillations, but no hippocampal recordings, ripples, replay, or rodent work tied to the student's SWR focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001877
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Human behavioral study of sleep-dependent memory consolidation linking slow oscillations and fast spindles to memory, which bears on the student's spindle and hippocampal-cortical coordination interest, though it lacks hippocampal ripple or rodent recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003964
+    }
+  },
+  "pmid-43018862": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers sleep-dependent memory consolidation and its oscillatory mechanisms, which bears on the student's study of sleep-state ripple-driven consolidation, though it does not mention sharp-wave ripples specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018470000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43044886": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns pharmacological modulation of recognition memory consolidation in mice via α1-adrenoceptor agonists, sharing only the broad memory-consolidation theme with the student's rat hippocampal ripple and replay electrophysiology work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001998
+    },
+    "sonnet": null
+  },
+  "pmid-43034249": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human EEG study of N400 semantic integration via fast mapping, sharing only the general theme of memory consolidation with the student's rodent hippocampal sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019590000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42778121": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A parasitology study of Trypanosoma lewisi infection in rats and fleas shares only the host species with the student's work on hippocampal sharp-wave ripples and memory consolidation, so there is no meaningful scientific link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021970000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43045487": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers engram allocation and systems memory consolidation in rodents, which shares mechanisms with the student's memory consolidation focus, but it does not address sharp-wave ripples, replay, or sleep spindles directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001932
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers engram allocation and systems memory consolidation, which relates to the student's consolidation focus, but does not address sharp-wave ripples, replay or sleep.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003674
+    }
+  },
+  "ppr-PPR1345511": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a review on neurobiology of coach-athlete coercion that only shares generic memory-consolidation and striatal-hippocampal wording, with no hippocampal ripples, replay, or rodent electrophysiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002034
+    },
+    "sonnet": null
+  },
+  "nct-NCT04024787": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns human fMRI and CBT-I for chronic insomnia, sharing only sleep and memory themes with the rat hippocampal sharp-wave ripple and replay study rather than its mechanisms or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020920000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43034711": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies sleep-dependent memory consolidation in rodents via entorhinal delta oscillations, which is adjacent to the student's hippocampal ripple focus but does not address sharp-wave ripples, replay, or hippocampal recordings directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001925
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Sleep-dependent memory consolidation via entorhinal delta oscillations, which interacts with hippocampal SWR-based hippocampal-cortical dialogue, though it does not directly study ripples or replay.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00372
+    }
+  },
+  "pmid-42722620": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers light-driven ipRGC pathways and memory modulation, with hippocampal gamma oscillations mentioned only in passing, and does not address sharp-wave ripples, sleep-dependent replay, or consolidation mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023710000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43011876": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record addresses post-learning quiet states and memory consolidation in rats via thalamic inhibition, which is related to the student's sleep-based consolidation topic but does not involve sharp-wave ripples, hippocampal replay, or LFP recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001878
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Nucleus reuniens regulates hippocampal-cortical interactions during post-learning quiet states in rats, a circuit that likely bears on SWR-linked consolidation, though SWRs are not recorded in the abstract.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003676
+    }
+  },
+  "ppr-PPR1372857": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Studies hippocampal sharp-wave ripple occurrence and its modulation by cognitive state, sharing the core SWR mechanism, though in waking humans rather than sleeping rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001797
+    },
+    "sonnet": null
+  },
+  "pmid-42725793": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG study of closed-loop acoustic slow-wave enhancement and memory consolidation shares sleep-memory theme but not rat hippocampal ripples, replay, or silicon probe methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001954
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Closed-loop stimulation of sleep slow oscillations and spindle coupling for memory consolidation in humans shares the cortical-spindle coordination mechanism and closed-loop approach the student studies, though it lacks hippocampal ripples or rodent recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004118
+    }
+  },
+  "pmid-42698716": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns rice agronomic trait prediction and GWAS, where SWR is an unrelated machine-learning algorithm acronym, sharing no neuroscience mechanism or method with sharp-wave ripples.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019020000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42717515": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies hippocampal CA1 place cell coding and replay-related representations in an AD mouse model, but does not address sharp-wave ripples, sleep consolidation, or LFP methods central to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001967
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies CA1 place cell coding and stability in 5xFAD mice with two-photon imaging, not sharp-wave ripples or sleep consolidation, but place-cell representations are loosely related to replay.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003924
+    }
+  },
+  "pmid-42812675": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns sleep spindles as a clinical diagnostic marker for narcolepsy in humans, sharing only the spindle term with the student's rodent hippocampal ripple-consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001476
+    },
+    "sonnet": null
+  },
+  "pmid-42934262": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies rat hippocampal place-cell representations and post-learning sharp-wave ripple reactivation of ensembles supporting memory consolidation, closely matching the student's SWR replay and consolidation topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42704658": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record concerns sleep oscillations and cortical-hippocampal reactivation during sleep, closely overlapping the student's focus on sleep-based replay and hippocampal-cortical coordination, though it centers on REM and prefrontal high-frequency oscillations rather than sharp-wave ripples.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016310000000000003
+    },
+    "sonnet": null
+  },
+  "nct-NCT07800910": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A human clinical pilot of sublingual dexmedetomidine on sleep, circadian rhythms and plasma p-tau217 shares only sleep-related terms with rat hippocampal sharp-wave ripple and replay research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002019
+    },
+    "sonnet": null
+  },
+  "pmid-42711021": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A broad chronobiology review touching sleep-dependent memory consolidation and neural synchrony, but it does not address hippocampal sharp-wave ripples, replay, or rodent LFP methods specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001949
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Broad review of sleep, circadian rhythms and thalamocortical synchrony mentions memory consolidation and sleep oscillations (spindles), but does not specifically address sharp-wave ripples or hippocampal replay.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003958
+    }
+  },
+  "nct-NCT04403165": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human clinical trial on locus coeruleus imaging, REM sleep and Alzheimer risk shares only sleep and memory-adjacent themes with the rat hippocampal sharp-wave ripple consolidation study, with no shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002343
+    },
+    "sonnet": null
+  },
+  "pmid-42930076": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns bile pigment quantification in blood samples, sharing only the rat organism with the student's hippocampal sharp-wave ripple and memory consolidation research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018109999999999998
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.02.756363": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG aperiodic slope and nap-based memory consolidation shares the sleep-memory consolidation theme but not the rat hippocampal ripple, replay, or LFP methods the student uses.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002018
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG study of sleep-dependent memory consolidation and homeostasis; it shares the consolidation theme but has no ripples, replay or hippocampal recordings, so the link is loose.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004006
+    }
+  },
+  "nct-NCT07383311": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A human clinical trial of spermidine on sleep spindles and sleep-dependent memory consolidation in older adults is only loosely connected to the rat hippocampal sharp-wave ripple work, though it shares the sleep-spindle and memory-consolidation theme.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024510000000000005
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human trial measuring sleep spindles and sleep-dependent memory consolidation in older adults; it shares spindle and consolidation themes but not rat SWR recordings or hippocampal replay.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004672
+    }
+  },
+  "nct-NCT04312126": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The trial studies replay during wakeful rest and naps predicting motor memory consolidation, sharing the replay and sleep-spindle mechanisms of the student's topic, though in humans with MEG rather than rat hippocampal recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002235
+    },
+    "sonnet": null
+  },
+  "pmid-42782997": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This dental systematic review on carious tissue removal shares only the abbreviation SWR (stepwise removal) with the hippocampal sharp-wave ripple topic and has no neuroscience link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001946
+    },
+    "sonnet": null
+  },
+  "pmid-42994771": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Rat REM sleep deprivation and hippocampal memory consolidation, but it lacks ripple, replay, or electrophysiology methods, so the link to the student's SWR focus is indirect.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002043
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Rat study of sleep deprivation (REM) impairing hippocampal-dependent memory, which is related to sleep-dependent consolidation, but it uses behavior and BDNF assays with no SWR, replay, or electrophysiology.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004226
+    }
+  },
+  "nct-NCT07891065": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns EEG-based patient selection for genetic testing in autism in humans, which shares only the EEG/neural-recording theme with the student's rat hippocampal sharp-wave ripple and memory consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017760000000000003
+    },
+    "sonnet": null
+  },
+  "nct-NCT07897474": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a human clinical study of sleep spindles and cognition in obstructive sleep apnea patients, sharing only sleep-EEG terms with a rat hippocampal sharp-wave ripple and replay study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001991
+    },
+    "sonnet": null
+  },
+  "pmid-42695985": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Title suggests locus coeruleus-hippocampus interactions during offline (sleep/rest) states, which may bear on ripple-related consolidation, but there is no abstract to confirm the ripple or replay focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001457
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Locus coeruleus-hippocampus interactions during offline states (sleep/rest) likely bear on sharp-wave ripples and consolidation, though no abstract is available to confirm.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002824
+    }
+  },
+  "pmid-42906375": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers neural replay and memory consolidation but focuses on Alzheimer's disease connectivity and human-centric evidence rather than hippocampal sharp-wave ripples in rats, though it may touch on animal models of replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001904
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Review links oscillatory changes in Alzheimer's disease to impaired neural replay and memory consolidation, which bears on the student's SWR/replay work through animal models and disease relevance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003638
+    }
+  },
+  "pmid-42879230": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This rat study on cooperation and partner choice in allogrooming has no bearing on hippocampal sharp-wave ripples, sleep, or memory consolidation; the only overlap is the species.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001912
+    },
+    "sonnet": null
+  },
+  "pmid-42993321": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fish skin xenograft biocompatibility in rat gingival tissue, sharing only the rat organism with the student's hippocampal sharp-wave ripple and memory consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002219
+    },
+    "sonnet": null
+  },
+  "pmid-42749484": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies hippocampal sharp-wave ripples in rats with simultaneous LFP recordings and hippocampal-neocortical coordination during learning, closely matching the student's SWR and memory-consolidation topic, though it focuses on awake task learning rather than sleep replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020070000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42962002": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns hippocampal place-cell spatial representations during working memory in mice via intrinsic persistent firing, which is adjacent to but not about sharp-wave ripples, sleep consolidation, or replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000179
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies hippocampal place cell firing and spatial representations in working memory (mice, not sleep or SWRs), so it is adjacent to the student's place-cell and memory focus but does not address ripples or consolidation.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00359
+    }
+  },
+  "pmid-42896555": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies a sleep-active hippocampal interneuron population that gates sharp-wave ripple generation and ripple-linked memory consolidation, which directly overlaps the student's SWR and consolidation topic, though it uses mice rather than rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001963
+    },
+    "sonnet": null
+  },
+  "nct-NCT04021797": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human transcutaneous vagal stimulation study on sleep-dependent memory consolidation shares the topic's theme but not its rat hippocampal SWR mechanisms or methods, so a stronger reader should judge it.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002156
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human sleep-dependent memory consolidation study using vagal stimulation and polysomnography; it shares the consolidation theme but has no hippocampal ripple, replay or spindle measures, so the link is only loose.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004292
+    }
+  },
+  "pmid-42935558": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human scalp EEG study of sleep spindles/NREM sigma and overnight memory retention, sharing consolidation theme but lacking rat hippocampal ripple, replay, or LFP methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human EEG study of NREM sleep spindle (sigma) power and overnight memory retention; relates to spindle-memory consolidation but lacks ripples, rodent recordings, or hippocampal-level methods.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00464
+    }
+  },
+  "biorxiv-10.64898_2026.09.29.755342": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "A computational model of hippocampal reactivation prioritization and hippocampal-neocortical transfer during systems consolidation bears on the student's replay-based consolidation topic, though it is theoretical rather than an empirical LFP/SWR study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022620000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42849450": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Rat hippocampal sharp-wave ripple-associated place-cell sequence replay with cortical coordination directly matches the student's SWR replay and hippocampal-cortical work, though it studies awake rather than sleep replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42818603": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies CA1 hippocampal replay events, their propagation and reactivation during learning in rats, which directly bears on the student's work on replay and sharp-wave ripple-related memory mechanisms, though it focuses on awake reward-site behavior rather than sleep consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000212
+    },
+    "sonnet": null
+  },
+  "pmid-43061918": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Studies hippocampal ripples and their coupling to neocortex supporting memory, though in humans and visual short-term memory rather than rat sleep consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001376
+    },
+    "sonnet": null
+  },
+  "pmid-42748517": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A human clinical review on sleep and memory consolidation in epilepsy touches sleep-dependent memory and interictal discharges but not rat hippocampal SWRs, replay, or the student's methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002018
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human epilepsy review on sleep and memory consolidation, touching sleep microstructure and interictal discharges that may disrupt consolidation (related to ripples/spindles), but it has no direct rodent SWR work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004096
+    }
+  },
+  "pmid-42671347": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers sleep-dependent memory consolidation circuits including hippocampus-thalamus oscillations, but focuses on Alzheimer's disease and is a review rather than rodent SWR work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001818
+    },
+    "sonnet": null
+  },
+  "nct-NCT04788628": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The trial studies slow oscillation-spindle-hippocampal ripple coupling and memory consolidation during sleep, which directly matches the student's sleep ripple and spindle coordination topic, though it is in human epilepsy patients rather than rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017710000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42844862": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human behavioral study of sleep benefits on source memory binding, lacking rat hippocampal recordings, sharp-wave ripples, replay, or the electrophysiological and closed-loop methods of the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001774
+    },
+    "sonnet": null
+  },
+  "nct-NCT05452122": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Human trial probing sleep-dependent memory consolidation with intracranial LFP and sleep stimulation, which is a human counterpart to the student's rat SWR and consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000187
+    },
+    "sonnet": null
+  },
+  "pmid-42939279": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This clinical narrative review on functional cognitive disorder and post-concussion memory symptoms shares only the general term memory consolidation with the student's rodent sharp-wave ripple and hippocampal replay work, with no ripple, LFP, or animal electrophysiology content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023610000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42722686": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies rat hippocampal-mPFC ensemble activity during post-encoding sleep/rest, ripple-coordinated cell-assembly transfer, and closed-loop ripple disruption, closely matching the student's SWR-based consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020280000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42990328": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies sharp-wave ripple generation in CA3 and its role in spatial working memory in mice, closely overlapping the student's SWR and memory consolidation focus, though it is not sleep-focused and uses mice.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018480000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07721272": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A human clinical trial of a cholinergic drug (KarXT) during surgery shares only memory-consolidation terms with the student's rat hippocampal sharp-wave ripple and sleep replay work, with no shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002379
+    },
+    "sonnet": null
+  },
+  "nct-NCT05519644": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A human ketone-supplement trial on cognitive and physical performance under sleep restriction shares only the sleep theme with rat hippocampal sharp-wave ripple and memory consolidation research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020130000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42779844": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Primate hippocampal laminar physiology with sharp-wave ripple CSD landmarks in awake macaques is shared-system adjacent to the rat SWR work, but it does not address sleep, replay, consolidation, or closed-loop ripple disruption.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002051
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "High-density probe recordings of sharp-wave ripples with current source density laminar profiles in the hippocampus (in macaques) offer cross-species physiology and methods useful for a rat SWR silicon-probe study, though memory consolidation and sleep are not addressed.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004092
+    }
+  },
+  "nct-NCT07882433": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns CPAP effects on hippocampal gray matter and BBB permeability in elderly OSA patients via human MRI, sharing only the hippocampus and memory theme with the student's rat sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002301
+    },
+    "sonnet": null
+  },
+  "pmid-43064665": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns dopamine dynamics during induced limbic seizures in mice, sharing only hippocampal LFP and sleep-related arousal themes with the student's work on sharp-wave ripples and memory consolidation in rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002232
+    },
+    "sonnet": null
+  },
+  "pmid-42995991": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human fMRI study of forward sequence reactivation in hippocampal CA1 during repetition learning; it touches on hippocampal replay-like sequence coding but not rodent sharp-wave ripples, sleep, or consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000187
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human fMRI study of forward hippocampal reactivation during awake repetition learning shares the replay concept but not the sleep SWR, rodent electrophysiology, or consolidation focus.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00359
+    }
+  },
+  "pmid-42821316": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The title suggests cortical-hippocampal communication after learning, which could bear on sleep-related hippocampal-cortical coordination, but there is no abstract to confirm sharp-wave ripples or consolidation during sleep.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001474
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Cortical-hippocampal communication changes after learning likely involves sharp-wave ripples, sleep and consolidation, closely matching the student's topic despite the missing abstract.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002768
+    }
+  },
+  "pmid-43020623": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies hippocampal ensemble overlap and co-reactivation in rats for memory linking, which shares the hippocampal memory-engram theme but not sharp-wave ripples, sleep, or replay during consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001719
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Hippocampal ensemble overlap and reactivation in memory linking relates to consolidation, but it uses retrieval-activated ensemble tagging rather than sharp-wave ripples, sleep, or LFP recording.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003448
+    }
+  },
+  "pmid-42999278": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Hippocampal memory trace reactivation after learning in rats relates to replay-based consolidation, though it studies dopaminergic trace fear conditioning rather than sharp-wave ripples or sleep.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001815
+    },
+    "sonnet": null
+  },
+  "nct-NCT07935005": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A human clinical neuromodulation trial for internalizing disorders shares only loose hippocampal/memory themes with the rat sharp-wave ripple consolidation research and uses no overlapping methods or system.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002358
+    },
+    "sonnet": null
+  },
+  "pmid-42988306": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This TBI epilepsy study measures ripples and sleep spindles as epileptogenic biomarkers in mice, not memory consolidation during sleep in rats, but it shares the ripple/spindle and hippocampal LFP methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002232
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Mouse TBI epileptogenesis study that measures ripples and sleep spindles as epileptogenic biomarkers, with hippocampal pathology; it is not about physiological SWR-mediated memory consolidation, but it shares oscillation measures and the hippocampal system.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004604
+    }
+  },
+  "pmid-43067758": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Human MEG sequence replay during wakeful rest linked to consolidation and pupil state, relating to the student's replay and consolidation framework though not hippocampal ripples in rats.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001761
+    },
+    "sonnet": null
+  },
+  "nct-NCT05186090": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a human clinical trial of resistance exercise and executive function in older adults, with no link to rat hippocampal ripples, sleep-dependent memory consolidation, or electrophysiology methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017219999999999998
+    },
+    "sonnet": null
+  },
+  "nct-NCT02390765": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a pediatric eating behavior and obesity observational trial with no connection to hippocampal sharp-wave ripples, memory consolidation, or rodent electrophysiology, despite a passing mention of sleep in a sub-study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000232
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.03.749177": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper studies hippocampo-septal feedback and theta generation, with some modulation by ripples and running, but it does not address sharp-wave ripples in sleep consolidation, replay, or spindle coordination.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019520000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The study is mainly about hippocampo-septal control of theta, but it uses in vivo optogenetics and reports that MS neuron modulation by ripples depends on HS feedback, so it touches ripples without focusing on sleep or consolidation.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004014
+    }
+  },
+  "nct-NCT06647498": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A clinical trial of an anti-amyloid antibody in dominantly inherited Alzheimer's disease has no bearing on rodent hippocampal sharp-wave ripples, replay, or sleep-dependent consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020720000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42794755": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns temporal lobe epilepsy and mentions distinguishing pathological high-frequency oscillations from physiological ripples and closed-loop neuromodulation, which touch the student's ripple and closed-loop methods but not memory consolidation or rat sleep physiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002268
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Epilepsy review that only touches on distinguishing pathological high-frequency oscillations from physiological ripples and closed-loop neuromodulation, so it is tangential to sleep SWR consolidation but may merit a quick read.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004366
+    }
+  },
+  "pmid-42929814": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This HSV-1 Alzheimer's mouse study shares only the rodent hippocampus and memory theme with the student's work on sharp-wave ripples and sleep consolidation, with no link to ripples, replay, sleep, or electrophysiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002414
+    },
+    "sonnet": null
+  },
+  "nct-NCT07835399": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical trial of transcranial photobiomodulation for MCI and Alzheimer's in humans, sharing only the broad memory/cognition theme with the student's rat sharp-wave ripple and consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002139
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.20.760493": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record concerns hippocampal replay of place-cell sequences in rats, which is central to the student's sharp-wave ripple and replay research, though it addresses awake planning rather than sleep consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000171
+    },
+    "sonnet": null
+  },
+  "nct-NCT07799584": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A human clinical trial of transcranial temporal interference stimulation with Tai Chi for MCI shares only the broad theme of hippocampal memory and no mechanism, method, or system with rat sharp-wave ripple consolidation research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019920000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43034384": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is a tabular reinforcement learning study that only uses hippocampal replay as an analogy, with no rat recordings, sharp-wave ripples, sleep, or neural data.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002015
+    },
+    "sonnet": null
+  },
+  "nct-NCT07832188": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human clinical trial of transcranial alternating current stimulation for low back pain, sharing only the hippocampus term with the student's rat sharp-wave ripple and memory consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021860000000000003
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.05.749637": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is a sonification pipeline for rendering spiking as music; it shares only the 'hippocampal ripples' phrase and does not address SWR mechanisms, memory consolidation, or the student's recording or disruption methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000199
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.19.759973": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record studies hippocampal sharp-wave ripple-associated neuronal coactivity and LFP dynamics in mice, which overlaps with the student's SWR and hippocampal network focus, though it concerns hibernation and epilepsy rather than sleep-dependent memory consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002031
+    },
+    "sonnet": null
+  },
+  "pmid-42765595": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns sleep macro- and microarchitecture changes in presymptomatic ALS carriers, sharing only general sleep and spindle terms with the rat hippocampal ripple and memory consolidation topic, with no shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021280000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42922579": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record involves rat V1 neurons coordinated with hippocampal ensembles during sharp-wave ripples, touching on SWR-linked network coordination, but its focus is visual cortex encoding of navigation paths rather than sleep-dependent memory consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018119999999999999
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Rat study reporting V1 neurons preferentially coordinated with hippocampal ensembles during sharp-wave ripples, bearing on hippocampal-cortical coordination in consolidation.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003364
+    }
+  },
+  "pmid-42751640": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record studies human sleep-related memory consolidation in developmental language disorder and dyslexia using behavioral tasks, with no rodent hippocampal ripples, replay, or electrophysiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000174
+    },
+    "sonnet": null
+  },
+  "pmid-42958966": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record describes a genomics enhancer database; it shares only the rat species tag and no mechanism, method, or system with hippocampal sharp-wave ripple memory research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018520000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42855114": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human fMRI study of rapid neocortical memory encoding bears on the systems consolidation framing the student studies, but it does not involve hippocampal ripples, rodents, or replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017820000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human fMRI study challenging hippocampal-dependent slow systems consolidation theory via rapid neocortical learning; conceptually related to consolidation but no ripples, replay, or rodent electrophysiology.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003664
+    }
+  },
+  "pmid-30725877": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This is a general anatomy review of mammillary bodies, which connect to the hippocampal memory circuit (Papez circuit) but do not address sharp-wave ripples, replay, or sleep consolidation in rodents.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001694
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "General anatomy review of mammillary bodies mentions memory consolidation and limbic circuitry (Papez circuit) but not sharp-wave ripples, replay, or sleep; only loosely related to the student's topic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003388
+    }
+  },
+  "pmid-42708477": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns human scalp EEG infraslow oscillations of sleep spindle power in Alzheimer's disease, which shares only sleep and spindle terms with the student's rat hippocampal sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001965
+    },
+    "sonnet": null
+  },
+  "pmid-42978720": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The editorial's title suggests a general sleep-and-memory overview that might touch on hippocampal ripples or consolidation, but with no abstract the specific link to the student's rat SWR work cannot be confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00014710000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Editorial on sleep and memory/learning is topically adjacent to sleep-dependent consolidation but has no abstract and may not cover sharp-wave ripples specifically.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002822
+    }
+  },
+  "pmid-42845318": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Arc-mediated synaptic plasticity and memory consolidation mechanisms are related to the student's field, but the record is about cell culture EV biogenesis rather than hippocampal sharp-wave ripples, replay, or sleep.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000187
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Cellular/molecular synaptic plasticity (Arc EVs) that may relate to memory consolidation, but it has no sharp-wave ripple, replay, or sleep electrophysiology content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00362
+    }
+  },
+  "pmid-42800539": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The review covers rodent vocal communication and its neural mechanisms, which shares only the rat species and general neural circuitry with the student's hippocampal ripple and memory consolidation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001823
+    },
+    "sonnet": null
+  },
+  "pmid-42912861": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This clinical trial record on antidopaminergic drugs in Huntington disease has no bearing on hippocampal ripples, memory consolidation, or rodent electrophysiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001435
+    },
+    "sonnet": null
+  },
+  "pmid-42810861": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical case report on anti-IgLON5 autoimmune disease and sleep disorders, sharing only sleep and spindle terminology with the student's rodent hippocampal ripple and consolidation work, with no mechanistic or methodological overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019240000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42950774": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns bacterial dermatitis in immunodeficient rats, with no connection to hippocampal sharp-wave ripples, sleep, or memory consolidation beyond the shared species.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002045
+    },
+    "sonnet": null
+  },
+  "pmid-42767936": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns post-training heroin effects on place conditioning and Barnes maze behavior, sharing only the general memory consolidation theme with the student's hippocampal sharp-wave ripple and sleep replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020240000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43011365": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns handler perceptions of rat lifting methods and welfare, sharing only the species with the student's hippocampal sharp-wave ripple and memory consolidation research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001873
+    },
+    "sonnet": null
+  },
+  "pmid-42885492": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns memory consolidation in mice via CPEB3 amyloid blockade for PTSD, sharing the consolidation theme but not hippocampal ripples, replay, or the rat electrophysiology methods of the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002323
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper is about molecular (CPEB3 amyloid) blockade of memory consolidation in mice for PTSD, with no sharp-wave ripples, replay, sleep, or electrophysiology; the overlap is only the general term 'memory consolidation'.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004726
+    }
+  },
+  "pmid-42754324": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A broad review of sleep neuroscience touching memory and cognition, but it does not specifically address hippocampal ripples, replay, or spindle coordination, so a stronger reader should check whether it contains relevant sleep-memory content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001861
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A broad sleep neuroscience review that mentions memory and neural networks but does not specifically address sharp-wave ripples, replay, or spindles; it may offer background context only.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003532
+    }
+  },
+  "pmid-42775636": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns sleep-dependent memory consolidation in what appears to be a non-rodent model, not hippocampal ripples, so the link to the student's SWR work is indirect but plausible.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002284
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Sleep-dependent memory consolidation with targeted neural disruption is conceptually related, but the study is likely in Drosophila and does not address hippocampal ripples.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002808
+    }
+  },
+  "pmid-42678807": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns astrocyte-synapse coverage and remote fear memory in prelimbic cortex, sharing only the broad memory-consolidation theme with the student's hippocampal sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001891
+    },
+    "sonnet": null
+  },
+  "pmid-42809382": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Mouse study of a chromatin regulator's role in synapse development and memory consolidation, touching memory consolidation broadly but not sharp-wave ripples, replay, or sleep-dependent hippocampal-cortical coordination.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001922
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Epigenetic and synaptic-development study of Wdr5 knockout in mice with fear-conditioning memory; shares only 'hippocampus' and 'memory consolidation' terms, with no sharp-wave ripples, replay, sleep, or electrophysiology.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003974
+    }
+  },
+  "pmid-42811073": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about MRI structural network correlates of stress resilience in mice, sharing only the hippocampus and memory-consolidation terms with the student's electrophysiological study of sharp-wave ripples and replay.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001981
+    },
+    "sonnet": null
+  },
+  "pmid-42776317": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This human behavioral study of self-face encoding in subthreshold depression shares only the term 'consolidation' with the student's rodent hippocampal sharp-wave ripple and replay research, with no shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020130000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42869013": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record concerns CA1 place-cell spatial coding and offline hippocampal dynamics in rodents, closely overlapping the student's place-cell and hippocampal replay focus, though it does not address sharp-wave ripples or consolidation during sleep directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018570000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42972155": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns liver microtissue toxicology of fialuridine across species, sharing only the rat organism with the student's hippocampal sharp-wave ripple and memory consolidation research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019580000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42960484": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns sleep spindles and slow oscillations supporting memory consolidation, which overlaps conceptually with the student's sleep-based consolidation work, but it is about human/stroke motor memory rather than hippocampal ripples or rat recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021210000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers sleep spindle/slow-oscillation coupling and optogenetic sleep manipulation for motor memory consolidation after stroke, which overlaps with spindle-based consolidation mechanisms but not hippocampal ripples or replay.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004232
+    }
+  },
+  "pmid-42854080": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This theoretical continual-learning paper uses grid and place cell concepts only metaphorically and does not address hippocampal sharp-wave ripples, sleep-dependent replay, or the rodent recording methods the student uses.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002074
+    },
+    "sonnet": null
+  },
+  "pmid-42959391": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a population genetics study of invasive rats on Pacific islands using mtDNA, sharing only the species name with the student's hippocampal electrophysiology and memory consolidation research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002077
+    },
+    "sonnet": null
+  },
+  "pmid-42855312": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper studies estradiol, proteasomal degradation and dendritic spine morphology in ovariectomized mice, with no sharp-wave ripples, sleep, replay or electrophysiology, so it shares only the general theme of hippocampal memory consolidation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002246
+    },
+    "sonnet": null
+  },
+  "pmid-42810969": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This motor sequence learning study on micro-online and micro-offline gains in humans and Parkinson's patients shares only the general theme of offline learning and sequences with the student's rat hippocampal sharp-wave ripple and memory consolidation work, with no shared system or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002134
+    },
+    "sonnet": null
+  },
+  "pmid-42862329": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns amygdala deep brain stimulation effects on anxiety and fear memory, sharing only the general theme of memory consolidation without hippocampal ripples, replay, sleep, or electrophysiological methods relevant to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002164
+    },
+    "sonnet": null
+  },
+  "pmid-42670502": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical human fMRI study of sleep apnea, glymphatic coupling and episodic memory, sharing only the broad sleep-and-memory theme with the student's rat hippocampal sharp-wave ripple electrophysiology work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002503
+    },
+    "sonnet": null
+  },
+  "pmid-43052173": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns rat hepatitis E virus epidemiology in urban brown rats, sharing only the species with the student's hippocampal sleep electrophysiology topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019240000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42876788": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human dream and emotional memory study with no rodent electrophysiology, sharp-wave ripples, hippocampal replay, or spindle coordination, sharing only the broad theme of sleep and memory.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001944
+    },
+    "sonnet": null
+  },
+  "pmid-42998507": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human clinical review of sleep in psychosis risk populations shares only sleep and spindle terms with the rat hippocampal sharp-wave ripple and memory consolidation topic, with no shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020470000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42764019": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns human M1 cTBS and motor sequence schema learning, which shares only the general theme of sequence memory learning with the student's rat hippocampal sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020420000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42716131": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human higher-education review on stress and cognition, sharing only general memory-consolidation and hippocampus terms with the student's rodent sharp-wave ripple and replay work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001973
+    },
+    "sonnet": null
+  },
+  "pmid-42850138": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns human auditory processing during sleep and sensory gating, sharing only the sleep and memory consolidation theme with the student's rodent hippocampal ripple work and not its mechanisms or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001719
+    },
+    "sonnet": null
+  },
+  "pmid-42792378": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human developmental study on sleep timing and action/source memory in 4-year-olds shares only the general theme of sleep and memory consolidation, with no hippocampal, SWR, rodent, or electrophysiological link to the student's work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001932
+    },
+    "sonnet": null
+  },
+  "pmid-42900250": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers sleep spindles and slow oscillations and their coupling in human Alzheimer's disease, sharing the spindle-SO memory-consolidation theme but not hippocampal ripples or rodent recordings.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001931
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers sleep spindle and slow-oscillation coupling and closed-loop stimulation in relation to memory in humans with Alzheimer's, which relates to the student's spindle-ripple coordination and closed-loop work, though it does not address sharp-wave ripples or rodent recordings.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004102
+    }
+  },
+  "pmid-42690186": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human epilepsy study of hippocampal seizure burden and long-term memory consolidation shares the hippocampal memory-consolidation theme but not the rat sharp-wave ripple, replay, or sleep mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023070000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human SEEG study linking hippocampal seizure burden to long-term memory consolidation; it shares the hippocampal consolidation theme but does not examine sharp-wave ripples, replay or spindles.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004504
+    }
+  },
+  "pmid-42728400": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers sleep and memory consolidation in insects, which shares a broad theme with the student's rat hippocampal sharp-wave ripple work but not its specific mechanisms, recordings, or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001836
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of insect sleep touching on sleep-dependent memory consolidation, but it lacks hippocampal, ripple, or rodent content, so it is only loosely related.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003562
+    }
+  },
+  "pmid-42753649": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This human clinical study of sleep spindle features in autism shares the spindle topic and sleep-EEG methods but not hippocampal ripples, replay, or rodent work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001974
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Human pediatric ASD polysomnography study of spindle features as a biomarker, with no hippocampal ripples, memory consolidation, replay, or hippocampal-cortical coordination; it shares only the term 'sleep spindles'.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004178
+    }
+  }
+}

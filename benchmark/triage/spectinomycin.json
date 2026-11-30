@@ -1,0 +1,2183 @@
+{
+  "pmid-43100406": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns synonymous recoding and fitness of bacteriophage ΦX174, sharing only general evolution/fitness themes with the student's spectinomycin resistance and ribosomal mutation work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020720000000000002
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.02.748959": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns phage resistance in Pseudomonas putida via a T1SS, sharing only general experimental evolution and fermentation themes with the student's spectinomycin resistance work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001808
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.08.31.748276": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record reports spectinomycin resistance via ribosomal protein S5 mutations (rpsE-region) in a gut community, sharing the target, resistance mechanism, and spectinomycin selection with the student's V. natriegens topic, though the organism and methods differ.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002135
+    },
+    "sonnet": null
+  },
+  "pmid-43099120": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a planthopper effector suppressing rice resistance protein BPH6, sharing only generic resistance and fitness-cost wording with the student's bacterial spectinomycin resistance evolution topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001808
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.25.769263": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The record concerns chloramphenicol resistance in E. coli and fitness landscapes of resistance mutations, which shares the antibiotic resistance evolution and fitness cost framework of the student's topic but not the spectinomycin, ribosomal S5, or V. natriegens focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001994
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "Maps resistance mutation fitness effects and costs across antibiotic concentrations and predicts evolution, a method and framework applicable to spectinomycin resistance evolution in V. natriegens, though it studies chloramphenicol in E. coli.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003858
+    }
+  },
+  "pmid-43070687": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Covers aminoglycoside resistance mechanisms and fitness costs of ribosome-targeting resistance, which shares themes with spectinomycin resistance via 16S rRNA, though it does not address Vibrio natriegens, spectinomycin, rpsE, or experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020690000000000001
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Reviews aminoglycoside resistance via 16S rRNA modification at the ribosomal A site, including fitness costs, which relates to ribosome-targeting resistance and its costs, though it covers methyltransferases rather than spectinomycin or rpsE mutations.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004058
+    }
+  },
+  "pmid-42825544": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns a small molecule targeting ribosomal protein S5 in mycobacteria, which shares the target protein (rpsE) but not the organism, the spectinomycin antibiotic, or the experimental evolution methods of the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023210000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The paper identifies ribosomal protein S5 as a drug target affecting translation fidelity and fitness cost; S5 (rpsE) is the spectinomycin resistance locus, so it bears mechanistically on the ribosomal mutations and fitness costs studied, though the organism and compound differ.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004822
+    }
+  },
+  "pmid-42726510": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "A review on experimental evolution of antibiotic resistance in pathogens shares the general method and resistance-evolution theme, but not the V. natriegens spectinomycin or morbidostat focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001909
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Review of experimental evolution approaches for antibiotic resistance and fitness costs; shares the method but focuses on ESKAPE pathogens in host-tissue models, not V. natriegens or spectinomycin.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003888
+    }
+  },
+  "pmid-43090164": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns aminoglycoside resistance genes and virulence in MRSA from dairy cows, sharing only the broad antibiotic-resistance theme with the spectinomycin-resistance evolution study in V. natriegens, with no shared mechanism, ribosomal target, organism, or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023510000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42922527": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The record uses experimental evolution under antibiotic selection in Acinetobacter baumannii, sharing a general method and resistance-evolution theme with the student's spectinomycin morbidostat work, but it does not address spectinomycin, ribosomal mutations, Vibrio, or fitness costs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020109999999999998
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Uses experimental evolution under antibiotic selection to study resistance emergence in a different bacterium and context (microplastics, A. baumannii), so only methodologically related to the spectinomycin/V. natriegens topic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003762
+    }
+  },
+  "pmid-43086612": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns ceftazidime-avibactam heteroresistance in Klebsiella pneumoniae, sharing only general antibiotic resistance evolution and fitness-cost themes with the student's spectinomycin/ribosomal mutation work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002484
+    },
+    "sonnet": null
+  },
+  "pmid-43090160": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns MRSA molecular epidemiology in Serbia, sharing only the general antibiotic resistance theme with the student's spectinomycin resistance evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023660000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43092461": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "A general review of fitness costs and compensatory evolution in antimicrobial resistance that could inform the spectinomycin ribosomal-mutation study, but it is not specific to V. natriegens, spectinomycin, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002036
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Review covers fitness costs and compensatory evolution of resistance, including target modification and fitness measurement methods, which bears on mapping ribosomal spectinomycin resistance mutations and their costs.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003912
+    }
+  },
+  "pmid-43051285": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns spliceosomal introns and yeast genome minimization, which shares no mechanism, organism, or method with spectinomycin resistance in V. natriegens beyond generic words like fitness cost and evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002029
+    },
+    "sonnet": null
+  },
+  "pmid-43068855": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns daptomycin-fosfomycin treatment of enterococcal endocarditis, sharing only the general antibiotic-resistance theme with the student's spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000258
+    },
+    "sonnet": null
+  },
+  "pmid-43082107": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fungicide resistance via myosin I mutations in Neopestalotiopsis fungi, sharing only general themes of resistance evolution and fitness cost with the student's bacterial spectinomycin/ribosomal work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001998
+    },
+    "sonnet": null
+  },
+  "pmid-43060150": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns quorum sensing proteolysis in Pseudomonas aeruginosa, which shares only general bacterial-resistance-adjacent terms with the student's spectinomycin resistance evolution in Vibrio natriegens and does not bear on ribosomal mutations, morbidostat evolution, or antibiotic resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021920000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43049807": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a review of clinical Providencia pathogens and their antimicrobial resistance, sharing only general antibiotic-resistance terms with the student's work on spectinomycin resistance mutations in Vibrio natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021510000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43046618": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Candida albicans TLO gene family paralog redundancy and Mediator complex function, with no link to spectinomycin resistance, V. natriegens, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001946
+    },
+    "sonnet": null
+  },
+  "pmid-43048501": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This genomic survey of Streptococcus agalactiae virulence and resistance genes shares only the general antibiotic resistance theme with the student's work on spectinomycin resistance evolution in Vibrio natriegens, with no overlap in organism, ribosomal mutations, or experimental evolution methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002505
+    },
+    "sonnet": null
+  },
+  "pmid-43033738": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns biofilm, c-di-GMP signaling and resistance genes in E. coli from mastitis, sharing only the general term antibiotic resistance with the student's spectinomycin, ribosomal mutation, and V. natriegens evolution work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021660000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43013214": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a netilmicin adjuvant against Pseudomonas aeruginosa biofilms, sharing only the aminoglycoside and antibiotic-resistance theme with the student's spectinomycin resistance evolution in Vibrio natriegens, with no overlap in organism, ribosomal mechanism, or evolution method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002268
+    },
+    "sonnet": null
+  },
+  "pmid-43000261": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical cohort study of ICU bloodstream infections and mortality in Gram-negative pathogens, sharing only the broad theme of antibiotic resistance with the spectinomycin ribosomal evolution topic in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002377
+    },
+    "sonnet": null
+  },
+  "pmid-43019609": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns genomic and phenotypic characterization of V. harveyi isolates from seafood, sharing only the Vibrio genus and general antimicrobial resistance theme with the student's work on spectinomycin resistance mutations in V. natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021620000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42994038": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Pseudomonas aeruginosa protease MucP and RNA phage lysis, with no link to spectinomycin resistance, ribosomal mutations, Vibrio natriegens, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001904
+    },
+    "sonnet": null
+  },
+  "pmid-43034692": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The record has only a title about intra-DNA k-mer conservation with no abstract, so it cannot be confirmed to relate to antibiotic resistance evolution or V. natriegens, though it mentions evolutionary selection of variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000146
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A k-mer conservation study of DNA variant selection has no evident link to spectinomycin resistance, ribosomal mutations, or morbidostat evolution in V. natriegens.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00278
+    }
+  },
+  "pmid-43017067": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns IncHI2 plasmid metal and aminoglycoside resistance genes in Salmonella Heidelberg, sharing only general antibiotic resistance terms with the student's spectinomycin, ribosomal mutation, and V. natriegens evolution topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021730000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43036786": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The paper studies fitness costs of antimicrobial resistance in Salmonella via growth assays, loosely related to the student's fitness-cost focus on spectinomycin resistance in V. natriegens, but it concerns different antibiotics, organism and methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002408
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It examines fitness costs of antibiotic resistance in Salmonella, which is conceptually related to the student's fitness-cost question, but it involves different drugs, a different organism, and surveillance isolates rather than evolved ribosomal mutations.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004786
+    }
+  },
+  "pmid-42991071": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns plasmid transcriptional silencing and fitness costs in rhizobia, sharing only general fitness-cost and horizontal-transfer themes with the student's spectinomycin resistance evolution in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000211
+    },
+    "sonnet": null
+  },
+  "pmid-42991737": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns clinical epidemiology and genomic surveillance of KPC-3-producing Klebsiella pneumoniae in Portugal, with no connection to spectinomycin resistance, Vibrio natriegens, morbidostat evolution, or ribosomal mutations and fitness costs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000235
+    },
+    "sonnet": null
+  },
+  "pmid-42982305": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns anthelmintic resistance and fitness costs in the parasitic nematode Haemonchus contortus, sharing only the general concept of resistance fitness costs with the student's work on spectinomycin resistance in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021590000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42986779": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a small protein in Pseudomonas aeruginosa affecting aminoglycoside fitness via AmgRS signaling, which shares only the broad aminoglycoside theme with the student's spectinomycin ribosomal-mutation evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002191
+    },
+    "sonnet": null
+  },
+  "pmid-42973457": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns amikacin and aminoglycoside-modifying enzymes in carbapenem-resistant Klebsiella pneumoniae, sharing only the broad aminoglycoside resistance theme with the student's spectinomycin, ribosomal-mutation evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016710000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42965947": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fungicide resistance risk in Fusarium plant pathogens to phenamacril, sharing only the general theme of resistance evolution and fitness cost with the student's bacterial spectinomycin/ribosomal work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002112
+    },
+    "sonnet": null
+  },
+  "pmid-42964472": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is an environmental surveillance study of ARGs in E. coli from lake water, sharing only the broad theme of antibiotic resistance with the student's experimental evolution of spectinomycin resistance ribosomal mutations in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018210000000000004
+    },
+    "sonnet": null
+  },
+  "pmid-42964360": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns KPC-287 beta-lactamase resistance to ceftazidime-avibactam in Klebsiella pneumoniae, which shares only the general antibiotic resistance theme with the student's spectinomycin ribosomal resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025620000000000005
+    },
+    "sonnet": null
+  },
+  "pmid-42963361": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns spectinomycin susceptibility prediction in Neisseria gonorrhoeae from genomic data and treatment logic, sharing only the drug name with the student's work on ribosomal resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020820000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43016540": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is about a diagnostic assay for the armA aminoglycoside resistance methylase, which shares the aminoglycoside resistance theme with spectinomycin but not the V. natriegens, ribosomal mutation, or evolution focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020240000000000001
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a diagnostic assay for the armA 16S rRNA methylase gene, which shares only the aminoglycoside-resistance theme and has no connection to spectinomycin, ribosomal mutations, V. natriegens or experimental evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004078
+    }
+  },
+  "pmid-42961043": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns carbapenem resistance gene transfer between Acinetobacter species, which shares only the general theme of antibiotic resistance with the student's spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002347
+    },
+    "sonnet": null
+  },
+  "pmid-42943415": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical epidemiology study of enterococcal resistance trends in hospitalized patients, sharing only the general theme of antibiotic resistance with the student's work on spectinomycin resistance evolution in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002223
+    },
+    "sonnet": null
+  },
+  "pmid-42943050": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns plant aphid defense in goji berry, which shares no mechanism, method, or system with spectinomycin resistance evolution in Vibrio natriegens beyond generic words like resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42922156": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns insecticide resistance and fitness costs in Anopheles mosquitoes, sharing only the general concept of antibiotic-style resistance fitness costs with the student's spectinomycin ribosomal-mutation work in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002233
+    },
+    "sonnet": null
+  },
+  "pmid-42920872": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns genomic surveillance of Aliarcobacter pathogens in African livestock and children, sharing only the general antimicrobial resistance theme with the student's spectinomycin resistance evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002149
+    },
+    "sonnet": null
+  },
+  "pmid-42928584": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns insecticide resistance and fitness costs in the pest insect Spodoptera litura, sharing only general resistance-evolution and fitness-cost concepts with the bacterial spectinomycin/ribosomal mutation study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022360000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42896222": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This surveillance report on gonococcal antimicrobial resistance in Neisseria gonorrhoeae has no connection to spectinomycin resistance mechanisms, ribosomal mutations, or experimental evolution in Vibrio natriegens beyond the generic word 'resistance'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002508
+    },
+    "sonnet": null
+  },
+  "pmid-42884895": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns rice root-knot nematode virulence and resistance gene MG1, sharing only the general theme of resistance evolution with the student's work on spectinomycin resistance in Vibrio natriegens, with no overlapping mechanism, method, or system.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021470000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42898522": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns carbapenemase plasmids in Klebsiella pneumoniae, which shares only the broad antibiotic-resistance theme with the student's spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002478
+    },
+    "sonnet": null
+  },
+  "pmid-42877225": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a genomic epidemiology study of Streptococcus agalactiae, sharing only the general theme of antibiotic resistance (including aminoglycoside resistance) with the student's spectinomycin-resistance evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000219
+    },
+    "sonnet": null
+  },
+  "pmid-42851116": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns ecological antipredator responses and resource abundance, sharing only the general idea of fitness costs with the student's antibiotic resistance evolution work in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001383
+    },
+    "sonnet": null
+  },
+  "pmid-42903856": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns kdr V1016G pyrethroid resistance in the mosquito Aedes albopictus, which shares only the general theme of resistance evolution with the student's spectinomycin ribosomal resistance work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021020000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42848959": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns horizontal transfer of a genomic island in Streptococcus suis and Enterococcus faecalis, sharing only the rpsI ribosomal gene locus and general antibiotic resistance theme with the student's spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42837678": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Salmonella genomic surveillance in agricultural settings, sharing only the general theme of antimicrobial resistance with the student's spectinomycin resistance evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001981
+    },
+    "sonnet": null
+  },
+  "pmid-42831640": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns O-antigen and aminoglycoside resistance in Pseudomonas aeruginosa, sharing only general antibiotic resistance themes with the student's spectinomycin and ribosomal mutation work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002324
+    },
+    "sonnet": null
+  },
+  "pmid-42825185": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about Corynebacterium diphtheriae genomic typing and resistance genes in Indonesian outbreaks, sharing only general antibiotic-resistance terminology with the student's spectinomycin evolution study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000246
+    },
+    "sonnet": null
+  },
+  "pmid-42813206": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns butterfly egg-killing by plant cell death and oviposition ecology, with no connection to spectinomycin resistance, ribosomal mutations, or Vibrio experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002056
+    },
+    "sonnet": null
+  },
+  "pmid-42797823": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antiviral drug resistance in SARS-CoV-2 non-structural proteins, sharing only general resistance and fitness-cost concepts with the student's bacterial ribosomal spectinomycin study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001898
+    },
+    "sonnet": null
+  },
+  "pmid-42796667": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antimicrobial resistance gene profiles in foodborne bacteria from chicken meat, sharing only the general antibiotic resistance theme with the student's work on spectinomycin resistance mutations in V. natriegens via experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002199
+    },
+    "sonnet": null
+  },
+  "pmid-42990631": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns insecticide effects on cockroach fitness and mitochondria, sharing no meaningful mechanism, method, or system with spectinomycin resistance in V. natriegens beyond the generic idea of resistance costs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001955
+    },
+    "sonnet": null
+  },
+  "pmid-42791967": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns wastewater metagenomic surveillance of resistomes and virulomes in Dubai, with no link to spectinomycin resistance mutations, V. natriegens, ribosomal evolution, or morbidostat experiments beyond the general theme of antibiotic resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024070000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42940938": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns pyrethroid insecticide resistance in an aphid pest, sharing only the general theme of resistance evolution with the student's work on spectinomycin resistance mutations in a bacterium.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002022
+    },
+    "sonnet": null
+  },
+  "pmid-42734002": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns disk diffusion versus agar dilution susceptibility testing in Neisseria gonorrhoeae, sharing only the antibiotic spectinomycin with the Vibrio natriegens resistance-evolution topic, with no shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002258
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1324829": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This clinical genomic surveillance study of carbapenem-resistant Pseudomonas aeruginosa in pediatric isolates has no link to spectinomycin resistance, ribosomal mutations, or experimental evolution in Vibrio natriegens beyond the generic term antibiotic resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002312
+    },
+    "sonnet": null
+  },
+  "pmid-43066293": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record shares only the organism Vibrio natriegens; it concerns a PET-hydrolase plate-clearing screen, not spectinomycin resistance, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001762
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1308743": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns cefiderocol resistance in Klebsiella pneumoniae clinical isolates, sharing only general antibiotic-resistance terms with the student's spectinomycin resistance evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002514
+    },
+    "sonnet": null
+  },
+  "pmid-42752936": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns clinical MRSA epidemiology and resistance genes in Staphylococcus aureus, sharing only the general theme of antibiotic resistance with the student's spectinomycin resistance evolution study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002463
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1370338": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This clinical study of ESBL resistance genes in uropathogenic Enterobacteriaceae shares only the general theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023960000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42980829": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns metabolic engineering of L-lysine production in V. natriegens, sharing only the organism with the student's topic of spectinomycin resistance evolution and ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021410000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42747182": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns an IncFII plasmid protein regulating type 1 fimbriae and virulence in Enterobacteriaceae, with no link to spectinomycin resistance, ribosomal mutations, Vibrio natriegens, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42705724": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The record concerns gyrA fluoroquinolone resistance and fitness costs in Salmonella, which shares antibiotic resistance evolution and fitness-cost themes with the spectinomycin/ribosomal topic but differs in organism, drug class, and target.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023940000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It studies resistance mutations and their fitness costs in a bacterium, which is conceptually related, but it concerns gyrA and fluoroquinolones in Salmonella using epidemiology rather than spectinomycin, ribosomal mutations or experimental evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004808
+    }
+  },
+  "pmid-42846799": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers aminoglycoside resistance mechanisms in Enterobacteriaceae, sharing the aminoglycoside resistance theme with the student's spectinomycin work in V. natriegens but not its organism, ribosomal S5 focus, or experimental evolution methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000188
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of aminoglycoside resistance mechanisms in Enterobacteriaceae (16S rRNA methylation, permeability) gives background on related antibiotic class but not spectinomycin, ribosomal protein mutations, or V. natriegens evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0037
+    }
+  },
+  "biorxiv-10.64898_2026.11.20.768032": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns resistance evolution in Aeromonas caviae within multispecies communities across resource and antibiotic gradients, sharing only the antibiotic-resistance theme with the student's spectinomycin/ribosomal mutation work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001844
+    },
+    "sonnet": null
+  },
+  "pmid-42994985": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns fluralaner insecticide effects on house fly life tables, which shares no mechanism, method, or system with spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002146
+    },
+    "sonnet": null
+  },
+  "pmid-42768321": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a clinical S. aureus outbreak and tobramycin resistance in a neonatal ICU, sharing only the aminoglycoside/antibiotic-resistance theme with the student's spectinomycin evolution study in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001544
+    },
+    "sonnet": null
+  },
+  "pmid-43068784": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a marine antifouling Ag/ZIF-7 hydrogel coating study that only shares the organism Vibrio natriegens, with no link to spectinomycin resistance, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020370000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42755243": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Helicobacter pylori resistance evolution profiled by single-cell Raman spectroscopy, sharing only the general theme of antibiotic resistance evolution with the student's spectinomycin, Vibrio natriegens, ribosomal mutation work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002081
+    },
+    "sonnet": null
+  },
+  "pmid-42795571": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A WGS surveillance study of Salmonella Saintpaul antimicrobial resistance shares only general AMR themes with the spectinomycin, ribosomal-mutation, morbidostat work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001518
+    },
+    "sonnet": null
+  },
+  "pmid-42909982": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Same organism Vibrio natriegens and stress-response focus, but it studies metal and bisphenol chemical stress on single-cell biomass, not antibiotic resistance evolution or ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001942
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Shares only the organism V. natriegens; it studies single-cell dry-mass under metal and chemical stress, not spectinomycin resistance, ribosomal mutations, or experimental evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003834
+    }
+  },
+  "pmid-43031333": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This paper concerns Bt Vip3Aa resistance and chitin synthase knockouts in a lepidopteran pest, sharing only general 'resistance and fitness cost' language with the spectinomycin/ribosomal-mutation study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023610000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42940905": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns insecticide resistance evolution in the fall armyworm, sharing only general resistance and fitness-cost concepts with the student's work on spectinomycin resistance in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020690000000000001
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1335707": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Shares only the organism Vibrio natriegens; the PHB biosynthesis and phosphate-controlled production work does not address spectinomycin resistance, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021060000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43094284": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns enzymatic synthesis of oligosaccharides using V. natriegens levansucrase, sharing only the organism name with the student's topic of spectinomycin resistance evolution and ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021070000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42794945": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns eco-evolutionary adaptive therapy in metastatic breast cancer, which shares only general evolutionary and resistance-fitness-cost concepts with the student's work on spectinomycin resistance mutations in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021470000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42729265": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "A liquid handling platform quantifying enzymatic activity of antimicrobial resistance genes is methodologically adjacent to antibiotic resistance work but does not clearly address spectinomycin, V. natriegens, ribosomal mutations, or morbidostat evolution; no abstract available.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015869999999999998
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns AMR gene enzymatic activity assays on a liquid handling platform, not V. natriegens or ribosomal mutations, but it may share antibiotic resistance quantification methods; no abstract to confirm.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002944
+    }
+  },
+  "pmid-43052226": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns rifampicin resistance and RNA polymerase compensatory mutations in Mycobacterium tuberculosis, which shares only general antibiotic-resistance and fitness-cost themes with the student's spectinomycin/ribosomal-mutation work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002208
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.12.758346": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns vape aerosol effects on mouse exercise, with no connection to spectinomycin resistance, V. natriegens, ribosomal mutations, or experimental evolution of antibiotic resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019690000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42751188": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns structure-based antiviral drug design and resistance in viral proteases, sharing only the general concept of drug resistance with the student's spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018720000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1377133": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns aminoglycoside resistance genes in clinical Gram-negative isolates via nanopore sequencing, sharing only the broad antibiotic resistance theme with the student's spectinomycin evolution study in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002518
+    },
+    "sonnet": null
+  },
+  "pmid-42806813": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This yeast chemostat evolution study on nutrient limitation and transposon mobilization shares only general experimental evolution methodology with the student's spectinomycin resistance work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019470000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42757844": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Adaptive laboratory evolution of resistance with ribosomal protein mutations and fitness-related reversion is methodologically and mechanistically close to the student's spectinomycin/ribosomal S5 work, though different organism and antibiotic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002375
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "Adaptive laboratory evolution of resistance to a ribosome-targeting antibiotic, with 30S ribosomal protein (rpsJ/S10) mutations and reversibility of resistance, parallels the spectinomycin/rpsE ribosomal mutation and fitness-cost study, though in a different species and drug.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00501
+    }
+  },
+  "biorxiv-10.64898_2026.11.06.764950": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Shares antibiotic resistance evolution and fitness-cost themes with the student's spectinomycin topic, but studies beta-lactams in E. coli rather than spectinomycin ribosomal mutations in V. natriegens, so the link is only general.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002112
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Different organism and drug class (E. coli, β-lactams), but it uses laboratory evolution to map resistance mutations and their fitness costs, which overlaps methodologically with the topic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004004
+    }
+  },
+  "pmid-42827924": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Concerns antibiotic resistance evolution and fitness landscapes under chemostat versus flask conditions, which is methodologically adjacent to morbidostat-based experimental evolution, though it does not address spectinomycin, V. natriegens, or ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018690000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Experimental evolution of antibiotic resistance and fitness costs in chemostats vs flasks is methodologically related to morbidostat work, but the abstract names no spectinomycin, ribosomal mutations or Vibrio.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003588
+    }
+  },
+  "pmid-42892363": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns metabolic engineering of V. natriegens for phenazine biopesticide production, sharing only the organism with the student's topic on spectinomycin resistance evolution and ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001953
+    },
+    "sonnet": null
+  },
+  "pmid-43036792": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The record uses the same organism Vibrio natriegens in a plant-microbe heavy-metal biomineralization context, with no link to spectinomycin resistance, ribosomal mutations, or morbidostat evolution, though engineering of V. natriegens could in principle share genetic tools.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002115
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Shares only the organism V. natriegens, but it is engineered for heavy-metal biomineralization with plants, with no link to spectinomycin resistance, ribosomal mutations or experimental evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00397
+    }
+  },
+  "pmid-43055670": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Studies tobramycin resistance evolution in Pseudomonas aeruginosa under anoxia, not spectinomycin resistance or ribosomal mutations in Vibrio natriegens; only the general theme of antibiotic resistance evolution overlaps.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023810000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42920597": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This paper studies collateral sensitivity between colistin and meropenem in Klebsiella pneumoniae, not spectinomycin resistance, ribosomal mutations, or Vibrio natriegens morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002436
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1345931": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "Record concerns S. aureus under zinc oxide nanoparticle stress, not V. natriegens or spectinomycin, but shares experimental evolution, rpsE (ribosomal protein S5) mutations and fitness cost themes, so a reader should check it.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021810000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Experimental evolution in S. aureus under ZnO nanoparticle stress found rpsE mutations (the gene in the topic) and altered antibiotic susceptibility, but it does not address spectinomycin or V. natriegens.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004272
+    }
+  },
+  "pmid-43085374": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Mycoplasma genitalium incidence and doxycycline PEP resistance markers in human MSM trial participants, which shares only general antimicrobial resistance terminology with the student's spectinomycin-resistance evolution study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002631
+    },
+    "sonnet": null
+  },
+  "pmid-43082231": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns chicken gut microbiota and predicted aminoglycoside-associated functions via 16S sequencing, with no link to spectinomycin resistance mutations, ribosomal genes, or Vibrio natriegens experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000208
+    },
+    "sonnet": null
+  },
+  "pmid-42814104": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns chimeric genes from deletions in E. coli evolution experiments, sharing only the general theme of microbial experimental evolution with the student's spectinomycin resistance topic in V. natriegens, not its ribosomal mutations, morbidostat, or fitness costs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000195
+    },
+    "sonnet": null
+  },
+  "pmid-42795585": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antimicrobial resistance profiles and phage susceptibility in V. parahaemolyticus from shrimp farms, sharing only the genus Vibrio and general antibiotic resistance theme with the student's spectinomycin ribosomal mutation evolution work in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023110000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43059827": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a multiplex nanopore 16S/AMR gene amplicon workflow for surveillance, with no link to spectinomycin resistance, V. natriegens, ribosomal mutations, or morbidostat evolution experiments.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002374
+    },
+    "sonnet": null
+  },
+  "pmid-43092570": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns antibiotic resistance genes in drinking water distribution systems, sharing only the general theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens via experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020280000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43101238": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a honey bee and dandelion microbiome survey with ARG screening, sharing only the general antimicrobial resistance theme with the student's spectinomycin resistance evolution work in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43090129": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This diagnostic sequencing study covers clinical pathogen genotyping on a DNBSEQ platform and shares no meaningful mechanism, organism, or method with experimental evolution of spectinomycin resistance in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021660000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43094023": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a surveillance and genomic study of multidrug-resistant E. coli in foals, sharing only the general theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002367
+    },
+    "sonnet": null
+  },
+  "pmid-43090091": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns soil antibiotic resistance genes in rice-faba bean fields, sharing only the broad theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens via experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002149
+    },
+    "sonnet": null
+  },
+  "pmid-43090089": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns MRSA colonization of neonatal catheters and SCCmec typing, sharing only the general theme of antibiotic resistance with the student's work on spectinomycin resistance and ribosomal mutations in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002347
+    },
+    "sonnet": null
+  },
+  "pmid-43085685": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns river swimming and environmental antibiotic resistance gene surveillance, sharing only the broad theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000204
+    },
+    "sonnet": null
+  },
+  "pmid-43088735": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This playground AMR surveillance study shares only the general theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens via morbidostat evolution, with no shared mechanism, organism, or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000221
+    },
+    "sonnet": null
+  },
+  "nct-NCT07931196": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a clinical obesity trial with tirzepatide and resistance training, with no connection to spectinomycin resistance, Vibrio natriegens, morbidostat evolution, or ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020030000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43081069": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antibiotic resistance genes in preterm infant gut microbiomes, sharing only the broad theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002123
+    },
+    "sonnet": null
+  },
+  "pmid-43051401": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns airborne microbiomes and antibiotic resistome in rural China, sharing only the broad antibiotic resistance theme with the student's spectinomycin ribosomal-mutation evolution work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019520000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43080584": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Fusobacterium-driven oxaliplatin resistance and ferroptosis in colorectal cancer, which shares only the general word 'resistance' with the student's work on spectinomycin resistance mutations in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022720000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1379669": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Mycoplasma pneumoniae quinolone and tetracycline resistance loci and rhPCR detection, sharing only the general antibiotic-resistance theme with the student's spectinomycin/rpsE work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023520000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1377135": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns phylogenetic identification of clinical Mycobacterium isolates, with no connection to spectinomycin resistance, Vibrio natriegens, ribosomal mutations, or morbidostat evolution experiments.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002339
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1360192": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns airborne antimicrobial resistance genes in PM2.5 in Pakistan, sharing only the broad theme of antibiotic resistance with the student's spectinomycin-resistance evolution study in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002369
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1350111": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns plant rhizosphere microbiota and Fusarium biocontrol, with no link to spectinomycin resistance, ribosomal mutations, morbidostat evolution, or Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000203
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.23.761202": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This paper concerns MazF toxin endoribonucleases cleaving 16S rRNA in Mycobacterium tuberculosis, with no link to spectinomycin resistance, ribosomal protein S5 mutations, or V. natriegens evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002501
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1335706": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a comparative genomics study of Deinococcus radiodurans heavy metal and radiation resistance, sharing no meaningful mechanism, organism, or method with spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002018
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.24.753821": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns detecting randomly mutated 16S rRNA sequences in public databases, which shares only the term 'mutation' and 'ribosomal' with the student's work on experimental evolution of spectinomycin resistance in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000203
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.25.754533": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns black bear gut microbiome composition and wildlife habituation, with only a loose overlap on antimicrobial resistance genes and nothing on spectinomycin, V. natriegens, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020470000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1337551": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This record concerns carbapenemase genes in clinical and environmental Gram-negative isolates from Nigerian hospitals, with no connection to spectinomycin resistance, ribosomal mutations, or experimental evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025720000000000007
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1329266": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a 16S amplicon survey of wastewater bacterial communities in Uganda, sharing only the broad AMR theme with the student's work on spectinomycin resistance mutations in V. natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002167
+    },
+    "sonnet": null
+  },
+  "pmid-42789548": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record covers environmental surveillance of antibiotic-resistant and heavy-metal-tolerant bacteria in Fijian river bivalves, sharing only the general theme of antibiotic resistance with the student's work on spectinomycin resistance mutations in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002088
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.29.755287": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns redox cycling effects on resistance gene expression in a freshwater Pseudomonas community, sharing only the general antibiotic resistance theme with the student's spectinomycin, ribosomal mutation, and Vibrio natriegens morbidostat work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023030000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42781116": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Pseudomonas aeruginosa prophage dynamics in cystic fibrosis co-infection models, with no link to spectinomycin resistance, ribosomal mutations, or Vibrio natriegens evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002088
+    },
+    "sonnet": null
+  },
+  "pmid-43093107": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns periodontitis antibiotic stewardship and diagnostics, sharing only general antibiotic/resistance terms with the spectinomycin, ribosomal mutation, and Vibrio natriegens evolution topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020559999999999998
+    },
+    "sonnet": null
+  },
+  "pmid-42997621": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns environmental surveillance of antibiotic-resistant bacteria on plastic substrates in river water, sharing only the broad antibiotic-resistance theme and a Vibrio mention, not spectinomycin ribosomal resistance evolution in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019720000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43097122": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns class 1 integrons and gut microbiome composition in wild koalas, sharing only the general antimicrobial resistance theme with the student's work on spectinomycin resistance mutations in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002
+    },
+    "sonnet": null
+  },
+  "pmid-43050492": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a Lactobacillus probiotic strain from vaginal secretions, with only generic antibiotic resistance overlap, unrelated to spectinomycin resistance or ribosomal mutations in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023720000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42862088": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns bovine milk microbiome and resistome in mastitis, sharing only general antibiotic resistance terms with the student's work on spectinomycin resistance mutations in Vibrio natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022860000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42778487": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns plasmid copy number control in Vibrio natriegens, sharing the organism and some antibiotic-marker context but not spectinomycin resistance, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001757
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies V. natriegens and notes antibiotic selection markers affect plasmid copy number and growth, but does not address spectinomycin resistance evolution or ribosomal mutations.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003394
+    }
+  },
+  "pmid-42907312": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns how community context reshapes evolution of antibiotic resistance mutations and fitness costs, which overlaps conceptually with the student's resistance-fitness topic but does not address spectinomycin, V. natriegens, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001835
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on how community context alters fitness effects of antibiotic resistance mutations and evolutionary trajectories, which bears on fitness costs of resistance, but it is not specific to spectinomycin, ribosomal mutations or V. natriegens.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00354
+    }
+  },
+  "pmid-42818131": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a wastewater metagenomic surveillance study of human enteric viruses and AMR genes in Lagos, sharing only the general theme of antimicrobial resistance with the student's spectinomycin resistance evolution work in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020420000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43092328": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about antibacterial soil isolates screened against ESKAPEE pathogens, with no connection to spectinomycin resistance, ribosomal mutations, V. natriegens, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002167
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1369086": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a genomic taxonomy and biosynthetic potential study of a Streptomyces endophyte, with no connection to spectinomycin resistance, Vibrio natriegens, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002336
+    },
+    "sonnet": null
+  },
+  "pmid-43081895": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns spatial divergence and metabolic trade-offs in Lactococcus cremoris on sugars, with no link to spectinomycin, V. natriegens, ribosomal mutations, or morbidostat antibiotic-resistance evolution beyond generic experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002161
+    },
+    "sonnet": null
+  },
+  "pmid-43093584": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a rifampicin derivative against tuberculosis and priority pathogens, sharing only the general antibiotic theme with spectinomycin resistance in V. natriegens via experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001463
+    },
+    "sonnet": null
+  },
+  "pmid-42682583": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fluoroquinolone resistance via GyrA/ParC mutations in clinical E. coli and S. aureus carriage, not spectinomycin resistance, ribosomal S5 mutations, or Vibrio natriegens morbidostat evolution; only the general theme of antibiotic resistance and fitness costs overlaps.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021470000000000001
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.25.754391": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns microbial communities in hospital sink drains and MDRO reservoirs, with no connection to spectinomycin resistance, ribosomal mutations, V. natriegens, or experimental evolution beyond the generic word 'resistance'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002087
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1352854": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human gut resistome epidemiology study shares only the broad antimicrobial resistance theme with the student's work on spectinomycin resistance mutations in V. natriegens via morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021060000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07073781": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a probiotic cognition and metabolic trial in human adults, with no link to spectinomycin resistance, V. natriegens, ribosomal mutations, or experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000187
+    },
+    "sonnet": null
+  },
+  "pmid-42992676": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Shares the antibiotic-resistance experimental evolution approach in a related Vibrio species, but studies erythromycin and tetracycline in V. cholerae rather than spectinomycin in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015690000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Experimentally evolved antibiotic-resistant Vibrio isolates (tetracycline and erythromycin, both ribosome-targeting) are closely related to spectinomycin evolution in V. natriegens, and their genomes could reveal comparable ribosomal mutations.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003358
+    }
+  },
+  "pmid-42747582": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The review covers collateral sensitivity arising from laboratory evolution of antibiotic resistance, which shares the evolution-of-resistance framing, but does not address spectinomycin, V. natriegens, ribosomal mutations or morbidostats specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017680000000000001
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of collateral sensitivity and lab evolution of antibiotic resistance trade-offs relates to fitness costs and evolution methods, but does not address spectinomycin, ribosomal mutations or V. natriegens specifically.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003466
+    }
+  },
+  "pmid-43076115": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This paper describes a new haloalkalitolerant Billgrantia bacterium and its metabolism, with no bearing on spectinomycin resistance, ribosomal mutations, or morbidostat evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002436
+    },
+    "sonnet": null
+  },
+  "nct-NCT07804433": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns hospital wastewater surveillance of carbapenem-resistant organisms, which shares only the broad theme of antimicrobial resistance with the student's work on spectinomycin resistance evolution in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002405
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1367054": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is about gut microbiome and pathogens in wild lemurs, sharing no meaningful mechanism, method, or system with spectinomycin resistance evolution in V. natriegens beyond generic antimicrobial resistance terms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023260000000000002
+    },
+    "sonnet": null
+  },
+  "medrxiv-10.64898_2026.09.17.26363347": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns clinical S. aureus pneumonia microbiome profiling and mortality, with no link to spectinomycin resistance, ribosomal mutations, or V. natriegens experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002232
+    },
+    "sonnet": null
+  },
+  "nct-NCT06051123": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical probiotic trial in ALS-FTD patients, with no connection to spectinomycin resistance, Vibrio natriegens, ribosomal mutations, or experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001753
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1365750": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns antibiotic-induced gut dysbiosis and tryptophan metabolism in broilers, with no link to spectinomycin resistance, ribosomal mutations, or V. natriegens evolution beyond the general word 'antibiotic'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001951
+    },
+    "sonnet": null
+  },
+  "nct-NCT06204965": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A clinical dietary trial in women with polycystic ovary syndrome has no bearing on spectinomycin resistance, ribosomal mutations, or Vibrio natriegens evolution, beyond the generic word 'syndrome'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000211
+    },
+    "sonnet": null
+  },
+  "pmid-43074842": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a nitidine chloride treatment for colitis in mice, with no connection to spectinomycin resistance, V. natriegens, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002357
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.11.02.763580": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a 16S amplicon survey of Arctic seawater bacterial communities, sharing no meaningful mechanism, method, or organism with spectinomycin resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002085
+    },
+    "sonnet": null
+  },
+  "nct-NCT07864818": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical gut microbiome study in septic ICU patients, sharing no meaningful mechanism, method, or organism with spectinomycin resistance evolution in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020960000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43067215": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a herbal compound's host-directed therapy for Pseudomonas pneumonia, with no link to spectinomycin resistance, Vibrio natriegens, ribosomal mutations, or morbidostat evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002178
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1336822": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns arsenic-resistant soil bacteria from mining sites, sharing only the general theme of bacterial antibiotic/stress tolerance with the student's spectinomycin resistance evolution in V. natriegens, with no overlap in mechanism, method, or organism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002179
+    },
+    "sonnet": null
+  },
+  "nct-NCT07062224": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A probiotic trial in type 1 diabetes shares no mechanism, organism, or method with spectinomycin resistance evolution in Vibrio natriegens, beyond the generic word 'microbiota'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018130000000000002
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1330981": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is about gut microbiome machine-learning in Alzheimer's disease, sharing no mechanism, method, or system with spectinomycin resistance evolution in V. natriegens beyond generic microbiology terms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002113
+    },
+    "sonnet": null
+  },
+  "pmid-43095207": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns beta-lactamase and carbapenemase genes in clinical Shigella isolates, with no link to spectinomycin resistance, ribosomal mutations, or experimental evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000218
+    },
+    "sonnet": null
+  },
+  "pmid-43086190": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a periodontal biogel with mānuka oil nanoparticles in rats, with no connection to spectinomycin resistance, Vibrio natriegens, ribosomal mutations, or experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002033
+    },
+    "sonnet": null
+  },
+  "pmid-43092425": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns chronic bee paralysis virus transmission in honey bee apiaries, which shares no mechanism, organism, or method with spectinomycin resistance evolution in Vibrio natriegens beyond generic evolution-related wording.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002154
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.09.16.752229": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns gut microbiome in vitro culture models and resistome profiling in mice, not spectinomycin resistance evolution, ribosomal mutations, or Vibrio natriegens experimental evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002232
+    },
+    "sonnet": null
+  },
+  "pmid-43094034": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Astragalus supplementation and gut microbiota in cattle, sharing only the general theme of antibiotic resistance with the Vibrio natriegens spectinomycin morbidostat study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002132
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1343557": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This taxonomic description of a Brachybacterium species from a pharmaceutical environment has no bearing on spectinomycin resistance, ribosomal mutations, or Vibrio natriegens evolution, beyond generic mentions of antimicrobial resistance genes.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002205
+    },
+    "sonnet": null
+  },
+  "pmid-43089132": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns probiotic Limosilactobacillus reuteri toxicology and gut microbiota, with no connection to spectinomycin resistance, ribosomal mutations, or Vibrio natriegens evolution.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020009999999999998
+    },
+    "sonnet": null
+  },
+  "nct-NCT07864844": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical gut microbiota study in ICU patients with feeding intolerance, sharing no mechanism, organism, or method with spectinomycin resistance in Vibrio natriegens beyond generic microbiology terms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002298
+    },
+    "sonnet": null
+  },
+  "pmid-42715012": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns phage resistance in Klebsiella pneumoniae, sharing only the general theme of bacterial resistance evolution with the student's spectinomycin/ribosomal resistance work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002005
+    },
+    "sonnet": null
+  },
+  "pmid-42697651": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns insecticide resistance via GABA receptor RDL1 knockout in a rice pest, sharing no mechanism, organism, or method with spectinomycin resistance or ribosomal mutations in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42791982": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about a honey-derived Bacillus licheniformis probiotic isolate; it only mentions spectinomycin in a phenotypic inhibition-zone test, with no link to Vibrio natriegens, ribosomal mutations, morbidostat evolution, or resistance fitness costs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023370000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42903082": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record reports spectinomycin resistance in Streptococcus suis clinical isolates from pigs, sharing only the antibiotic name with the student's work on ribosomal mutations and experimental evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000212
+    },
+    "sonnet": null
+  },
+  "pmid-42771157": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Chlamydia trachomatis gene disruption using group II intron and spectinomycin as a selection marker, sharing only the spectinomycin term with the student's Vibrio natriegens resistance evolution work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000182
+    },
+    "sonnet": null
+  },
+  "pmid-42733472": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns CRISPR-Cas9 DNA repair in spider mites, which shares no clear mechanism, method, or system with spectinomycin resistance evolution in Vibrio natriegens beyond the generic word 'fitness cost'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001904
+    },
+    "sonnet": null
+  },
+  "pmid-42764090": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antiviral drugs promoting antibiotic cross-resistance in E. coli, B. subtilis and P. aeruginosa, sharing only the general theme of antibiotic resistance evolution with the student's spectinomycin-specific ribosomal mutation work in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022760000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42934794": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns lytic phages infecting Vibrio natriegens, sharing only the organism name with the student's topic on spectinomycin resistance evolution and ribosomal mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002129
+    },
+    "sonnet": null
+  },
+  "pmid-42790619": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns nitrogenase and nitrogen regulation in Vibrio natriegens, sharing only the organism with the student's spectinomycin resistance and ribosomal mutation evolution topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000208
+    },
+    "sonnet": null
+  },
+  "pmid-43071423": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antifungal resistance and chemogenomic screening in fungi with ATI-2307 and chitosan, sharing only general resistance-mechanism terms with the student's spectinomycin ribosomal resistance evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001544
+    },
+    "sonnet": null
+  },
+  "pmid-42720552": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns KPC beta-lactamase variants in clinical Klebsiella pneumoniae under ceftazidime-avibactam, which shares only the general theme of antibiotic resistance evolution with the student's spectinomycin/ribosomal work in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022970000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42708061": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns the human mitochondrial ribosomal protein MRPS5 in endometrial cancer, sharing only the gene-name similarity with the bacterial ribosomal protein rpsE/S5 and spectinomycin resistance topic in V. natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000227
+    },
+    "sonnet": null
+  },
+  "pmid-42727145": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns plasmid-borne antibiotic resistance gene co-occurrence in environmental resistomes, which shares the antibiotic resistance theme but not the spectinomycin, ribosomal mutation, or V. natriegens evolution focus, and has no abstract to confirm overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001584
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers antibiotic resistance genes on plasmids in environmental resistomes, which is related to resistance generally but not to spectinomycin, ribosomal mutations or V. natriegens evolution, and no abstract is available.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002928
+    }
+  },
+  "pmid-42680011": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns metformin-hydrolysing genes in Aminobacter and Pseudomonas, sharing only the general antibiotic-resistance evolution theme with the student's spectinomycin resistance in V. natriegens study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022160000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42726896": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns root-knot nematode resistance-breaking and plant feeding sites, with no connection to spectinomycin resistance, ribosomal mutations, or Vibrio natriegens experimental evolution beyond the generic idea of resistance adaptation and fitness cost.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000212
+    },
+    "sonnet": null
+  },
+  "pmid-42713434": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns antimicrobial susceptibility of commensal bacteria in gene-edited pigs with the nptII marker, not spectinomycin resistance mutations or experimental evolution in Vibrio natriegens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000226
+    },
+    "sonnet": null
+  },
+  "pmid-42716405": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns aminoglycoside resistance reversal in Streptococcus suis via metabolic targeting, which shares the aminoglycoside resistance theme with the topic but not the organism, spectinomycin, or evolution methods, and has no abstract to confirm more.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015710000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A commentary on metabolic reversal of aminoglycoside resistance in Streptococcus suis via LDH shares only the aminoglycoside theme, not ribosomal mutations, spectinomycin, V. natriegens or experimental evolution.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003072
+    }
+  }
+}

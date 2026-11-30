@@ -1,0 +1,3208 @@
+{
+  "pmid-43097800": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns gut microbiota in lung cancer and only shares generic gut microbiota and secondary bile acid themes, not C. difficile colonization resistance or its mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002209
+    },
+    "sonnet": null
+  },
+  "nct-NCT06306014": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A live biotherapeutic trial for preventing C. difficile recurrence via restoring commensal gut bacteria directly addresses colonization resistance against C. difficile, though it is clinical rather than mechanistic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002481
+    },
+    "sonnet": null
+  },
+  "pmid-43095985": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper addresses C. difficile infection recurrence and shows a narrow-spectrum antibiotic that spares gut microbiota and impedes C. difficile colonization in mice, closely matching the student's colonization-resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001975
+    },
+    "sonnet": null
+  },
+  "pmid-43101064": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human post-stroke cognition study that mentions C. difficile enrichment and bile acid changes, but it is descriptive and does not address colonization resistance in mice or the student's bile acid mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002194
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human post-stroke cohort linking dysbiosis, C. difficile enrichment and bile acid changes to cognition; it shares microbiota-bile acid themes but not colonization resistance, so only a weak link.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004428
+    }
+  },
+  "pmid-43093061": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Reviews gut microbiome colonization resistance after antibiotic disruption against a different enteric pathogen (CRE), sharing mechanisms and FMT/probiotic restoration approaches relevant to the student's C. difficile colonization-resistance work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002051
+    },
+    "sonnet": null
+  },
+  "pmid-43105630": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is a health economics budget impact model of procalcitonin-guided antibiotic stewardship; C. difficile appears only as a modeled case count, with no link to gut microbiota colonization resistance, bile acids, or the student's lab methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002546
+    },
+    "sonnet": null
+  },
+  "pmid-43105096": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A pharmacovigilance case report of acute diarrhea after a PCSK9 antibody dose shares only the C. difficile mention in passing and does not address colonization resistance, gut commensals, or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022040000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43094977": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on exercise-induced microbiome changes touches on colonization resistance to pathogens in some models, but does not address C. difficile, bile acids, or antibiotic-induced dysbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002243
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on exercise, gut microbiota and mucosal immunity touches pathogen colonization resistance only briefly and has no C. difficile or bile acid focus, but may offer peripheral context.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004476
+    }
+  },
+  "nct-NCT07282665": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A Phase 3 C. difficile vaccine trial in older adults is about the same pathogen and infection but not about commensal microbiota, colonization resistance, or bile acid mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000224
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A Phase 3 C. difficile vaccine trial in older adults concerns CDI prevention but not microbiota-mediated colonization resistance, bile acids, or mouse models; it is only loosely related to the student's topic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00455
+    }
+  },
+  "nct-NCT05389904": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A clinical infection-prevention trial in hospitalized C. difficile carriers, not a mechanistic study of commensal microbiota or bile acids, though it touches colonization and CDI biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020270000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical trial on preemptive prevention of C. difficile infection in colonized hospital patients; same pathogen and colonization-to-infection theme, but a hospital infection-control bundle rather than microbiota-mediated colonization resistance or bile acid mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004314
+    }
+  },
+  "pmid-43105356": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This meta-analysis covers C. difficile prevalence, strain typing and antibiotic resistance in patients, not gut microbiota colonization resistance, bile acids, or mouse models, though it shares the pathogen and CDI context.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002501
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It covers C. difficile epidemiology, ribotypes and antibiotic resistance rather than gut microbiota colonization resistance, so the link is organism-level and the paper might serve only as background.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004872
+    }
+  },
+  "pmid-43100607": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antibiotic susceptibility testing versus efficacy in C. elegans infection models, sharing only the C. difficile organism name and not commensal microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002384
+    },
+    "sonnet": null
+  },
+  "pmid-43092454": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota and hypoxic pulmonary hypertension in rats, sharing only 16S sequencing and antibiotic methods with the student's C. difficile colonization resistance work, with no bile acid or C. difficile link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024470000000000004
+    },
+    "sonnet": null
+  },
+  "pmid-43103585": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns exercise-induced bile acid signaling in hypertension via hypothalamic TGR5, sharing only bile acids and gut microbiota with the student's C. difficile colonization resistance topic, with no infection or colonization link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002319
+    },
+    "sonnet": null
+  },
+  "pmid-43100729": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper studies C. difficile cell envelope lipoteichoic acid synthesis enzymes essential for bacterial viability, sharing only the organism name with the student's work on commensal bile-acid-mediated colonization resistance in mice.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002364
+    },
+    "sonnet": null
+  },
+  "pmid-43104912": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota and metabolites in aplastic anemia hemoglobin recovery, sharing only general gut microbiome and 16S/metabolomics methods with the student's C. difficile colonization resistance topic, without bile acid or C. difficile content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002603
+    },
+    "sonnet": null
+  },
+  "pmid-43101833": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review addresses gut microbiota in neurological and neuropsychiatric disorders, sharing only general gut-microbiome and 16S/metabolomics terms with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023870000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43094757": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns DSS-induced colitis treated with a herbal extract and does not address C. difficile colonization resistance, bile acids, or pathogen competition; it only shares generic gut microbiota and 16S sequencing methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43105086": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a traditional Chinese medicine for polycystic ovary syndrome linked to gut microbiota and insulin signaling, with no bearing on C. difficile colonization resistance, bile acids, or anaerobic pathogen competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002603
+    },
+    "sonnet": null
+  },
+  "pmid-43099776": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Canine review on bile salt hydrolases, baiCD-encoded secondary bile acid metabolism, and dysbiosis links closely to the student's bile acid and colonization resistance interests, though the host species differs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001949
+    },
+    "sonnet": null
+  },
+  "pmid-43105176": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns diabetic retinopathy and SCFA/GLP-1 signaling after a herbal formula, sharing only general gut microbiota and 16S sequencing methods with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002538
+    },
+    "sonnet": null
+  },
+  "pmid-43102245": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers gut microbiota-derived bile acids and metabolites in coronary atherosclerosis, sharing only general gut microbiota and bile acid terms with the student's C. difficile colonization resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000216
+    },
+    "sonnet": null
+  },
+  "pmid-43103570": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns probiotic Bifidobacterium effects on bone and osteoblast signaling, sharing only the general gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002246
+    },
+    "sonnet": null
+  },
+  "pmid-43100959": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is an aquaculture fish study on high-fat diet tolerance and gut microbiota diversity, sharing only general gut-microbiota terms with the student's murine C. difficile colonization resistance work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002374
+    },
+    "sonnet": null
+  },
+  "pmid-43102500": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns environmental reservoirs and genomic epidemiology of C. difficile, not commensal gut microbiota-mediated colonization resistance, bile acids, or mouse models, though it shares the pathogen and toxigenic genes.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002454
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The paper is about environmental reservoirs and genomic epidemiology of C. difficile in hospital soil, with no link to gut microbiota, colonization resistance, bile acids or nutrient competition.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004778
+    }
+  },
+  "pmid-43099334": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota and serum metabolites in juvenile idiopathic arthritis, sharing only general gut microbiota and methods like 16S-type profiling with the student's C. difficile colonization-resistance topic, with no bearing on C. difficile, bile acids, or antibiotic-induced protection.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002693
+    },
+    "sonnet": null
+  },
+  "pmid-43098238": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about alternative protein digestion and in vitro gut fermentation of soy-insect blends, sharing only generic gut microbiota and 16S sequencing terms with the student's C. difficile colonization resistance and bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002075
+    },
+    "sonnet": null
+  },
+  "pmid-43105279": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Piglet weaning study on gut microbiota and metabolites shares general methods (16S, metabolomics) but does not address C. difficile colonization resistance or bile acids, so only loosely related to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002474
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Piglet weaning study of gut barrier, stem cells, glia and microbiota shifts; no C. difficile, colonization resistance, bile acids or antibiotic dysbiosis, so only generic gut microbiota overlap.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.005018
+    }
+  },
+  "pmid-43098104": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a compound probiotic's growth effects in broiler chickens, sharing only general gut microbiota and 16S sequencing methods with the student's C. difficile colonization-resistance study in mice, with no bile acid or C. difficile link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002253
+    },
+    "sonnet": null
+  },
+  "pmid-43095465": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Akkermansia and butyrate in chemotherapy-induced myelosuppression, sharing only the gut microbiota and antibiotic/chemotherapy-dysbiosis theme with the student's C. difficile colonization resistance work and no C. difficile, bile acid, or pathogen-colonization link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024410000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43098372": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers gut microbiota and bile acid profiles in a diet/liver context, but does not address C. difficile colonization resistance, though bile acid-microbiota interplay is a shared mechanism worth a full read.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002243
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Mouse gut microbiota and bile acid profiling with 16S and metabolomics overlap in methods, but the study addresses fatty liver and fasting, not C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004436
+    }
+  },
+  "pmid-43094607": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns coix seed polysaccharides in rat arthritis with gut microbiota profiling, sharing only general gut microbiota and metabolomics themes with the student's C. difficile colonization resistance and bile acid focus, with no C. difficile or bile acid link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002258
+    },
+    "sonnet": null
+  },
+  "pmid-43100368": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Studies microbiota-dependent pathogen competition and metabolite-mediated inhibition in mice, which shares colonization resistance concepts, but concerns Citrobacter rodentium O-antigen and complement rather than C. difficile or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002459
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Studies how the gut microbiota (using gnotobiotic mice and metabolite-dependent inhibition) restricts an enteric pathogen's colonization, a mechanism related to colonization resistance, though the pathogen is C. rodentium rather than C. difficile.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004978
+    }
+  },
+  "pmid-43095225": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a human dietary trial in people with HIV focused on cardiometabolic risk, sharing only general gut microbiome and 16S methods with the student's C. difficile colonization-resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000238
+    },
+    "sonnet": null
+  },
+  "pmid-43094021": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A probiotic Lactobacillus study in yaks under concentrate feeding shares only gut microbiota and 16S methods with the student's C. difficile colonization resistance and bile acid work, with no pathogen or bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002484
+    },
+    "sonnet": null
+  },
+  "pmid-43098970": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Shares methods (fecal microbiota transplant, 16S sequencing, metabolomics in mice) and gut microbial metabolite theme, but targets pancreatic cancer liver metastasis via butyrate rather than C. difficile colonization resistance or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000213
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Pancreatic cancer liver metastasis is a different disease, but it shares mouse gut dysbiosis methods (FMT, 16S sequencing, metabolomics) and microbial metabolite protection concepts that may inform the C. difficile work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00419
+    }
+  },
+  "pmid-43096115": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Uses gut microbiota dysbiosis, 16S rRNA sequencing and FMT in mice, but the disease context (Parkinson's depression, social isolation) is unrelated to C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024680000000000004
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper studies gut dysbiosis and depression in a Parkinson's mouse model with social isolation; it shares only generic gut microbiota and 16S methods with C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004866
+    }
+  },
+  "pmid-43093318": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns herbal self-assembled particles for spleen deficiency with gut microbiota changes in Dubosiella and Escherichia-Shigella, not C. difficile colonization resistance, bile acid metabolism, or CDI.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002312
+    },
+    "sonnet": null
+  },
+  "nct-NCT07517757": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a fibromyalgia dietary trial that touches on gut microbiota and a probiotic only peripherally, with no link to C. difficile colonization resistance, bile acids, or anaerobic commensal competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002552
+    },
+    "sonnet": null
+  },
+  "pmid-43092856": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns solanesol's effects on diabetes-associated cognition in HFD mice; its only overlap with the topic is a generic gut microbiota readout, with no link to C. difficile, colonization resistance, or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000221
+    },
+    "sonnet": null
+  },
+  "nct-NCT07847515": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns tirzepatide effects on gut microbiota in obesity, sharing only 16S sequencing and gut microbiota with the student's C. difficile colonization-resistance topic, with no bile acid, pathogen, or antibiotic-dysbiosis link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020720000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43092877": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns jujube leaf extract effects on MASLD via gut microbiota and hepatic lipid metabolism, sharing only 16S sequencing and gut microbiota terms with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023420000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43105953": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A bibliometric review of ultraprocessed foods and cancer shares only broad gut-microbiota mention with the student's work on C. difficile colonization resistance and bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022420000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43105565": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiome and anti-diabetic drug response in type 2 diabetes, sharing only general gut microbiota terms with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023870000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43105830": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns Eimeria coccidiosis in broiler chickens and salinomycin efficacy; its gut microbiome work shows Proteobacteria shifts but no link to C. difficile colonization resistance, bile acids, or the student's murine anaerobic methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000232
+    },
+    "sonnet": null
+  },
+  "pmid-43105711": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This record is a 16S profiling study of gut microbiota in autism severity, sharing only general gut microbiome methods with the student's C. difficile colonization resistance and bile acid work, and it does not address C. difficile, bile acids, or pathogen colonization.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002405
+    },
+    "sonnet": null
+  },
+  "pmid-43105500": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This review concerns bile acids, SCFAs and sphingolipids in hepatocellular carcinoma immunity, sharing only the bile acid theme with the student's C. difficile colonization resistance work in gut microbiota.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021930000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43092536": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is about a fungal broth for DSS-induced colitis with 16S gut microbiota shifts, which touches gut dysbiosis and 16S methods but does not address C. difficile colonization resistance or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023380000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A DSS colitis study of a fungal broth with 16S profiling shares only generic dysbiosis and sequencing terms, with no C. difficile, bile acid, or colonization resistance content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004546
+    }
+  },
+  "pmid-43105280": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers climate change, gut microbiome diversity, and antibiotic resistance genes broadly, with no focus on C. difficile colonization resistance, bile acids, or commensal protection against CDI.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000202
+    },
+    "sonnet": null
+  },
+  "pmid-43105479": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns CD8+ T cell exhaustion and TCM in hepatocellular carcinoma; its only link to the student's topic is a passing mention of gut microbiota-immune axis, with no C. difficile, bile acid, or colonization resistance content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023710000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43105183": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns gut microbiota and bile acids in diabetic kidney disease, sharing only general gut-microbiome and bile acid themes with the student's C. difficile colonization resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002191
+    },
+    "sonnet": null
+  },
+  "pmid-43105239": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns gut microbiota-derived extracellular vesicles acting on bone in osteoporosis, sharing only the gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001994
+    },
+    "sonnet": null
+  },
+  "pmid-43105398": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers saponin therapy for ulcerative colitis and touches on gut microbiota only generally, with no focus on C. difficile colonization resistance, secondary bile acids, or anaerobic pathogen competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000238
+    },
+    "sonnet": null
+  },
+  "pmid-43105089": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This clinical trial of vitamin B6 in IBS patients shares only general gut and microbiota wording with the student's work on C. difficile colonization resistance, bile acids, and anaerobic microbiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002208
+    },
+    "sonnet": null
+  },
+  "pmid-43105533": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on TCM, gut microbiome, and barrier function touches gut microbiota modulation generally but does not address C. difficile colonization resistance, bile acids, or antibiotic-induced dysbiosis specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000209
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A broad TCM review of microbiome, immunity and barrier function that never addresses C. difficile, colonization resistance or bile acid metabolism, so the overlap is only generic gut microbiota terms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00412
+    }
+  },
+  "nct-NCT07463391": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The trial is mainly about cognitive training in subjective cognitive decline, but it includes gut microbiota 16S and fecal metabolomics analysis that might share methods with the student's work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0003591
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A behavioral cognitive-training trial in subjective cognitive decline that only mentions gut microbiota analysis as a secondary measure, with no link to C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004032
+    }
+  },
+  "nct-NCT06642610": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns continuous glucose monitoring for prediabetes in cystic fibrosis, sharing only the acronym CDI with C. difficile infection and no microbiology link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017210000000000004
+    },
+    "sonnet": null
+  },
+  "pmid-43104727": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about probiotic-loaded microcapsules for skin photoaging, sharing only the general gut-microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000211
+    },
+    "sonnet": null
+  },
+  "pmid-43104966": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbial metabolites in diabetic retinopathy and grading evidence, sharing only general gut microbiota and bile acid terms with the student's C. difficile colonization resistance work, with no bearing on C. difficile, colonization resistance, or the lab's methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002389
+    },
+    "sonnet": null
+  },
+  "pmid-43104274": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a probiotic Lactobacillus strain for immune checkpoint response in colorectal cancer via NOD2, sharing only gut-microbiota and probiotic terms with the student's C. difficile colonization resistance and bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002185
+    },
+    "sonnet": null
+  },
+  "pmid-43092326": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns E. faecalis genomics, drug targets and vaccine design in colorectal cancer, which shares only the gut-microbiota and enterococcal theme and not C. difficile colonization resistance, bile acids, or anaerobic commensal competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002347
+    },
+    "sonnet": null
+  },
+  "pmid-43102357": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns earthworm gut microbiota exposed to GM maize in soil, sharing only generic 16S gut microbiome methods with the student's murine C. difficile colonization resistance work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020620000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07799428": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical trial of Bacillus spore probiotics in inflammatory bowel disease, which shares only general gut microbiome themes with the student's work on C. difficile colonization resistance, bile acids, and antibiotic-induced dysbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002593
+    },
+    "sonnet": null
+  },
+  "pmid-43099850": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers gut microbiota metabolites in pregnancy disorders, sharing only the general gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001836
+    },
+    "sonnet": null
+  },
+  "pmid-43094889": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a bibliometric analysis of gut microbiota in intervertebral disc degeneration, sharing only the broad gut microbiota term with the student's C. difficile colonization resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000155
+    },
+    "sonnet": null
+  },
+  "pmid-43102032": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns gut microbial ethanol production in chronic liver disease, which shares only the general gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002157
+    },
+    "sonnet": null
+  },
+  "pmid-43094272": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota and glaucoma risk via Mendelian randomisation, sharing only the general gut microbiota term with the student's C. difficile colonization resistance work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001512
+    },
+    "sonnet": null
+  },
+  "pmid-43101162": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns dietary arginine, growth and immunity in mud crabs, sharing only generic gut microbiota and 16S-type terms with the student's C. difficile colonization resistance and bile acid work, with no clear mechanistic or methodological link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021270000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43104717": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A review on dietary polysaccharides and gut microbiota shaping and SCFAs touches on microbiome modulation of the gut environment, but it does not address C. difficile, colonization resistance, or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002375
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "General review of dietary polysaccharide fermentation and gut microbiota effects; it does not address C. difficile or bile acids, but SCFA and nutrient competition may loosely relate to colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00469
+    }
+  },
+  "nct-NCT04462978": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns non-IgE-mediated pediatric food allergies, which share no clear mechanism, method, or application with gut commensal protection against C. difficile colonization beyond the general gut setting.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002074
+    },
+    "sonnet": null
+  },
+  "nct-NCT06382480": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A dietary macronutrient trial in prediabetes and type 2 diabetes has no bearing on gut microbiota colonization resistance against C. difficile.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001761
+    },
+    "sonnet": null
+  },
+  "pmid-43103722": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a materials-engineering study of polysaccharide microspheres for colitis drug delivery; it shares only gut-microbiome and probiotic themes with the student's C. difficile colonization-resistance work and does not address bile acid metabolism, C. difficile, or antibiotic-induced dysbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002412
+    },
+    "sonnet": null
+  },
+  "pmid-43092456": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns machine-learning classification of inflammatory bowel disease from inflammatory markers and stool culture, sharing only the gut-microbiome and stool-culture theme with the student's C. difficile colonization resistance work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001599
+    },
+    "sonnet": null
+  },
+  "pmid-43093572": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This human MASLD liver-disease gut microbiome study shares only general 16S sequencing and gut microbiota themes with the student's mouse C. difficile colonization resistance and bile acid work, with no C. difficile or bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000215
+    },
+    "sonnet": null
+  },
+  "pmid-43103459": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers gut microbial SCFAs in type 2 diabetes metabolism, sharing only the general gut microbiome theme with the student's work on C. difficile colonization resistance and bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002175
+    },
+    "sonnet": null
+  },
+  "pmid-43094373": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The record concerns gut microbiota sampling and 16S sequencing in colorectal cancer patients, sharing methods and gut-ecology context but not C. difficile colonization resistance or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020510000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human gut microbiota 16S study of mucosa-adherent versus fecal communities in colorectal cancer patients; it doesn't address C. difficile, but the sampling-compartment findings may inform interpreting stool 16S data.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004222
+    }
+  },
+  "nct-NCT07373444": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This aging cohort collects gut microbiome data for cognition, but it does not address C. difficile colonization resistance, bile acids, or antibiotic-induced dysbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001846
+    },
+    "sonnet": null
+  },
+  "pmid-43092090": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbial butyrate and AP-1 signaling in esophageal cancer, sharing only the general gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022
+    },
+    "sonnet": null
+  },
+  "pmid-43103162": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns polyphenol-derived gut metabolites and osteoarthritis, which shares only the general gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024260000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43096025": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record covers a traditional Chinese medicine formula for colorectal cancer with only a passing mention of gut microbiota, not C. difficile colonization resistance, bile acids, or infection.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020930000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43103349": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Probiotic trial on microplastic burden and inflammation in takeaway consumers shares only general gut-microbiota framing with C. difficile colonization resistance, with no bile acid, pathogen, or colonization link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023830000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43098369": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns caffeine treatment of autistic-like behaviors in BTBR mice, with only a peripheral gut microbiota element that does not address C. difficile colonization resistance, bile acids, or anaerobic commensal protection.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002343
+    },
+    "sonnet": null
+  },
+  "pmid-43095638": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota modulation of PD-1/PD-L1 immunotherapy in genitourinary cancers, sharing only the broad gut-microbiome and bile acid theme with the student's C. difficile colonization resistance work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002132
+    },
+    "sonnet": null
+  },
+  "pmid-43101479": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns oral-gut immune signaling in periodontitis and inflammatory diseases, with no link to C. difficile colonization resistance, commensal bile acid metabolism, or antibiotic-induced dysbiosis studied in the student's mouse work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002464
+    },
+    "sonnet": null
+  },
+  "pmid-43095796": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about flavonoids for liver disease, touching gut microbiota only generically, with no link to C. difficile colonization resistance, bile acid metabolism in CDI, or the student's anaerobic culture methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002184
+    },
+    "sonnet": null
+  },
+  "pmid-43101628": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about a plant oil's neuroprotective effects in an aging model; its only overlap with the student's topic is a 16S sequencing of fecal microbiota, with no C. difficile, colonization resistance, or bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021140000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07062224": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "A probiotic trial measuring gut microbiota composition shares 16S-style stool microbiome methods and microbiota-modulation concepts with the student's work, but it is about type 1 diabetes and glycemic control rather than C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001985
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Probiotic trial on gut microbiota and glycemic control in type 1 diabetes shares only general gut microbiota terms and has no C. difficile, colonization resistance, or bile acid focus.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00379
+    }
+  },
+  "nct-NCT06946017": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A fermented dairy protein and prebiotic fiber trial in athletes measuring lactose malabsorption and GI symptoms does not address C. difficile colonization resistance, bile acid metabolism, or commensal protection against pathogens.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000214
+    },
+    "sonnet": null
+  },
+  "pmid-42753987": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A commensal strain restoring colonization resistance against C. difficile in mice via bile acid metabolism directly matches the student's topic and methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002157
+    },
+    "sonnet": null
+  },
+  "pmid-42739043": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The review directly covers bile acid-mediated colonization resistance against C. difficile, secondary bile acids, and antibiotic-associated microbiota disruption, matching the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001932
+    },
+    "sonnet": null
+  },
+  "pmid-42996652": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The review directly addresses C. difficile infection susceptibility linked to reduced secondary bile acid production from gut dysbiosis, matching the student's core topic of colonization resistance and bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017230000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43039887": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly studies gut commensal communities providing colonization resistance against C. difficile, including metabolic competition and metabolomics, closely matching the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001977
+    },
+    "sonnet": null
+  },
+  "nct-NCT07374094": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The observational CDI study examines gut microbiota changes, microbial and metabolic factors linked to recovery after antibiotics or FMT, which bears directly on colonization resistance after antibiotic-induced dysbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000219
+    },
+    "sonnet": null
+  },
+  "pmid-43094537": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human neurosurgical ICU gut microbiota study using 16S sequencing shares methods and antibiotic-dysbiosis context but not C. difficile colonization resistance or bile acid mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021210000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "It is a 16S gut microbiota study of consciousness trajectories in neurosurgical ICU patients, with no C. difficile, colonization resistance, or bile acid focus; the only overlap is the general method and antibiotic exposure.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004332
+    }
+  },
+  "pmid-42712936": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The review directly covers antibiotic-induced dysbiosis, secondary bile acid loss, and colonization resistance against C. difficile, matching the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000229
+    },
+    "sonnet": null
+  },
+  "pmid-43059660": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint directly studies how microbially conjugated bile acids from bacterial bile salt hydrolases affect C. difficile growth, sporulation and toxin activity, central to the student's colonization resistance and bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024260000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42979977": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies a probiotic strain's protection against C. difficile infection via colonization competition and microbiota restoration in mice, directly matching the student's colonization-resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020130000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43092458": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers gut microbiota and secondary bile acids (DCA, LCA) in PSC-UC, which shares bile acid-microbiota mechanisms with the student's topic, but it does not address C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000255
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers microbiota-bile acid interactions (secondary bile acids DCA/LCA, dysbiosis) in PSC-UC, a different disease from C. difficile, so only the bile acid-microbiota mechanism overlaps and it may be worth a quick read.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00523
+    }
+  },
+  "pmid-42951218": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies a C. difficile antimicrobial in mice, measuring gut microbiota shifts (Muribaculaceae linked to colonization reduction) and bile acid metabolism (deoxycholic acid, CDCA, UDCA), which directly overlap the student's colonization-resistance and bile acid interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002434
+    },
+    "sonnet": null
+  },
+  "pmid-42793123": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Review directly covers gut microbiota metabolite-mediated colonization resistance against C. difficile, including secondary bile acids, which matches the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001942
+    },
+    "sonnet": null
+  },
+  "pmid-43054080": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies gut microbiota recovery and butyrogenic taxa in C. difficile infection after fidaxomicin or FMT, closely matching the student's interest in colonization resistance and commensal protection, though it is clinical rather than mouse-based.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002357
+    },
+    "sonnet": null
+  },
+  "pmid-42859560": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers C. difficile as a dysbiosis driver and colonization resistance, though its focus is phage therapy rather than commensal bile acid protection or the student's specific methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002023
+    },
+    "sonnet": null
+  },
+  "pmid-42949032": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The review addresses C. difficile colonization resistance, microbiome disruption after antibiotics, and includes bile acid modulation, closely matching the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021040000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42707963": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers commensal-pathogen competition, C. difficile-associated dysbiosis, and secondary bile acids as microbial metabolites, all central to the student's colonization resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021270000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43080044": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A review on short-chain fatty acids and bile acids regulating C. difficile infection and colonization resistance directly matches the student's topic of commensal protection via bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019140000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42778087": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A review directly on bifidobacteria as commensal anaerobes countering C. difficile infection, touching colonization resistance and microbiota-based protection relevant to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000198
+    },
+    "sonnet": null
+  },
+  "pmid-42856383": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint addresses C. difficile recurrence in a murine model after antibiotics, with taurocholate (a bile acid) germination, directly overlapping the student's topic of antibiotic-induced C. difficile colonization and bile acid signaling.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002322
+    },
+    "sonnet": null
+  },
+  "pmid-43034624": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Review on probiotics/prebiotics restoring dysbiosis and reducing C. difficile recurrence, touching the student's antibiotic-induced colonization resistance topic, though it lacks bile acid or mechanistic depth.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002419
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.09.758137": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The preprint models bile-acid-mediated colonization resistance against C. difficile after antibiotic-induced collapse of deoxycholate, closely matching the student's topic, though it is computational rather than experimental mouse work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000238
+    },
+    "sonnet": null
+  },
+  "pmid-42975792": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers engineered probiotics against C. difficile and restoration of microbiota-mediated colonization resistance after antibiotic disruption, which overlaps the student's topic though it lacks the bile acid and mouse-model focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000216
+    },
+    "sonnet": null
+  },
+  "pmid-42935761": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies recovery from recurrent C. difficile infection after microbiota-based therapy, with multi-omics analysis of metabolic recovery that bears on the student's interest in microbial protection and nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019720000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43070240": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record examines antibiotic-induced gut microbiota disruption and risk of simulated C. difficile colonization/infection in an in vitro human gut model, closely matching the student's colonization resistance topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000222
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.27.762127": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies C. difficile colonization in gnotobiotic mice with a defined commensal community, directly matching the student's model system and colonization-resistance question.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001944
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.02.756234": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly studies protection against toxigenic C. difficile colonization in antibiotic-disturbed mice via competition for nutrients, matching the student's colonization resistance and nutrient competition focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021930000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43035616": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies C. difficile metabolism and commensal interactions in the gut during CDI, closely matching the student's focus on colonization resistance and nutrient competition, though it uses metabolic modeling rather than bile acids or mouse work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021040000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43059914": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns C. difficile infection and TcdB neutralization by antibodies rather than gut commensal colonization resistance, but it touches the same disease, toxin (tcdB) and antibiotic-associated dysbiosis context, so a reader should assess it.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021620000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42781477": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The paper concerns FMT donor screening for recurrent C. difficile infection, touching on microbiota-mediated CDI treatment, but not on colonization resistance mechanisms, bile acids, or mouse models central to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024320000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "FMT donor screening for rCDI uses 16S sequencing and SCFA metabolomics, which relate to the microbiota-based C. difficile resistance topic, but it is a clinical donor-selection study rather than a mechanistic one on colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004964
+    }
+  },
+  "pmid-42818504": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Studies C. difficile infection toxins (TcdA/TcdB) and host neuroimmune pathways in mouse models, which is adjacent to the student's C. difficile colonization-in-mice work, though it does not address commensal microbiota or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000214
+    },
+    "sonnet": null
+  },
+  "pmid-43069127": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It studies C. difficile infection in mice with a mouse model and metabolomics, but focuses on brain neuroinflammation rather than colonization resistance, commensal bacteria, or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022510000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Uses a mouse C. difficile infection model but studies downstream brain neuroinflammation rather than colonization resistance, though it may mention dysbiosis and gut inflammation markers.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004432
+    }
+  },
+  "pmid-42999039": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "It studies C. difficile colonization detection with culture, tcdB PCR and sequencing, which bears on the student's C. difficile colonization work, though it is in IBD patients rather than antibiotic-treated mice or bile acid mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002195
+    },
+    "sonnet": null
+  },
+  "pmid-42691172": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record concerns C. difficile colonization of the gut microbiome in a developmental context, which plausibly bears on colonization resistance and microbiota-mediated protection studied in the topic, though the abstract is absent.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001517
+    },
+    "sonnet": null
+  },
+  "pmid-42929540": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "This paper studies C. difficile gene regulation, sporulation, and metabolism in a mouse CDI model after antibiotic treatment, which overlaps the student's C. difficile colonization and antibiotic-dysbiosis focus, though it does not address bile acids or commensal competition directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002504
+    },
+    "sonnet": null
+  },
+  "nct-NCT05622721": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The trial studies antibiotic-induced gut dysbiosis and C. difficile colonization resistance via shared microbiota, directly matching the student's topic, though it is observational and clinical rather than mechanistic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020370000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42937838": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record addresses a new anti-C. difficile compound with TcdB-neutralizing activity and efficacy in a CDI mouse model, which bears on treatment rather than the student's microbiota-based colonization resistance mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001961
+    },
+    "sonnet": null
+  },
+  "nct-NCT06884748": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A clinical trial testing ursodeoxycholic acid, a bile acid, to prevent C. difficile recurrence directly bears on bile acid effects on C. difficile colonization, though it is human rather than mouse work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002439
+    },
+    "sonnet": null
+  },
+  "nct-NCT03712722": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "An observational FMT study for C. difficile infection bears on microbiota-mediated colonization resistance, though it is clinical rather than mechanistic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001673
+    },
+    "sonnet": null
+  },
+  "pmid-42940285": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The probiotic lactobacillus reduces C. difficile adhesion to epithelial cells and has bile salt hydrolase activity, bearing on colonization resistance and bile acid metabolism, though it is an in vitro study not in mice with antibiotic dysbiosis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000241
+    },
+    "sonnet": null
+  },
+  "pmid-42787553": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "A gut microbiome ML health classifier that includes C. difficile infection as an unseen disease, but it does not address colonization resistance, bile acids, or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "General ML gut-health classifier that includes C. difficile infection as an unseen validation disease and flags commensals like Extibacter hylemonae (a bile acid 7α-dehydroxylating species), but it does not study colonization resistance mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004884
+    }
+  },
+  "pmid-42974254": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers C. difficile infection and polymicrobial pathogenesis with microbial cross-feeding and nutrient competition, which bears on the student's colonization-resistance and commensal-competition interests, though it is largely epidemiology and genomics rather than bile acid or mouse protection work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002408
+    },
+    "sonnet": null
+  },
+  "pmid-42856694": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper concerns FMT donor screening and antibiotic resistance genes in fecal microbiota for rCDI, which touches the gut microbiota and C. difficile context but not colonization resistance, bile acids, or the student's mechanistic focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022380000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "FMT donor biobank and resistome screening is tied to rCDI therapy but does not address colonization resistance mechanisms, bile acids or mouse models.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004176
+    }
+  },
+  "nct-NCT04885946": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A trial of FMT for C. difficile infection relates to microbiota-mediated control of C. difficile, though it is clinical rather than mechanistic and does not address bile acids or colonization resistance directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019170000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42752796": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies C. difficile in a murine infection model with deoxycholate (a secondary bile acid) and nutrient cross-feeding with E. coli, matching the student's bile acid and nutrient competition interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021580000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42944155": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Foal fecal C. difficile toxin-gene PCR surveillance is a different host and focus from the student's murine colonization resistance and bile acid work, though it shares the pathogen and tcdA/tcdB targets.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002168
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Detects C. difficile tcdA/tcdB genes in foal feces, which touches the organism and toxin genes, but it is an epidemiological prevalence survey with no microbiota, colonization resistance, or bile acid work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004356
+    }
+  },
+  "pmid-42843354": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of FMT for CDI and beyond touches recurrent CDI and microbiome restoration, but does not address commensal-mediated colonization resistance, bile acid metabolism, or mouse models central to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002033
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review centers on FMT beyond CDI, so it only touches the student's colonization-resistance topic through background on CDI and microbiota restoration, with little on bile acids or mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003956
+    }
+  },
+  "nct-NCT06970262": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This withdrawn FMT trial in ventilated ICU patients touches on gut dysbiosis and mentions C. difficile only as background, with no colonization-resistance or bile acid focus, though a stronger reader should check it.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000246
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Withdrawn FMT trial for MDRO decolonization in ICU patients rests on the same colonization-resistance principle as the C. difficile work, but it targets lung infection and MDROs, not C. difficile.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00489
+    }
+  },
+  "pmid-42938745": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical review of CDI diagnosis and treatment barriers; it touches the same disease but not the commensal colonization resistance, bile acid, or microbiota mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Clinical review of CDI diagnosis and treatment with microbiota-based recurrence prevention (FMT, VOS, RBL) that links to colonization resistance, but it has little mechanistic or mouse-model content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004474
+    }
+  },
+  "pmid-42758800": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper concerns C. difficile TcdB toxin conformation and vaccination, not gut microbiota colonization resistance or bile acid-mediated competition, though it touches on bile salt sensitivity and mouse C. difficile infection.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020820000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper covers TcdB (a listed target protein) and C. difficile in mice, including TcdB sensitivity to bile salts, but it is about vaccine design rather than microbiota-mediated colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004084
+    }
+  },
+  "pmid-42887564": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Clinical FMT study for recurrent C. difficile infection shares the disease and microbiota-based protection mechanism, though it is clinical rather than mechanistic about bile acids or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021310000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43054065": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A bibliometric review of FMT for IBD that mentions C. difficile only as an early-cited theme; it does not study colonization resistance, bile acids, or commensal protection against C. difficile, though it touches on FMT as a microbiome intervention.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002322
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Bibliometric mapping of FMT in IBD that touches C. difficile FMT literature only as a historical knowledge base, with no direct data on colonization resistance or bile acids.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004424
+    }
+  },
+  "nct-NCT05330182": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A clinical trial of a C. difficile infection therapy touches the student's topic in disease context, but it is not about commensal microbiota mechanisms or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017170000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "LMN-201 is a clinical-stage CDI therapeutic given alongside standard antibiotics, so it is on-disease but its link to commensal colonization resistance or bile acid work is unclear from this record.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003564
+    }
+  },
+  "pmid-42813038": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A clinical case of fecal microbiota transplantation for refractory C. difficile infection touches on microbiota-mediated colonization resistance, though it lacks the mouse, bile acid, and nutrient-competition focus of the student's work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001994
+    },
+    "sonnet": null
+  },
+  "pmid-42922647": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns a C. difficile binary toxin vaccine antigen, which shares the pathogen and toxin genes but not the student's focus on commensal microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002245
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns C. difficile binary toxin vaccine immunogenicity, not microbiota-mediated colonization resistance, but it shares the organism, CDI disease context and toxin biology that may be of peripheral interest.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00444
+    }
+  },
+  "pmid-42734620": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers C. difficile toxin regulation via nutrient and metabolic inputs, which shares mechanisms (nutrient competition, metabolism) and organism with the student's C. difficile colonization-resistance interests, though it does not address commensal protection or bile acids directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002154
+    },
+    "sonnet": null
+  },
+  "pmid-42881491": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Clinical cohort on symptom outcomes after FMT for recurrent C. difficile, which is related to colonization resistance via microbiota restoration but does not examine bile acids, commensal mechanisms, or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002305
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical cohort of GI symptom trajectory after FMT for recurrent CDI; it shares the disease and the microbiota-restoration intervention but has no mechanistic, microbiome or bile acid data bearing on colonization resistance in mice.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00472
+    }
+  },
+  "pmid-42947005": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It studies C. difficile toxin genes, ribotypes and antibiotic resistance in patients with polyps, but not commensal microbiota-mediated colonization resistance, bile acids, or mouse models, so the link to the student's topic is only partial.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000262
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies C. difficile toxin genes (tcdA/tcdB), ribotypes and antibiotic resistance in patients, with no microbiota, colonization resistance or bile acid focus, so the link to the student's topic is only partial.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0052
+    }
+  },
+  "pmid-42962934": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record covers C. difficile strain typing and toxin expression in recurrent CDI, which shares the C. difficile and toxin-gene (tcdA/tcdB) context but not the student's focus on commensal gut microbiota colonization resistance, bile acids, or nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002257
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It covers C. difficile infection and tcdA/tcdB toxin expression, but studies clinical strain typing and recurrence in patients rather than gut microbiota colonization resistance, bile acids or mouse models.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004284
+    }
+  },
+  "nct-NCT07920627": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This observational trial studies CDI epidemiology and prevention in nursing homes, which is a different setting from the student's mechanistic mouse work on commensal protection, though it touches on antibiotics and probiotics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002343
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Observational CDI epidemiology and prevention study in nursing homes shares the disease but not the microbiome or bile acid mechanisms, though probiotics and antibiotic stewardship give a slight link.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004666
+    }
+  },
+  "nct-NCT03595553": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A phase 3 clinical trial of a C. difficile antimicrobial in humans is on the same disease but does not address commensal microbiota, colonization resistance, or bile acid mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002008
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Phase 3 CDI treatment trial of ridinilazole, a narrow-spectrum antibiotic designed to spare the gut microbiota and reduce recurrence, which ties to colonization resistance and dysbiosis, though it is clinical rather than mechanistic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004216
+    }
+  },
+  "nct-NCT05852587": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A clinical trial testing an oral therapy to decolonize C. difficile with microbiome assessment bears on colonization resistance and CDI, though it is not a mechanistic mouse study of commensal protection.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001854
+    },
+    "sonnet": null
+  },
+  "pmid-43066545": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies antibiotic-driven depletion of gut microbial SCFA production in humans, which is related to post-antibiotic dysbiosis underlying C. difficile colonization resistance, but does not address C. difficile, bile acids, or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002235
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Human study of antibiotic-induced loss of Clostridiales and SCFA metabolism with 16S profiling and vancomycin effects, closely related to dysbiosis and metabolite changes underlying C. difficile colonization resistance, though it does not test C. difficile directly.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00455
+    }
+  },
+  "nct-NCT07842198": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A trial of antibiotic strategy effects on gut microbiota diversity after CAR-T shares the antibiotic-induced dysbiosis and microbiome-sparing theme with the student's C. difficile colonization resistance work, but does not address C. difficile, bile acids, or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002484
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical trial of microbiome-sparing antibiotics preserving gut diversity (stool metabolomics) in CAR-T patients; relates to antibiotic-induced dysbiosis but does not study C. difficile or colonization resistance directly.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004808
+    }
+  },
+  "nct-NCT04935684": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This FMT trial in allogeneic stem cell transplant patients for GvHD shares only the gut microbiota theme, not C. difficile colonization resistance, bile acid metabolism, or the student's mouse and anaerobic methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002004
+    },
+    "sonnet": null
+  },
+  "nct-NCT06370208": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns oral probiotic Streptococcus salivarius against Group A Streptococcus pharyngitis in children, sharing only general microbiota-protection themes with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022360000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42815504": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns C. difficile recurrence and anti-TcdB antibodies rather than commensal gut microbiota, bile acids, or colonization resistance, though it shares the C. difficile infection context and could bear on protection mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002498
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Concerns host anti-TcdB neutralising antibodies and recurrent CDI risk in humans, not gut microbiota colonization resistance, but it involves TcdB and CDI recurrence that could loosely inform the student's work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004976
+    }
+  },
+  "nct-NCT07490054": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a fecal microbiota transplant trial in heart failure, sharing only the gut microbiota theme with the student's C. difficile colonization resistance and bile acid work, with no C. difficile or bile acid link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001923
+    },
+    "sonnet": null
+  },
+  "pmid-42846861": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers microbiota-based therapy for recurrent C. difficile infection, which is adjacent to the student's colonization-resistance mechanisms but focuses on clinical translation rather than bile acid or nutrient competition mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001991
+    },
+    "sonnet": null
+  },
+  "pmid-42836844": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns C. difficile toxin release and sporulation regulated by butyrate, which touches on the pathogen and a gut metabolite, but it lacks an abstract and does not clearly address colonization resistance or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000159
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper studies C. difficile biology (butyrate-dependent toxin release and sporulation), which could connect to gut metabolite effects on C. difficile, but no abstract is given and it does not clearly address colonization resistance or the microbiota.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00319
+    }
+  },
+  "pmid-42818114": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies FMT engraftment and resolution of C. difficile infection in mice, which directly bears on microbiota-mediated colonization resistance against C. difficile, though it focuses on host immunity rather than bile acids or nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021820000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07649096": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A Phase 1 trial of an orally delivered yeast anti-toxin for C. difficile infection shares the disease context and therapeutic angle but not the gut microbiota, bile acid, or colonization-resistance mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022040000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Phase 1 safety trial of an engineered yeast delivering anti-toxin (targeting TcdA/TcdB) for CDI; it addresses the same disease and toxins but is a toxin-neutralizing therapeutic, not microbiota colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004508
+    }
+  },
+  "nct-NCT06026371": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This trial tests fecal microbiota transplantation to prevent GVHD in transplant patients, which shares the gut microbiota and antibiotic-dysbiosis theme but not C. difficile colonization resistance or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020520000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "FMT to restore antibiotic-disrupted gut microbiota in HCT patients shares the dysbiosis-restoration concept with C. difficile colonization resistance, but the outcome is GVHD, not CDI.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004074
+    }
+  },
+  "pmid-42814760": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is a clinical user-centered design study of a care pathway for recurrent CDI with primary care providers, sharing only the disease topic and none of the student's microbiome, bile acid, or colonization-resistance mechanisms or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002388
+    },
+    "sonnet": null
+  },
+  "nct-NCT06370884": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A Phase 1 trial of fecal microbiota transplantation for recurrent C. difficile patients touches on microbiota-mediated CDI protection and engraftment, though it is clinical and not about the student's bile acid or nutrient-competition mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002504
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Clinical trial of intestinal microbiota transplantation listing recurrent C. difficile infection as a condition, with fecal microbiome engraftment tracking after antibiotics, which translates the colonization-resistance concept to patients.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004908
+    }
+  },
+  "nct-NCT07851857": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A perioperative antibiotic duration trial for head and neck cancer surgical site infection has no bearing on commensal gut bacteria, C. difficile colonization resistance, or bile acid metabolism, despite the shared antibiotic theme.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023320000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42712690": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical epidemiology and treatment of C. difficile infection in HSCT patients, with brief FMT mention, but no focus on commensal colonization resistance, bile acids, or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002067
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical CDI epidemiology and treatment in HSCT patients, with FMT as a microbiota-restoring therapy, but no mechanistic study of colonization resistance, bile acids, or mouse models.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004184
+    }
+  },
+  "nct-NCT02269150": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A trial of fecal microbiota transplantation to prevent C. difficile infection bears on commensal-mediated colonization resistance, though it is in a transplant population rather than the mouse antibiotic model.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001806
+    },
+    "sonnet": null
+  },
+  "nct-NCT07791849": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Trial studies PPI versus teprenone effects on aGVHD and gut microbiota after transplant, which touches microbiome perturbation but not C. difficile colonization resistance or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024320000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical trial of PPI vs teprenone in HSCT patients with gut microbiome diversity and infection outcomes; not about C. difficile directly, but PPI-driven dysbiosis and infection risk are loosely related to colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.005004
+    }
+  },
+  "pmid-42818282": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint studies C. difficile infection pathogenesis, recurrence after vancomycin in mice, and host factors at the spore-host interface, overlapping the student's C. difficile and CDI focus, though it centers on complement rather than commensal colonization resistance or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002315
+    },
+    "sonnet": null
+  },
+  "pmid-42824476": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Tests probiotic and peptide antimicrobial activity against C. difficile and shifts gut microbiota in fecal fermentation, but lacks the mouse colonization resistance, bile acid, or antibiotic-dysbiosis focus of the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000247
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Tests peptide-probiotic antimicrobial activity against C. difficile in vitro and gut microbiota/SCFA shifts in fecal fermentation, but it is not a colonization resistance or bile acid study in mice, so the link is only peripheral.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00492
+    }
+  },
+  "pmid-42842473": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This paper studies C. difficile biofilm and stress-response transcriptomics in vitro, not gut commensal colonization resistance, bile acids, or mouse models, so it only loosely connects to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024060000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "It studies dnaK-dependent biofilm transcription in C. difficile in vitro, with no link to gut microbiota, colonization resistance, bile acids or nutrient competition.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004712
+    }
+  },
+  "pmid-43018394": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This letter critiques a study linking amino acid formula to C. difficile disease in infants, which touches on C. difficile colonization and microbiome alterations but not on commensal protection mechanisms, bile acids, or the student's mouse antibiotic model.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023060000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A critique of a human infant study linking amino acid formula, microbiome alterations and C. difficile disease; it is clinical and epidemiological rather than mechanistic, but touches on microbiota and CDI risk.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004492
+    }
+  },
+  "pmid-43080523": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers C. difficile transmission via food and environment rather than gut microbiota colonization resistance or bile acid mechanisms, though it touches on C. difficile pathogenesis and epidemiology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021030000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers C. difficile pathogenesis, ribotypes and food-borne transmission, not commensal colonization resistance or bile acids, though it may offer background on the pathogen.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004136
+    }
+  },
+  "nct-NCT06799039": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A clinical trial testing an oral agent to decolonize C. difficile is a translational application of the student's topic of colonization resistance, though it does not examine commensal bile acid metabolism directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001754
+    },
+    "sonnet": null
+  },
+  "pmid-42755036": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It concerns C. difficile infection management in pediatric IBD via a clinical practice survey, with no bearing on gut microbiota colonization resistance, bile acids, or mechanistic work, though it shares the CDI clinical context.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002329
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "A clinical practice survey of CDI diagnosis and treatment in pediatric IBD, with no microbiota, bile acid, or colonization resistance mechanism content; only the disease overlaps.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004558
+    }
+  },
+  "pmid-42967930": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns c-di-GMP riboswitch control of sporulation in C. difficile, sharing only the organism with the student's focus on commensal bile acid metabolism and colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020140000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42783209": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A general probiotic safety and effectiveness review with no abstract may or may not cover C. difficile colonization resistance or gut commensal mechanisms, so a full read is warranted.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001482
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A general review of probiotic safety and effectiveness with no abstract; it may cover probiotics for C. difficile infection but this cannot be confirmed from the record.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002904
+    }
+  },
+  "pmid-42925522": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on FMT for IBD that compares its mechanisms and success with recurrent C. difficile infection, touching on the student's topic only indirectly rather than on colonization resistance or bile acid mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020920000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review focuses on FMT in IBD but contrasts it with the successful recurrent CDI model and its mechanisms, so it may offer some background on colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004044
+    }
+  },
+  "pmid-28613708": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "This C. difficile infection review covers antibiotic-driven gut dysbiosis as the key risk factor, which bears directly on the student's colonization resistance topic, though it is largely epidemiological and clinical in scope.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022960000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT06836427": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "An early-phase trial of an unspecified biological for C. difficile infection could be a microbiota-based therapy relevant to colonization resistance, but the record gives no mechanism or details to confirm that.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001689
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "An early-phase clinical trial of a biological intervention (CMTS0929, likely a microbiota-based product) for C. difficile infection, which plausibly connects to colonization resistance, though the intervention details are not given.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003428
+    }
+  },
+  "pmid-42683728": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The record is a metagenome-scale metabolic modeling paper on microbiome complementarity for microbiota transplantation, which may bear on colonization resistance methods, but the abstract is missing and the link to C. difficile or bile acids is unclear.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001602
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Metagenome-scale metabolic modeling for microbiota transplantation may bear on nutrient competition and colonization resistance (a common FMT use case is CDI), but with no abstract the link to C. difficile is unconfirmed.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003174
+    }
+  },
+  "pmid-42921018": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers gut microbiota-mediated secondary bile acid conversion and immune signaling, which overlaps the student's bile acid interest, but does not mention C. difficile or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001889
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Review of microbiota conversion of primary to secondary bile acids and dysbiosis, the core mechanism behind C. difficile colonization resistance, though it does not focus on C. difficile specifically.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003788
+    }
+  },
+  "pmid-42839976": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers microbiome-epigenome crosstalk in cancer and mentions secondary bile acids only as metabolites modulating host epigenetics, not colonization resistance against C. difficile.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001888
+    },
+    "sonnet": null
+  },
+  "pmid-42721035": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review covers C. difficile pathogenesis, nutrient utilization, and antibiotic-driven selection, which plausibly bears on colonization resistance and the student's infection-focused work, though it lacks a focus on commensal protection or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018690000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42754484": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers gut microbiota-mediated infection susceptibility and microbial competition in infants, which shares mechanisms with colonization resistance, but does not address C. difficile, bile acids, or antibiotic-induced dysbiosis specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001855
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review links gut microbiota, microbial competition and metabolism to enteric infection susceptibility, which overlaps with colonization resistance, but it focuses on infant micronutrients and never mentions C. difficile or bile acids.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00364
+    }
+  },
+  "pmid-42826873": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota in systemic sclerosis autoimmunity and fibrosis, sharing only the general gut microbiota theme with the student's C. difficile colonization resistance work, with no bile acid, C. difficile, or infection link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001988
+    },
+    "sonnet": null
+  },
+  "pmid-42871751": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The record is a qualitative analysis of patient testimonials about C. difficile infection, sharing the disease topic but not the microbiome, bile acid, or colonization-resistance mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015460000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper is a language-model-assisted thematic analysis of patient testimonials about CDI, which shares only the disease name with a mouse study of microbiota, bile acids and colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003062
+    }
+  },
+  "pmid-43014288": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record concerns Clostridioides difficile toxin effects on early-life gut development, which overlaps the student's C. difficile and gut microbiota work, though it is a brief commentary without mention of colonization resistance or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001605
+    },
+    "sonnet": null
+  },
+  "pmid-42790155": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns confirmed disability improvement in multiple sclerosis and physiotherapy, sharing only the acronym CDI with the student's C. difficile microbiology topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019910000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43078440": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This is an epidemiological survey of C. difficile PCR ribotypes across sources, which touches the C. difficile topic but not colonization resistance, commensal protection, bile acids, or the student's mechanistic focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001695
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "It is C. difficile epidemiology (ribotype diversity across human, animal and environmental isolates) with no gut microbiota or colonization resistance content, though it may give useful strain context.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00328
+    }
+  },
+  "pmid-42809217": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns antibiotic duration in critically ill sepsis patients; it mentions C. difficile colitis only in passing as a risk of prolonged therapy, with no link to commensal protection, bile acids, or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002269
+    },
+    "sonnet": null
+  },
+  "pmid-42678171": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a commentary on spore-forming Clostridia in wastewater reuse, which shares C. difficile-related organisms and microbial risk themes but not the colonization resistance or gut bile acid focus, and has no abstract.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015769999999999998
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A commentary on spore-forming Clostridia in wastewater reuse has no abstract and may touch on C. difficile spores or transmission, but it is unlikely to address gut colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003044
+    }
+  },
+  "pmid-42681373": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about a dithiol-reactive arsenical PET probe for imaging cell death, sharing only the acronym CDI (cell death indicator) with the student's C. difficile infection topic, with no overlap in microbiology, bile acids, or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001853
+    },
+    "sonnet": null
+  },
+  "pmid-42691190": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a Science commentary titled 'Not such a benign colonizer' with no abstract, so its subject cannot be confirmed as C. difficile colonization resistance, though the title could plausibly refer to a gut commensal or pathogen study.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015680000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Title and source give no clear link to C. difficile or gut microbiota, and there is no abstract, so it could be a commentary on a relevant colonizer study and deserves a full read.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002916
+    }
+  },
+  "pmid-43002359": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers C. difficile infection epidemiology and One Health reservoirs, but not commensal microbiota colonization resistance, bile acids, or mechanistic gut ecology the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001825
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers C. difficile epidemiology and reservoirs (humans, animals, soil) and antimicrobial stewardship rather than gut microbiota colonization resistance, but it offers useful CDI background.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0037
+    }
+  },
+  "pmid-42786805": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical C. difficile infection phenotype paper with no abstract; it shares the disease but not clearly the microbiota colonization resistance or bile acid mechanisms of the topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001509
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical study of C. difficile infection phenotype (dysmotility, mortality) without an abstract; it concerns the same pathogen and disease but not colonization resistance, microbiota, or bile acids.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003088
+    }
+  },
+  "pmid-42939494": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record covers gut microbiota in Alzheimer's disease, sharing only the general gut microbiota theme with the student's C. difficile colonization resistance and bile acid focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001989
+    },
+    "sonnet": null
+  },
+  "pmid-42777108": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The commentary concerns clinical interpretation of C. difficile testing in IBD patients rather than commensal colonization resistance or bile acid mechanisms, but it touches the same pathogen and disease context, and there is no abstract to confirm the scope.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001608
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on C. difficile testing and therapy in IBD is clinical, not about commensal colonization resistance, though it shares the pathogen and may touch on CDI diagnosis; no abstract limits judgment.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003106
+    }
+  },
+  "pmid-42732860": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical study of amoxicillin prophylaxis for erysipelas that only mentions C. difficile as a safety outcome, with no link to commensal colonization resistance, bile acids, or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002189
+    },
+    "sonnet": null
+  },
+  "pmid-42801214": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review concerns gut microbiota in hepatocellular carcinoma, sharing only general gut microbiome and secondary bile acid themes without addressing C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022260000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42921032": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers gut microbiota and secondary bile acids but in osteoporosis rather than C. difficile colonization resistance; shared microbial-metabolite mechanism makes a full read worthwhile.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021370000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Review of gut microbiota-immune-bone axis in osteoporosis shares only general terms (gut microbiota, secondary bile acids) and does not address C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004234
+    }
+  },
+  "pmid-42826533": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This is a German C. difficile molecular epidemiology and surveillance study about ribotypes and resistance, not about commensal microbiota-mediated colonization resistance, bile acids, or mouse models, but it shares the pathogen and could be a loose contextual reference.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002312
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical molecular epidemiology and antimicrobial susceptibility surveillance of C. difficile ribotypes in Germany, with no gut microbiota, colonization resistance, or bile acid content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004444
+    }
+  },
+  "pmid-42943476": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The editorial is a general introduction to gut microbiota in animals with no visible mention of C. difficile, bile acids, or colonization resistance, so it is only loosely connected to the topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015680000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A general editorial for a special issue on dietary and animal gut microbiota, with no stated link to C. difficile, colonization resistance, or bile acid metabolism.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003066
+    }
+  },
+  "pmid-42936305": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A general review of gut microbiota-derived metabolites including secondary bile acids, focused on metabolic disease rather than C. difficile colonization resistance, so it is only loosely connected to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022380000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers gut microbiota metabolites including secondary bile acids and bacteriocins, which relate mechanistically to colonization resistance, but its focus is metabolic disorders and it never mentions C. difficile.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004516
+    }
+  },
+  "pmid-42966534": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fluorescent tagging of C. difficile spores on hospital surfaces for environmental cleaning education, which shares only the pathogen name with the student's work on gut commensal colonization resistance and bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000168
+    },
+    "sonnet": null
+  },
+  "pmid-42744534": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns pediatric pituitary MRI and endocrine diagnostics; its CDI abbreviation means central diabetes insipidus, not C. difficile infection, so there is no shared science with gut microbiota or colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002324
+    },
+    "sonnet": null
+  },
+  "pmid-42725673": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota in allergic asthma from a plant polysaccharide, sharing only the general gut microbiota theme with C. difficile colonization resistance and bile acid research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015360000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42755161": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers antibiotic-induced dysbiosis and microbial metabolite restoration, which overlaps the student's topic of post-antibiotic colonization resistance, but it does not mention C. difficile or bile acid mechanisms specifically.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019590000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Review of antibiotic-induced dysbiosis and nutritional restoration of microbial metabolites bears on the colonization resistance context, though C. difficile is not explicitly mentioned.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003728
+    }
+  },
+  "pmid-42783785": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers gut microbiota and secondary bile acids, a shared mechanism, but in kidney injury rather than C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020070000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A review of gut microbiota metabolites in acute kidney injury; it mentions secondary bile acids but has no link to C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004024
+    }
+  },
+  "pmid-42916982": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper concerns pollutant-induced obesity and Bifidobacterium vertical transmission, sharing only the broad gut microbiota theme with the student's C. difficile colonization resistance and bile acid work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002031
+    },
+    "sonnet": null
+  },
+  "pmid-42773683": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "The OMM12 gnotobiotic model is a standardized consortium system explicitly used to study colonization resistance and pathogen virulence, which could serve a student's C. difficile gnotobiotic mouse work, though the review does not name C. difficile or bile acids directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001961
+    },
+    "sonnet": null
+  },
+  "pmid-43016615": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical CDI study in tuberculosis patients shares the infection but not the microbiota, bile acid, or colonization-resistance mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022480000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical CDI risk-factor study in TB patients (antibiotic and PPI exposure, microbiota disruption) is about the same disease but has no microbiota, bile acid, or colonization resistance data.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004646
+    }
+  },
+  "pmid-42765583": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Pediatric AML antibiotic prophylaxis study touches on antibiotic exposure and C. difficile incidence but does not address commensal microbiota, colonization resistance, or bile acid mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022720000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical cohort of antibiotic prophylaxis in pediatric AML with CDI as a secondary outcome; it touches antibiotic-associated CDI risk but has no microbiota, bile acid, or mechanistic data.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004614
+    }
+  },
+  "pmid-42813343": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers gut microbiota-driven reduction of secondary bile acids in mice and 16S/LC-MS methods, but focuses on cirrhosis and hepatic encephalopathy rather than C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022040000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Mouse study of microbiota-secondary bile acid interplay with 16S and LC-MS/MS methods overlaps with the student's methods and bile acid theme, but it concerns cirrhosis and behavior, not C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004478
+    }
+  },
+  "pmid-42938762": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is a clinical epidemiology and mortality study of hospitalized CDI patients in Romania, sharing only the disease name with the student's mouse colonization-resistance and gut microbiota work, with no bile acid, microbiota, or animal-model content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002384
+    },
+    "sonnet": null
+  },
+  "pmid-42749855": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns C. difficile in the infant gut, which overlaps the topic's C. difficile and gut microbiota focus, but with no abstract the mechanism (colonization resistance, bile acids, or antibiotic dysbiosis) cannot be confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016230000000000001
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Concerns C. difficile interaction with the gut microbiota (infant gut), closely tied to colonization and the microbiome context of the student's topic, though no abstract is available.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002906
+    }
+  },
+  "pmid-42855044": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns zc3h6 deficiency causing dysbiosis and IBD-like symptoms in zebrafish, sharing only general gut microbiota terms with the student's C. difficile colonization resistance and bile acid focus, with no abstract to suggest a closer link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016669999999999999
+    },
+    "sonnet": null
+  },
+  "pmid-42687710": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Studies antibiotic pretreatment effects on microbiota-dependent colonization resistance in mice, which shares the antibiotic-dysbiosis and mouse-model framework but concerns Salmonella rather than C. difficile and bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021710000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Mouse study of how different antibiotic pretreatments disrupt microbiota-mediated colonization resistance to an enteric pathogen (Salmonella), using germ-free mice, microbiota transfer and luminal metabolite analysis, which closely parallels the C. difficile colonization resistance model.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004532
+    }
+  },
+  "pmid-42689363": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review touches on catechins inhibiting C. difficile and gut microbiota modulation, which loosely overlaps the student's colonization resistance topic, but it focuses on cancer prevention and dietary catechins rather than bile acids or colonization resistance mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000205
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on dietary catechins shaping gut microbiota only briefly mentions inhibition of C. difficile, so it is tangential to colonization resistance but may offer a diet-based angle.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00383
+    }
+  },
+  "pmid-42922714": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Gnotobiotic mouse study on gut commensal persistence and colonization resistance, but focused on bifidobacteria and raffinose rather than C. difficile or bile acids.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001798
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Gnotobiotic mouse work on dietary fiber and commensal persistence, with colonization resistance only mentioned as an associated benefit and no C. difficile or bile acid focus.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003616
+    }
+  },
+  "pmid-43027332": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers gut microbiota, secondary bile acids and antibiotic-induced dysbiosis but in the context of chemotherapy resistance rather than C. difficile colonization resistance.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000197
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers gut microbiota effects on cancer chemotherapy resistance; it shares terms like secondary bile acids and dysbiosis but not C. difficile colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00392
+    }
+  },
+  "ppr-PPR1370300": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies C. difficile colonization after cefoperazone antibiotic dysbiosis in mice, directly matching the student's colonization-resistance model, though the focus is CFTR dysfunction rather than bile acids or commensal competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001967
+    },
+    "sonnet": null
+  },
+  "pmid-42713342": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Case report on antibiotic-induced shifts in gut microbial fermentation (auto-brewery syndrome), which touches antibiotic-driven dysbiosis but not C. difficile colonization resistance or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Case report of antibiotic-induced gut dysbiosis enabling microbial overgrowth (ABS) shares the antibiotic-disruption theme but not C. difficile, bile acids, or colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003734
+    }
+  },
+  "pmid-42694492": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers gut dysbiosis, secondary bile acids and intestinal barrier injury in critical illness, but not colonization resistance against C. difficile, which is the student's focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023920000000000001
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1364312": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Studies C. difficile colonization risk factors and toxin genes (tcdA/tcdB) in hospitalized elderly, which overlaps the student's colonization topic, though it lacks the microbiota-protection, bile acid, or mouse-model focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002541
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1361668": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is an ecological epidemiology trend analysis of CDI hospitalization rates, sepsis and oral cancer, with no link to gut microbiota, colonization resistance, bile acids or mouse studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025370000000000004
+    },
+    "sonnet": null
+  },
+  "pmid-42817775": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record covers antibiotic-associated C. difficile infection epidemiology, which relates to the student's antibiotic-induced dysbiosis context, but it is population-level stewardship research without mechanistic focus on commensal protection, bile acids, or nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001794
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Epidemiological study of antibiotic-associated CDI risk; it does not address microbiota mechanisms, but it offers clinical context on which antibiotics drive the dysbiosis the student models.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003358
+    }
+  },
+  "pmid-42746112": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of antibiotic-induced dysbiosis in pediatric ICU patients touches on C. difficile infection risk and antibiotic-driven microbiota disruption, but focuses on clinical management in children rather than mouse colonization resistance or bile acid mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023960000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Review of antibiotic-induced gut dysbiosis in critically ill children that covers increased C. difficile infection risk and anti-anaerobic antibiotic effects, which bears on colonization resistance, though it is clinical and not mechanistic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004692
+    }
+  },
+  "ppr-PPR1379025": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns ketogenic diet, migraine and gut-brain signaling via Akkermansia and Ligilactobacillus, with no link to C. difficile colonization resistance, bile acid metabolism, or the student's anaerobic culture methods beyond generic 16S sequencing.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002498
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1374570": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical study of distal-limb nutritive stimulation before ileostomy closure; it mentions C. difficile only as an outcome exclusion and does not address commensal microbiota, colonization resistance, bile acids, or mouse models.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002291
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1374491": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This clinical case report on hepatic portal venous gas after stem cell transplantation shares only the gut-microbiota-translocation theme with the student's C. difficile colonization-resistance research and has no bearing on bile acids, C. difficile, or murine commensal protection.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022860000000000003
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1368180": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a clinical pharmacoepidemiology study of CDI risk with acid suppressants, which shares the C. difficile infection topic but not the microbiota, bile acid, or colonization-resistance mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021730000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical cohort on acid-suppressant drugs and CDI risk; acid suppression alters gut microbiota and colonization resistance, but the study has no microbiome or mechanistic data, so it is only loosely related to the student's mouse work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004386
+    }
+  },
+  "ppr-PPR1376040": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This MASLD cohort study shares only general gut microbiota terms with the student's C. difficile colonization resistance and bile acid work, with no link to C. difficile or bile acid metabolism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023970000000000003
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.07.757339": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Engineered probiotic protecting germ-free and dysbiotic-microbiota mice against C. difficile infection shares the colonization-resistance and antibiotic-dysbiosis context of the student's topic, though it does not address bile acids or commensal nutrient competition directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000219
+    },
+    "sonnet": null
+  },
+  "pmid-43025334": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "The OMM12 defined community was originally built to study colonization resistance and offers a gnotobiotic mouse platform with metabolomics that could support the student's C. difficile and microbiota work, though the abstract does not mention C. difficile directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43081006": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record examines gut microbiota dysbiosis after antibiotics in C. difficile-positive versus negative diarrhea using 16S sequencing, closely matching the student's colonization-resistance and 16S-based research focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002395
+    },
+    "sonnet": null
+  },
+  "pmid-43037257": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers microbiota-based therapy for C. difficile infection, which overlaps with the student's topic of commensal protection against C. difficile, though it focuses on pediatric FMT rather than mechanisms like bile acids or colonization resistance in mice.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002118
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1376323": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This is an oral toxin-directed C. difficile vaccine study in mice, which touches the topic's C. difficile infection and mouse model context but not gut commensal colonization resistance, bile acids, or nutrient competition.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002246
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This is an oral TcdB vaccine in a C. difficile mouse model, so it shares the organism, toxin and host system, but it concerns immunization and toxin neutralization rather than microbiota-mediated colonization resistance.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004512
+    }
+  },
+  "ppr-PPR1369491": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Gut microbiome drug-perturbation study shares ex vivo microbial community and metabolite themes but does not address C. difficile colonization resistance or bile acids directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020070000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Studies drug-induced gut microbiota disruption and metabolite changes (SCFAs, indole), which loosely relates to dysbiosis-driven colonization resistance, but it does not address C. difficile, bile acids, or infection.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004224
+    }
+  },
+  "ppr-PPR1316404": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical RCT of FMT for recurrent C. difficile measuring quality of life, which is related to the topic's C. difficile and microbiota context but not to the mechanistic colonization resistance, bile acid, or nutrient competition focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023410000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Human FMT trial for recurrent CDI reporting quality-of-life outcomes, with no microbiota, bile acid or colonization resistance mechanisms, so it only bears on the topic's clinical context.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004572
+    }
+  }
+}

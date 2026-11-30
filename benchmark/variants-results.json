@@ -1,0 +1,1043 @@
+{
+  "window": {
+    "from": "2026-08-31",
+    "to": "2026-11-28"
+  },
+  "k": 40,
+  "embeddings": false,
+  "labellingCostUsd": 0.0749,
+  "stopped": null,
+  "results": [
+    {
+      "profile": "hemoglobin",
+      "discipline": "Biochemistry / biophysics",
+      "specificity": "moderate",
+      "strategy": {
+        "origin": "ai",
+        "angles": 9
+      },
+      "ranking": "lexical",
+      "labelled": 284,
+      "relevantPooled": 28,
+      "reference": {
+        "size": 60,
+        "relevant": 5,
+        "foundByOld": 0,
+        "foundByNew": 0,
+        "missedByNew": [
+          "Controlling Hemoglobin F Expression in Sickle Cell Disease and β-thalassemia",
+          "Clinical base editing for β-hemoglobinopathies across different genetic backgrounds",
+          "Core physical principles of allostery",
+          "Severe diabetic ketoacidosis unmasking a low-oxygen-affinity haemoglobin variant in an infant: a case report",
+          "Marked Inter-Unit Variability and Early Depletion of 2,3-Diphosphoglycerate During Red Blood Cell Storage"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Gentamicin Targeting Human Hemoglobin Induces Methemoglobin Formation and Decreases Oxygen Affinity: A Molecular Mechanism of Hematologic Toxicity",
+        "Thrombosis in individuals with high oxygen affinity hemoglobin-associated erythrocytosis: A systematic review and analysis of a national cohort",
+        "Severe diabetic ketoacidosis unmasking a low-oxygen-affinity haemoglobin variant in an infant: a case report",
+        "An Unusual Presentation of Erythrocytosis Resulting in the Identification of a Novel Unstable Hemoglobin Variant: Hb Koskullskulle HBB: C.311T > C (p.Phe104Ser)",
+        "Marked Inter-Unit Variability and Early Depletion of 2,3-Diphosphoglycerate During Red Blood Cell Storage",
+        "Stochastic dynamics of oxygen-hemoglobin binding: insight through facilitated exploration of an agent-based model",
+        "Phase 3, randomised, placebo-controlled trial of voxelotor for the resolution of leg ulcers in sickle cell disease: RESOLVE",
+        "Precision Medicine in Sickle Cell Disease: From Molecular Pathways to Curative Strategies",
+        "Efficacy and safety of mitapivat in patients with sickle cell disease (RISE UP): a phase 3, double-blind, global, randomised, placebo-controlled trial",
+        "Trends and Outcomes of Voxelotor Treatment in Pediatric Patients With Sickle Cell Disease: A Retrospective Study",
+        "Crystal structure of pigeon (Columba livia) methemoglobin: Adoption of multiple quaternary states in its flight",
+        "In silico postscreening study of antisickling agents to treat sickle cell disease",
+        "Metabolic dysregulation linked to sickling tendency in sickle cell anemia independent of HbF",
+        "Comprehensive Biophysical and Biochemical Characterization of Multi-Arm Maleimide-Poly(ethylene glycol) Conjugated Bovine and Human Hemoglobin as Potential Red Blood Cell Substitutes",
+        "Controlling Hemoglobin F Expression in Sickle Cell Disease and β-thalassemia",
+        "Core physical principles of allostery",
+        "Clinical base editing for β-hemoglobinopathies across different genetic backgrounds",
+        "Engineering a hemoglobin variant with enhanced stability and oxygen affinity using a protein language model",
+        "LNP-mediated BCL11A Editing Corrects Sickling Phenotypes and Preserves HSPC Fitness Compared to Electroporation"
+      ],
+      "old": {
+        "retrieved": 400,
+        "passedFilter": 291,
+        "retrievalRecall": 0,
+        "candidateRecall": 0,
+        "precisionAtK": 0,
+        "relevantInTopK": 0,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.13526087634753212,
+        "anglesCovered": 0,
+        "costPerRelevant": null,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 6126,
+        "latencyMs": 5490,
+        "sources": {
+          "pubmed": {
+            "records": 200,
+            "complete": false
+          },
+          "trials": {
+            "records": 100,
+            "complete": false
+          },
+          "europepmc": {
+            "records": 100,
+            "complete": false
+          }
+        }
+      },
+      "new": {
+        "retrieved": 42,
+        "passedFilter": 41,
+        "retrievalRecall": 0.32142857142857145,
+        "candidateRecall": 0.32142857142857145,
+        "precisionAtK": 0.23076923076923078,
+        "relevantInTopK": 9,
+        "highlyRelevantInTopK": 2,
+        "ndcgAtK": 0.4883536809341442,
+        "anglesCovered": 4,
+        "costPerRelevant": 0.10222222222222221,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 77,
+        "latencyMs": 45001,
+        "sources": {
+          "pubmed": "failed",
+          "trials": {
+            "records": 31,
+            "complete": false
+          },
+          "europepmc": {
+            "records": 11,
+            "complete": false
+          }
+        },
+        "pubmedRead": 0,
+        "saturatedAngles": 0
+      },
+      "variants": {
+        "base-repeat": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "date"
+          },
+          "retrieved": 100,
+          "passedFilter": 94,
+          "retrievalRecall": 0.8928571428571429,
+          "candidateRecall": 0.7142857142857143,
+          "precisionAtK": 0.5128205128205128,
+          "relevantInTopK": 20,
+          "highlyRelevantInTopK": 3,
+          "ndcgAtK": 0.6708917796173217,
+          "anglesCovered": 6,
+          "costPerRelevant": 0.046,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 143,
+          "latencyMs": 15674,
+          "sources": {
+            "pubmed": {
+              "records": 55,
+              "complete": false
+            },
+            "trials": {
+              "records": 31,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 14,
+              "complete": false
+            }
+          },
+          "pubmedRead": 55,
+          "saturatedAngles": 0,
+          "missedRelevant": 3,
+          "referenceRelevantFound": 2
+        },
+        "wide": {
+          "settings": {
+            "perAngle": 100,
+            "exploratoryLimit": 40,
+            "max": 600,
+            "sort": "date"
+          },
+          "retrieved": 102,
+          "passedFilter": 96,
+          "retrievalRecall": 0.8928571428571429,
+          "candidateRecall": 0.6785714285714286,
+          "precisionAtK": 0.48717948717948717,
+          "relevantInTopK": 19,
+          "highlyRelevantInTopK": 3,
+          "ndcgAtK": 0.6342078242147406,
+          "anglesCovered": 6,
+          "costPerRelevant": 0.04842105263157894,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 155,
+          "latencyMs": 19618,
+          "sources": {
+            "pubmed": {
+              "records": 57,
+              "complete": true
+            },
+            "trials": {
+              "records": 31,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 14,
+              "complete": true
+            }
+          },
+          "pubmedRead": 57,
+          "saturatedAngles": 0,
+          "missedRelevant": 3,
+          "referenceRelevantFound": 2
+        },
+        "relevance": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "relevance"
+          },
+          "retrieved": 101,
+          "passedFilter": 95,
+          "retrievalRecall": 0.8928571428571429,
+          "candidateRecall": 0.6785714285714286,
+          "precisionAtK": 0.48717948717948717,
+          "relevantInTopK": 19,
+          "highlyRelevantInTopK": 3,
+          "ndcgAtK": 0.6342078242147406,
+          "anglesCovered": 6,
+          "costPerRelevant": 0.04842105263157894,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 153,
+          "latencyMs": 31862,
+          "sources": {
+            "pubmed": {
+              "records": 57,
+              "complete": true
+            },
+            "trials": {
+              "records": 31,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 13,
+              "complete": false
+            }
+          },
+          "pubmedRead": 57,
+          "saturatedAngles": 0,
+          "missedRelevant": 3,
+          "referenceRelevantFound": 2
+        }
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "cdiff",
+      "discipline": "Microbiology",
+      "specificity": "moderate",
+      "strategy": {
+        "origin": "ai",
+        "angles": 9
+      },
+      "ranking": "lexical",
+      "labelled": 278,
+      "relevantPooled": 43,
+      "reference": {
+        "size": 60,
+        "relevant": 9,
+        "foundByOld": 0,
+        "foundByNew": 5,
+        "missedByNew": [
+          "From colonization to infection: Genomic evolution of Clostridioides difficile pathogenesis",
+          "The OMM(12) mice: a decade of dissecting host-microbiome interactions",
+          "Clostridioides difficile rewires the infant gut",
+          "Antibiotic pretreatment with ampicillin or streptomycin differentially shapes Salmonella infection kinetics and associated intestinal inflammation in mice"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Natural history of Clostridioides difficile infection in cystic fibrosis knockout mice",
+        "From colonization to infection: Genomic evolution of Clostridioides difficile pathogenesis",
+        "Clostridioides difficile rewires the infant gut",
+        "The OMM(12) mice: a decade of dissecting host-microbiome interactions",
+        "Antibiotic pretreatment with ampicillin or streptomycin differentially shapes Salmonella infection kinetics and associated intestinal inflammation in mice"
+      ],
+      "old": {
+        "retrieved": 395,
+        "passedFilter": 314,
+        "retrievalRecall": 0.06976744186046512,
+        "candidateRecall": 0.06976744186046512,
+        "precisionAtK": 0.08823529411764706,
+        "relevantInTopK": 3,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.18377199850035206,
+        "anglesCovered": 2,
+        "costPerRelevant": 0.30666666666666664,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 5563,
+        "latencyMs": 6621,
+        "sources": {
+          "pubmed": {
+            "records": 200,
+            "complete": false
+          },
+          "trials": {
+            "records": 100,
+            "complete": false
+          },
+          "europepmc": {
+            "records": 100,
+            "complete": false
+          }
+        }
+      },
+      "new": {
+        "retrieved": 153,
+        "passedFilter": 130,
+        "retrievalRecall": 0.8837209302325582,
+        "candidateRecall": 0.5813953488372093,
+        "precisionAtK": 0.6410256410256411,
+        "relevantInTopK": 25,
+        "highlyRelevantInTopK": 9,
+        "ndcgAtK": 0.6957974675749601,
+        "anglesCovered": 8,
+        "costPerRelevant": 0.0368,
+        "estimatedUnlabelledRelevant": 8,
+        "scanned": 263,
+        "latencyMs": 29555,
+        "sources": {
+          "pubmed": {
+            "records": 110,
+            "complete": false
+          },
+          "trials": {
+            "records": 32,
+            "complete": false
+          },
+          "europepmc": {
+            "records": 21,
+            "complete": false
+          }
+        },
+        "pubmedRead": 110,
+        "saturatedAngles": 2
+      },
+      "variants": {
+        "base-repeat": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "date"
+          },
+          "retrieved": 124,
+          "passedFilter": 103,
+          "retrievalRecall": 0.7209302325581395,
+          "candidateRecall": 0.5348837209302325,
+          "precisionAtK": 0.6052631578947368,
+          "relevantInTopK": 23,
+          "highlyRelevantInTopK": 7,
+          "ndcgAtK": 0.6387340651632081,
+          "anglesCovered": 6,
+          "costPerRelevant": 0.039999999999999994,
+          "estimatedUnlabelledRelevant": 6,
+          "scanned": 202,
+          "latencyMs": 45033,
+          "sources": {
+            "pubmed": {
+              "records": 89,
+              "complete": false
+            },
+            "trials": {
+              "records": 32,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 6,
+              "complete": false
+            }
+          },
+          "pubmedRead": 89,
+          "saturatedAngles": 2,
+          "missedRelevant": 12,
+          "referenceRelevantFound": 4
+        },
+        "wide": {
+          "settings": {
+            "perAngle": 100,
+            "exploratoryLimit": 40,
+            "max": 600,
+            "sort": "date"
+          },
+          "retrieved": 33,
+          "passedFilter": 31,
+          "retrievalRecall": 0.18604651162790697,
+          "candidateRecall": 0.18604651162790697,
+          "precisionAtK": 0.34782608695652173,
+          "relevantInTopK": 8,
+          "highlyRelevantInTopK": 1,
+          "ndcgAtK": 0.2850789871577391,
+          "anglesCovered": 4,
+          "costPerRelevant": 0.089125,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 51,
+          "latencyMs": 45032,
+          "sources": {
+            "pubmed": "failed",
+            "trials": {
+              "records": 32,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 1,
+              "complete": false
+            }
+          },
+          "pubmedRead": 0,
+          "saturatedAngles": 0,
+          "missedRelevant": 35,
+          "referenceRelevantFound": 0
+        },
+        "relevance": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "relevance"
+          },
+          "retrieved": 145,
+          "passedFilter": 128,
+          "retrievalRecall": 0.813953488372093,
+          "candidateRecall": 0.5116279069767442,
+          "precisionAtK": 0.6285714285714286,
+          "relevantInTopK": 22,
+          "highlyRelevantInTopK": 8,
+          "ndcgAtK": 0.6346887689175071,
+          "anglesCovered": 8,
+          "costPerRelevant": 0.04181818181818182,
+          "estimatedUnlabelledRelevant": 9,
+          "scanned": 240,
+          "latencyMs": 25032,
+          "sources": {
+            "pubmed": {
+              "records": 102,
+              "complete": false
+            },
+            "trials": {
+              "records": 32,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 20,
+              "complete": false
+            }
+          },
+          "pubmedRead": 102,
+          "saturatedAngles": 2,
+          "missedRelevant": 8,
+          "referenceRelevantFound": 5
+        }
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "spectinomycin",
+      "discipline": "Experimental evolution",
+      "specificity": "niche",
+      "strategy": {
+        "origin": "ai",
+        "angles": 8
+      },
+      "ranking": "lexical",
+      "labelled": 193,
+      "relevantPooled": 6,
+      "reference": {
+        "size": 60,
+        "relevant": 1,
+        "foundByOld": 1,
+        "foundByNew": 0,
+        "missedByNew": [
+          "The Molecular Basis of Fitness Costs and Compensatory Evolution in Antimicrobial Resistance"
+        ]
+      },
+      "missedRelevantByNew": [
+        "The Molecular Basis of Fitness Costs and Compensatory Evolution in Antimicrobial Resistance"
+      ],
+      "old": {
+        "retrieved": 112,
+        "passedFilter": 93,
+        "retrievalRecall": 0.3333333333333333,
+        "candidateRecall": 0.3333333333333333,
+        "precisionAtK": 0.05128205128205128,
+        "relevantInTopK": 2,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.34277243431892135,
+        "anglesCovered": 1,
+        "costPerRelevant": 0.45999999999999996,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 112,
+        "latencyMs": 15015,
+        "sources": {
+          "pubmed": {
+            "records": 112,
+            "complete": true
+          },
+          "trials": {
+            "records": 0,
+            "complete": true
+          },
+          "europepmc": "failed"
+        }
+      },
+      "new": {
+        "retrieved": 95,
+        "passedFilter": 87,
+        "retrievalRecall": 0.8333333333333334,
+        "candidateRecall": 0.6666666666666666,
+        "precisionAtK": 0.10256410256410256,
+        "relevantInTopK": 4,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.6386170246437834,
+        "anglesCovered": 3,
+        "costPerRelevant": 0.22999999999999998,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 373,
+        "latencyMs": 44905,
+        "sources": {
+          "pubmed": {
+            "records": 76,
+            "complete": false
+          },
+          "trials": {
+            "records": 15,
+            "complete": false
+          },
+          "europepmc": {
+            "records": 5,
+            "complete": false
+          }
+        },
+        "pubmedRead": 76,
+        "saturatedAngles": 1
+      },
+      "variants": {
+        "base-repeat": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "date"
+          },
+          "retrieved": 136,
+          "passedFilter": 128,
+          "retrievalRecall": 0.8333333333333334,
+          "candidateRecall": 0.6666666666666666,
+          "precisionAtK": 0.10810810810810811,
+          "relevantInTopK": 4,
+          "highlyRelevantInTopK": 0,
+          "ndcgAtK": 0.6579448387884533,
+          "anglesCovered": 3,
+          "costPerRelevant": 0.22999999999999998,
+          "estimatedUnlabelledRelevant": 1,
+          "scanned": 430,
+          "latencyMs": 33978,
+          "sources": {
+            "pubmed": {
+              "records": 76,
+              "complete": false
+            },
+            "trials": {
+              "records": 15,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 48,
+              "complete": false
+            }
+          },
+          "pubmedRead": 76,
+          "saturatedAngles": 1,
+          "missedRelevant": 1,
+          "referenceRelevantFound": 0
+        },
+        "wide": {
+          "settings": {
+            "perAngle": 100,
+            "exploratoryLimit": 40,
+            "max": 600,
+            "sort": "date"
+          },
+          "retrieved": 156,
+          "passedFilter": 147,
+          "retrievalRecall": 0.8333333333333334,
+          "candidateRecall": 0.6666666666666666,
+          "precisionAtK": 0.11764705882352941,
+          "relevantInTopK": 4,
+          "highlyRelevantInTopK": 0,
+          "ndcgAtK": 0.6045417420236238,
+          "anglesCovered": 3,
+          "costPerRelevant": 0.22999999999999998,
+          "estimatedUnlabelledRelevant": 2,
+          "scanned": 377,
+          "latencyMs": 30071,
+          "sources": {
+            "pubmed": {
+              "records": 136,
+              "complete": false
+            },
+            "trials": {
+              "records": 15,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 6,
+              "complete": false
+            }
+          },
+          "pubmedRead": 136,
+          "saturatedAngles": 1,
+          "missedRelevant": 1,
+          "referenceRelevantFound": 0
+        },
+        "relevance": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "relevance"
+          },
+          "retrieved": 93,
+          "passedFilter": 84,
+          "retrievalRecall": 0.6666666666666666,
+          "candidateRecall": 0.5,
+          "precisionAtK": 0.10344827586206896,
+          "relevantInTopK": 3,
+          "highlyRelevantInTopK": 0,
+          "ndcgAtK": 0.43468043773963183,
+          "anglesCovered": 3,
+          "costPerRelevant": 0.30666666666666664,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 375,
+          "latencyMs": 24988,
+          "sources": {
+            "pubmed": {
+              "records": 74,
+              "complete": false
+            },
+            "trials": {
+              "records": 15,
+              "complete": false
+            },
+            "europepmc": {
+              "records": 6,
+              "complete": false
+            }
+          },
+          "pubmedRead": 74,
+          "saturatedAngles": 1,
+          "missedRelevant": 2,
+          "referenceRelevantFound": 0
+        }
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "ripples",
+      "discipline": "Systems neuroscience",
+      "specificity": "moderate",
+      "strategy": {
+        "origin": "ai",
+        "angles": 8
+      },
+      "ranking": "lexical",
+      "labelled": 187,
+      "relevantPooled": 39,
+      "reference": {
+        "size": 0,
+        "relevant": 0,
+        "foundByOld": 0,
+        "foundByNew": 0,
+        "missedByNew": []
+      },
+      "missedRelevantByNew": [
+        "Chemogenetic hyperpolarization in the entorhinal cortex during sleep facilitates delta oscillations and memory consolidation",
+        "Sleep and Memory: Consolidation, Updating, and State-Dependent Control",
+        "Awake sharp-wave ripples coincide with rhythmic cortical synchronization",
+        "Generalized hippocampal replay exhibits memory recall-like dynamics",
+        "Neurofeedback reveals cognitive states supporting waking human hippocampal ripples",
+        "Hippocampal replay repairs the cognitive map for flexible planning",
+        "Dual-mode dynamics in hippocampal populations enable rapid and precise spatial coding"
+      ],
+      "old": {
+        "retrieved": 234,
+        "passedFilter": 175,
+        "retrievalRecall": 0.6153846153846154,
+        "candidateRecall": 0.2564102564102564,
+        "precisionAtK": 0.25,
+        "relevantInTopK": 10,
+        "highlyRelevantInTopK": 1,
+        "ndcgAtK": 0.448400083834432,
+        "anglesCovered": 4,
+        "costPerRelevant": 0.092,
+        "estimatedUnlabelledRelevant": 15,
+        "scanned": 246,
+        "latencyMs": 15014,
+        "sources": {
+          "pubmed": {
+            "records": 200,
+            "complete": false
+          },
+          "trials": {
+            "records": 34,
+            "complete": true
+          },
+          "europepmc": "failed"
+        }
+      },
+      "new": {
+        "retrieved": 69,
+        "passedFilter": 64,
+        "retrievalRecall": 0.8205128205128205,
+        "candidateRecall": 0.6153846153846154,
+        "precisionAtK": 0.7272727272727273,
+        "relevantInTopK": 24,
+        "highlyRelevantInTopK": 4,
+        "ndcgAtK": 0.5867801904508593,
+        "anglesCovered": 7,
+        "costPerRelevant": 0.03833333333333333,
+        "estimatedUnlabelledRelevant": 2,
+        "scanned": 111,
+        "latencyMs": 19935,
+        "sources": {
+          "pubmed": {
+            "records": 41,
+            "complete": false
+          },
+          "trials": {
+            "records": 12,
+            "complete": true
+          },
+          "europepmc": {
+            "records": 23,
+            "complete": false
+          }
+        },
+        "pubmedRead": 41,
+        "saturatedAngles": 1
+      },
+      "variants": {
+        "base-repeat": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "date"
+          },
+          "retrieved": 77,
+          "passedFilter": 69,
+          "retrievalRecall": 0.9230769230769231,
+          "candidateRecall": 0.6923076923076923,
+          "precisionAtK": 0.75,
+          "relevantInTopK": 27,
+          "highlyRelevantInTopK": 5,
+          "ndcgAtK": 0.6703217145105028,
+          "anglesCovered": 7,
+          "costPerRelevant": 0.03407407407407407,
+          "estimatedUnlabelledRelevant": 2,
+          "scanned": 126,
+          "latencyMs": 15031,
+          "sources": {
+            "pubmed": {
+              "records": 42,
+              "complete": false
+            },
+            "trials": {
+              "records": 12,
+              "complete": true
+            },
+            "europepmc": {
+              "records": 33,
+              "complete": false
+            }
+          },
+          "pubmedRead": 42,
+          "saturatedAngles": 1,
+          "missedRelevant": 3,
+          "referenceRelevantFound": 0
+        },
+        "wide": {
+          "settings": {
+            "perAngle": 100,
+            "exploratoryLimit": 40,
+            "max": 600,
+            "sort": "date"
+          },
+          "retrieved": 68,
+          "passedFilter": 62,
+          "retrievalRecall": 0.7948717948717948,
+          "candidateRecall": 0.5897435897435898,
+          "precisionAtK": 0.6764705882352942,
+          "relevantInTopK": 23,
+          "highlyRelevantInTopK": 4,
+          "ndcgAtK": 0.58245397283229,
+          "anglesCovered": 7,
+          "costPerRelevant": 0.039999999999999994,
+          "estimatedUnlabelledRelevant": 2,
+          "scanned": 106,
+          "latencyMs": 119642,
+          "sources": {
+            "pubmed": {
+              "records": 40,
+              "complete": false
+            },
+            "trials": {
+              "records": 12,
+              "complete": true
+            },
+            "europepmc": {
+              "records": 23,
+              "complete": false
+            }
+          },
+          "pubmedRead": 40,
+          "saturatedAngles": 0,
+          "missedRelevant": 8,
+          "referenceRelevantFound": 0
+        },
+        "relevance": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "relevance"
+          },
+          "retrieved": 0,
+          "passedFilter": 0,
+          "retrievalRecall": 0,
+          "candidateRecall": 0,
+          "precisionAtK": 0,
+          "relevantInTopK": 0,
+          "highlyRelevantInTopK": 0,
+          "ndcgAtK": 0,
+          "anglesCovered": 0,
+          "costPerRelevant": null,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 0,
+          "latencyMs": 10018,
+          "sources": {
+            "pubmed": "failed",
+            "trials": "failed",
+            "europepmc": "failed"
+          },
+          "pubmedRead": 0,
+          "saturatedAngles": 0,
+          "missedRelevant": 39,
+          "referenceRelevantFound": 0
+        }
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 0,
+        "passing": 0,
+        "relevant": []
+      }
+    },
+    {
+      "profile": "coral",
+      "discipline": "Marine ecology",
+      "specificity": "broad",
+      "strategy": {
+        "origin": "ai",
+        "angles": 9
+      },
+      "ranking": "lexical",
+      "allSourcesHealthy": true,
+      "labelled": 178,
+      "relevantPooled": 53,
+      "reference": {
+        "size": 60,
+        "relevant": 14,
+        "foundByOld": 14,
+        "foundByNew": 8,
+        "missedByNew": [
+          "Cell-cycle dynamics in cnidarian-dinoflagellate symbioses",
+          "Rapid coral bleaching recovery via symbiont transfer from healthy corals",
+          "Stepwise evolution of composite phenotypes underlies the emergence of photo-endosymbiosis",
+          "Signals of rapid genetic change in reef coral over time and following mass mortality",
+          "High-throughput phenotyping reveals nutrient availability alters thermal performance in two Symbiodiniaceae species",
+          "Temporal Transcriptomic Responses of Turbinaria peltata to Repeated Marine Heatwaves and Recovery Cycles"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Stepwise evolution of composite phenotypes underlies the emergence of photo-endosymbiosis",
+        "Temporal Transcriptomic Responses of Turbinaria peltata to Repeated Marine Heatwaves and Recovery Cycles",
+        "High-throughput phenotyping reveals nutrient availability alters thermal performance in two Symbiodiniaceae species",
+        "Diel thermal variability does little to mitigate bleaching in two endangered coral holobionts",
+        "Opposing host–symbiont transcriptional responses associated with menthol-induced destabilization of coral symbiosis",
+        "Cell-cycle dynamics in cnidarian-dinoflagellate symbioses",
+        "Rapid coral bleaching recovery via symbiont transfer from healthy corals",
+        "Signals of rapid genetic change in reef coral over time and following mass mortality"
+      ],
+      "old": {
+        "retrieved": 277,
+        "passedFilter": 246,
+        "retrievalRecall": 0.9433962264150944,
+        "candidateRecall": 0.5094339622641509,
+        "precisionAtK": 0.675,
+        "relevantInTopK": 27,
+        "highlyRelevantInTopK": 11,
+        "ndcgAtK": 0.6949363157711632,
+        "anglesCovered": 8,
+        "costPerRelevant": 0.03407407407407407,
+        "estimatedUnlabelledRelevant": 20,
+        "scanned": 283,
+        "latencyMs": 2644,
+        "sources": {
+          "pubmed": {
+            "records": 178,
+            "complete": true
+          },
+          "trials": {
+            "records": 1,
+            "complete": true
+          },
+          "europepmc": {
+            "records": 100,
+            "complete": false
+          }
+        }
+      },
+      "new": {
+        "retrieved": 67,
+        "passedFilter": 65,
+        "retrievalRecall": 0.8490566037735849,
+        "candidateRecall": 0.5283018867924528,
+        "precisionAtK": 0.7,
+        "relevantInTopK": 28,
+        "highlyRelevantInTopK": 16,
+        "ndcgAtK": 0.7973309687235435,
+        "anglesCovered": 8,
+        "costPerRelevant": 0.032857142857142856,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 88,
+        "latencyMs": 30923,
+        "sources": {
+          "pubmed": {
+            "records": 38,
+            "complete": false
+          },
+          "trials": {
+            "records": 1,
+            "complete": true
+          },
+          "europepmc": {
+            "records": 28,
+            "complete": false
+          }
+        },
+        "pubmedRead": 38,
+        "saturatedAngles": 0
+      },
+      "variants": {
+        "base-repeat": {
+          "settings": {
+            "perAngle": 40,
+            "exploratoryLimit": 25,
+            "max": 300,
+            "sort": "date"
+          },
+          "retrieved": 74,
+          "passedFilter": 71,
+          "retrievalRecall": 0.9056603773584906,
+          "candidateRecall": 0.5471698113207547,
+          "precisionAtK": 0.725,
+          "relevantInTopK": 29,
+          "highlyRelevantInTopK": 18,
+          "ndcgAtK": 0.8356410683217006,
+          "anglesCovered": 8,
+          "costPerRelevant": 0.03172413793103448,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 118,
+          "latencyMs": 29470,
+          "sources": {
+            "pubmed": {
+              "records": 41,
+              "complete": true
+            },
+            "trials": {
+              "records": 1,
+              "complete": true
+            },
+            "europepmc": {
+              "records": 32,
+              "complete": false
+            }
+          },
+          "pubmedRead": 41,
+          "saturatedAngles": 0,
+          "missedRelevant": 5,
+          "referenceRelevantFound": 9
+        },
+        "wide": {
+          "settings": {
+            "perAngle": 100,
+            "exploratoryLimit": 40,
+            "max": 600,
+            "sort": "date"
+          },
+          "retrieved": 66,
+          "passedFilter": 64,
+          "retrievalRecall": 0.8113207547169812,
+          "candidateRecall": 0.5094339622641509,
+          "precisionAtK": 0.675,
+          "relevantInTopK": 27,
+          "highlyRelevantInTopK": 17,
+          "ndcgAtK": 0.8183047855237984,
+          "anglesCovered": 8,
+          "costPerRelevant": 0.03407407407407407,
+          "estimatedUnlabelledRelevant": 0,
+          "scanned": 100,
+          "latencyMs": 44911,
+          "sources": {
+            "pubmed": {
+              "records": 41,
+              "complete": true
+            },
+            "trials": {
+              "records": 1,
+              "complete": true
+            },
+            "europepmc": {
+              "records": 24,
+              "complete": false
+            }
+          },
+          "pubmedRead": 41,
+          "saturatedAngles": 0,
+          "missedRelevant": 10,
+          "referenceRelevantFound": 9
+        }
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 26,
+        "passing": 0,
+        "relevant": []
+      }
+    }
+  ]
+}

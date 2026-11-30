@@ -1,5 +1,5 @@
 {
-  "costUsd": 4.1948,
+  "costUsd": 1.3099,
   "stopped": null,
   "note": "Costs calculated from reported token usage at list rates.",
   "results": [
@@ -10,29 +10,30 @@
         "escalation": "claude-sonnet-5-5"
       },
       "haiku": {
-        "records": 231,
-        "passRate": 0.472,
+        "records": 257,
+        "passRate": 0.471,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.0519
+        "costUsd": 0.0581
       },
-      "sonnet": {
-        "records": 231,
-        "passRate": 0.394,
-        "recallGrade3": 1,
-        "recallGrade2plus": 1,
-        "missedGrade3": 0,
-        "costUsd": 1.0163
-      },
+      "sonnet": null,
       "policy": {
-        "records": 231,
-        "passRate": 0.385,
+        "records": 257,
+        "passRate": 0.393,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.3251,
-        "escalationRate": 0.281
+        "costUsd": 0.3408,
+        "escalationRate": 0.261
+      },
+      "escalationEffect": {
+        "escalated": 67,
+        "ruledOut": 20,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.2827,
+        "avoidedAssessmentsUsd": 0.4
       },
       "missedByPolicy": [],
       "complete": true
@@ -44,29 +45,30 @@
         "escalation": "claude-sonnet-5-5"
       },
       "haiku": {
-        "records": 223,
-        "passRate": 0.592,
+        "records": 238,
+        "passRate": 0.609,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.0479
+        "costUsd": 0.0513
       },
-      "sonnet": {
-        "records": 223,
-        "passRate": 0.57,
-        "recallGrade3": 1,
-        "recallGrade2plus": 1,
-        "missedGrade3": 0,
-        "costUsd": 0.9428
-      },
+      "sonnet": null,
       "policy": {
-        "records": 223,
-        "passRate": 0.529,
+        "records": 238,
+        "passRate": 0.542,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.3789,
-        "escalationRate": 0.354
+        "costUsd": 0.4051,
+        "escalationRate": 0.353
+      },
+      "escalationEffect": {
+        "escalated": 84,
+        "ruledOut": 16,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.3538,
+        "avoidedAssessmentsUsd": 0.32
       },
       "missedByPolicy": [],
       "complete": true
@@ -79,30 +81,37 @@
       },
       "haiku": {
         "records": 185,
-        "passRate": 0.157,
+        "passRate": 0.146,
         "recallGrade3": null,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
         "costUsd": 0.0391
       },
-      "sonnet": {
-        "records": 185,
-        "passRate": 0.195,
-        "recallGrade3": null,
-        "recallGrade2plus": 1,
-        "missedGrade3": 0,
-        "costUsd": 0.7762
-      },
+      "sonnet": null,
       "policy": {
         "records": 185,
-        "passRate": 0.119,
+        "passRate": 0.114,
         "recallGrade3": null,
-        "recallGrade2plus": 1,
+        "recallGrade2plus": 0.833,
         "missedGrade3": 0,
-        "costUsd": 0.1439,
-        "escalationRate": 0.146
+        "costUsd": 0.1379,
+        "escalationRate": 0.141
       },
-      "missedByPolicy": [],
+      "escalationEffect": {
+        "escalated": 26,
+        "ruledOut": 6,
+        "ruledOutRelevant": 1,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.0988,
+        "avoidedAssessmentsUsd": 0.12
+      },
+      "missedByPolicy": [
+        {
+          "grade": 2,
+          "title": "Intra-DNA k-mer conservation patterns encode evolutionary selection of variants",
+          "haiku": "The record has only a title about intra-DNA k-mer conservation with no abstract, so it cannot be confirmed to relate to antibiotic resistance evolution or V. natriegens, though it mentions evolutionary selection of variants."
+        }
+      ],
       "complete": true
     },
     {
@@ -112,29 +121,30 @@
         "escalation": "claude-sonnet-5-5"
       },
       "haiku": {
-        "records": 168,
-        "passRate": 0.577,
+        "records": 170,
+        "passRate": 0.582,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.0337
+        "costUsd": 0.034
       },
-      "sonnet": {
-        "records": 168,
-        "passRate": 0.679,
-        "recallGrade3": 1,
-        "recallGrade2plus": 1,
-        "missedGrade3": 0,
-        "costUsd": 0.6642
-      },
+      "sonnet": null,
       "policy": {
-        "records": 168,
-        "passRate": 0.548,
+        "records": 170,
+        "passRate": 0.553,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.2591,
-        "escalationRate": 0.339
+        "costUsd": 0.2675,
+        "escalationRate": 0.347
+      },
+      "escalationEffect": {
+        "escalated": 59,
+        "ruledOut": 5,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.2336,
+        "avoidedAssessmentsUsd": 0.1
       },
       "missedByPolicy": [],
       "complete": true
@@ -146,29 +156,30 @@
         "escalation": "claude-sonnet-5-5"
       },
       "haiku": {
-        "records": 153,
-        "passRate": 0.582,
+        "records": 167,
+        "passRate": 0.563,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.0298
+        "costUsd": 0.0325
       },
-      "sonnet": {
-        "records": 153,
-        "passRate": 0.667,
-        "recallGrade3": 1,
-        "recallGrade2plus": 1,
-        "missedGrade3": 0,
-        "costUsd": 0.5929
-      },
+      "sonnet": null,
       "policy": {
-        "records": 153,
-        "passRate": 0.549,
+        "records": 167,
+        "passRate": 0.539,
         "recallGrade3": 1,
         "recallGrade2plus": 1,
         "missedGrade3": 0,
-        "costUsd": 0.1441,
-        "escalationRate": 0.196
+        "costUsd": 0.1586,
+        "escalationRate": 0.198
+      },
+      "escalationEffect": {
+        "escalated": 33,
+        "ruledOut": 4,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.1261,
+        "avoidedAssessmentsUsd": 0.08
       },
       "missedByPolicy": [],
       "complete": true

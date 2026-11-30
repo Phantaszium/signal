@@ -39,7 +39,7 @@ export async function collectBatch(batchId: string, topicIds: string[]): Promise
   for await (const entry of await anthropic().messages.batches.results(batchId)) {
     // Keyed by custom_id: batch results arrive in any order.
     if (entry.result.type === "succeeded") {
-      results.set(entry.custom_id, parseEvaluation(entry.result.message, topicIds));
+      results.set(entry.custom_id, parseEvaluation(entry.result.message, topicIds, { batch: true }));
     } else {
       results.set(entry.custom_id, { ok: false, reason: `batch ${entry.result.type}` });
     }

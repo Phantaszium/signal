@@ -10,10 +10,32 @@
 
 export type PublicationType = "journal" | "preprint" | "trial" | "regulatory";
 
-export type PublicationOrigin = "pubmed" | "biorxiv" | "medrxiv" | "clinicaltrials" | "europepmc";
+export type PublicationOrigin =
+  | "pubmed"
+  | "biorxiv"
+  | "medrxiv"
+  | "clinicaltrials"
+  | "europepmc"
+  | "zenodo"
+  | "fda"
+  | "ema";
 
-/** The sources a topic can be monitored on. Same keys as PublicationOrigin. */
-export type SourceKey = PublicationOrigin;
+/**
+ * The sources a topic can be monitored on. Mostly the same keys as
+ * PublicationOrigin; "regulatory" covers the FDA and EMA feeds together.
+ */
+export type SourceKey =
+  | "pubmed"
+  | "biorxiv"
+  | "medrxiv"
+  | "clinicaltrials"
+  | "europepmc"
+  | "zenodo"
+  | "regulatory";
+
+export type { DevelopmentKind } from "@/lib/discovery/kinds";
+import type { DevelopmentKind } from "@/lib/discovery/kinds";
+import type { SearchStrategy } from "@/lib/discovery/angles";
 
 export type Tier = "HIGH" | "NOTABLE" | "CONTEXT";
 
@@ -37,6 +59,12 @@ export interface Publication {
   origin: PublicationOrigin;
   url?: string;
   doi?: string;
+  /** Finer-grained kind from source metadata (review, trial results, dataset...). */
+  kind?: DevelopmentKind;
+  /** When the record first became public, if the source says (ISO date). */
+  firstAvailableAt?: string;
+  /** Last meaningful update, e.g. a trial status change or posted results (ISO date). */
+  updatedAt?: string;
 
   // --- Structured detail for the item detail page, written by the AI assessment ---
   keyFindings?: string[];
@@ -143,6 +171,8 @@ export interface MonitoringTopic {
   backfilledAt: string | null;
   lastCheckedAt: string | null;
   createdAt: string;
+  /** Cached search angles; rebuilt when the profile changes. Absent before migration 0005. */
+  strategy?: SearchStrategy | null;
 }
 
 /**
@@ -227,7 +257,25 @@ export interface AiAssessment {
   nextSteps?: string[];
   /** Study guides generated on demand, per explanation level. */
   guides?: Partial<Record<ExplanationLevel, PaperGuide>>;
+  // --- Added with hybrid discovery; absent on earlier assessments. ---
+  /** What kind of relevance this is. Superficial keyword overlap is never recommended. */
+  relevanceKind?: RelevanceKind;
+  /** Relevance broken down, each 0-100. `relevance.score` is the overall judgement. */
+  facets?: { question: number; mechanism: number; methods: number; usefulness: number };
+  /** Whether the record reports something genuinely new, rather than restating known work. */
+  newFinding?: { isNew: boolean; reason: string };
+  /** Tokens the assessment used, as reported by the API; priced in lib/monitoring/cost.ts. */
+  usage?: { input: number; output: number; cacheRead: number; cacheWrite: number; batch?: boolean };
 }
+
+export type RelevanceKind =
+  | "direct"
+  | "mechanistic"
+  | "methodological"
+  | "translational"
+  | "adjacent"
+  | "superficial"
+  | "unrelated";
 
 /** A publication with its stored assessment, as loaded for one user. */
 export interface EvaluatedItem {
@@ -237,6 +285,11 @@ export interface EvaluatedItem {
   topicId: string | null;
   /** When PaperPuffin assessed it, which is when it became known to the user. */
   evaluatedAt: string;
+  /**
+   * How it was found: "initial" in a topic's first look-back (existing
+   * literature), "monitoring" in later checks. Null on earlier rows.
+   */
+  discovery?: "initial" | "monitoring" | null;
 }
 
 // ------------------------------------------------------- student profile

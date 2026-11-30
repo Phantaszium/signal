@@ -5,6 +5,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { env } from "@/lib/env";
 import { assessmentSchema } from "@/lib/ai/schema";
 import { SYSTEM_PROMPT, itemBlock, topicLabel, topicsBlock } from "@/lib/ai/prompt";
+import { usageOf } from "@/lib/monitoring/cost";
 import type { AiAssessment, MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
 
 let client: Anthropic | null = null;
@@ -54,8 +55,10 @@ export function parseEvaluation(
     stop_reason: string | null;
     model: string;
     content: { type: string; text?: string }[];
+    usage?: Parameters<typeof usageOf>[0];
   },
   topicIds: string[],
+  opts: { batch?: boolean } = {},
 ): EvaluationOutcome {
   if (message.stop_reason === "refusal") return { ok: false, reason: "declined by model" };
   if (message.stop_reason === "max_tokens") return { ok: false, reason: "response truncated" };
@@ -72,6 +75,10 @@ export function parseEvaluation(
   if (!parsed.success) return { ok: false, reason: "response did not match schema" };
 
   const { topic, ...a } = parsed.data;
+  // Keep the overall score consistent with the kind of relevance: keyword
+  // overlap alone never clears a threshold, and "adjacent" is background.
+  const cap = a.relevanceKind === "superficial" || a.relevanceKind === "unrelated" ? 39 : a.relevanceKind === "adjacent" ? 59 : 100;
+  a.relevance = { ...a.relevance, score: Math.min(a.relevance.score, cap) };
   const dim = (d: { score: number; reason: string }) => ({
     score: clampScore(d.score),
     reason: d.reason,
@@ -86,11 +93,18 @@ export function parseEvaluation(
       topicId: topicIndex >= 0 ? topicIds[topicIndex] : undefined,
       significance: { level: a.significance.level, reason: a.significance.reason },
       relevance: dim(a.relevance),
+      facets: {
+        question: clampScore(a.facets.question),
+        mechanism: clampScore(a.facets.mechanism),
+        methods: clampScore(a.facets.methods),
+        usefulness: clampScore(a.facets.usefulness),
+      },
       novelty: dim(a.novelty),
       evidence: dim(a.evidence),
       strategic: dim(a.strategic),
       model: message.model,
       evaluatedAt: new Date().toISOString(),
+      usage: usageOf(message.usage, opts.batch),
     },
   };
 }

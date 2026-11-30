@@ -16,11 +16,14 @@ import "server-only";
  */
 
 import type { Publication, PublicationOrigin } from "@/lib/types";
+import { europePmcQuery, type SearchAngle } from "@/lib/discovery/angles";
 import {
   collapseWhitespace,
   fetchWithDeadline,
   logSourceFailure,
+  runAngles,
   teaser,
+  type AngleSourceResult,
   type QueryTerms,
   type SourceResult,
 } from "./http";
@@ -90,6 +93,7 @@ export function mapEpmcPreprint(r: EpmcRecord): Publication | null {
     source: publisher || "Preprint",
     publishedAt: r.firstPublicationDate ?? new Date().toISOString().slice(0, 10),
     type: "preprint",
+    kind: "preprint",
     authors: (authors.length ? authors : (r.authorString ?? "").split(",").map((a) => a.trim()))
       .filter(Boolean)
       .slice(0, MAX_AUTHORS),
@@ -141,6 +145,30 @@ export async function fetchEuropePmcPreprints(
     logSourceFailure("europepmc", error);
     return null;
   }
+}
+
+/** Search preprints once per angle over the window, merged. */
+export async function searchEuropePmcAngles(
+  angles: SearchAngle[],
+  opts: { from: string; to: string; deadline: number; perAngle: number; exploratoryLimit: number },
+): Promise<AngleSourceResult | null> {
+  return runAngles("europepmc", angles, async (angle) => {
+    const params = new URLSearchParams({
+      query: europePmcQuery(angle, `SRC:PPR AND FIRST_PDATE:[${opts.from} TO ${opts.to}]`),
+      format: "json",
+      resultType: "core",
+      pageSize: String(angle.kind === "exploratory" ? opts.exploratoryLimit : opts.perAngle),
+      sort: "P_PDATE_D desc",
+    });
+    const res = await fetchWithDeadline(`${API}?${params}`, opts.deadline, 15_000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = (await res.json()) as EpmcResponse;
+    const records = json.resultList?.result ?? [];
+    return {
+      publications: records.map(mapEpmcPreprint).filter((p): p is Publication => p !== null),
+      count: json.hitCount ?? records.length,
+    };
+  });
 }
 
 // ------------------------------------------------------------ live search

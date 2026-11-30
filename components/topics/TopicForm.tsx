@@ -31,7 +31,7 @@ export const EMPTY_TOPIC: TopicDraft = {
     exclusions: [],
   },
   sensitivity: "balanced",
-  sources: ["pubmed", "biorxiv", "medrxiv", "europepmc"],
+  sources: ["pubmed", "biorxiv", "medrxiv", "europepmc", "zenodo"],
   active: true,
 };
 
@@ -41,6 +41,8 @@ const SOURCE_HINT: Record<SourceKey, string> = {
   biorxiv: "Biology preprints, read daily",
   medrxiv: "Clinical preprints, read daily",
   europepmc: "Other preprint servers (Research Square, SSRN, …), searched with your terms",
+  zenodo: "New datasets and research software on Zenodo",
+  regulatory: "FDA and EMA approvals, decisions and safety notices",
 };
 
 /**

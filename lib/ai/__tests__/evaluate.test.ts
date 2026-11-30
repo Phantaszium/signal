@@ -5,6 +5,9 @@ import { profile, pub, topic } from "@/test/fixtures";
 
 const valid = {
   topic: "T2",
+  relevanceKind: "direct",
+  facets: { question: 90, mechanism: 70, methods: 40, usefulness: 101 },
+  newFinding: { isNew: true, reason: "first report" },
   relevance: { score: 104.6, reason: "r" },
   significance: { level: "major", reason: "first-in-class" },
   novelty: { score: -3, reason: "n" },
@@ -52,6 +55,22 @@ describe("parseEvaluation", () => {
     expect(r.assessment.topicId).toBe("b");
     expect(r.assessment.significance).toEqual({ level: "major", reason: "first-in-class" });
     expect(r.assessment.nextSteps).toEqual(["Read the methods."]);
+  });
+
+  it("caps relevance by its kind, so keyword overlap never clears a threshold", () => {
+    const superficial = parseEvaluation(message(JSON.stringify({ ...valid, relevanceKind: "superficial", relevance: { score: 72, reason: "r" } })), ["a", "b"]);
+    expect(superficial.ok && superficial.assessment.relevance.score).toBe(39);
+    const adjacent = parseEvaluation(message(JSON.stringify({ ...valid, relevanceKind: "adjacent", relevance: { score: 72, reason: "r" } })), ["a", "b"]);
+    expect(adjacent.ok && adjacent.assessment.relevance.score).toBe(59);
+    const mechanistic = parseEvaluation(message(JSON.stringify({ ...valid, relevanceKind: "mechanistic", relevance: { score: 72, reason: "r" } })), ["a", "b"]);
+    expect(mechanistic.ok && mechanistic.assessment.relevance.score).toBe(72);
+  });
+
+  it("records token usage for cost accounting, halved for batches", () => {
+    const msg = { ...message(JSON.stringify(valid)), usage: { input_tokens: 1000, output_tokens: 500, cache_read_input_tokens: 2000, cache_creation_input_tokens: 0 } };
+    const r = parseEvaluation(msg, ["a", "b"], { batch: true });
+    expect(r.ok && r.assessment.usage).toEqual({ input: 1000, output: 500, cacheRead: 2000, cacheWrite: 0, batch: true });
+    expect(r.ok && r.assessment.facets?.usefulness).toBe(100);
   });
 
   it("leaves the topic unset when the label is not one of the request's topics", () => {

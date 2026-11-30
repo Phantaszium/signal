@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "profileHash": "926014d8616954de",
+  "angles": [
+    {
+      "id": "hemoglobin-oxygen-affinity",
+      "label": "Hemoglobin oxygen affinity",
+      "kind": "core",
+      "groups": [
+        [
+          "hemoglobin",
+          "haemoglobin"
+        ],
+        [
+          "oxygen affinity",
+          "oxygen dissociation curve",
+          "oxygen equilibrium curve",
+          "oxygen equilibrium curves",
+          "P50"
+        ]
+      ]
+    },
+    {
+      "id": "bohr-effect-and-co2",
+      "label": "Bohr effect and CO2",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "hemoglobin",
+          "haemoglobin"
+        ],
+        [
+          "Bohr effect",
+          "carbon dioxide",
+          "carbamino",
+          "pH dependence"
+        ]
+      ]
+    },
+    {
+      "id": "2-3-bpg-regulation",
+      "label": "2,3-BPG regulation",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "2,3-BPG",
+          "2,3-bisphosphoglycerate",
+          "2,3-DPG",
+          "2,3-diphosphoglycerate"
+        ],
+        [
+          "hemoglobin",
+          "haemoglobin",
+          "oxygen affinity"
+        ]
+      ]
+    },
+    {
+      "id": "allostery-and-cooperativity",
+      "label": "Allostery and cooperativity",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "hemoglobin",
+          "haemoglobin"
+        ],
+        [
+          "allosteric",
+          "allostery",
+          "cooperative binding",
+          "cooperativity",
+          "T-to-R transition",
+          "quaternary structure"
+        ]
+      ]
+    },
+    {
+      "id": "molecular-dynamics-simulations",
+      "label": "Molecular dynamics simulations",
+      "kind": "method",
+      "groups": [
+        [
+          "hemoglobin",
+          "haemoglobin"
+        ],
+        [
+          "molecular dynamics",
+          "computational model",
+          "simulation"
+        ]
+      ]
+    },
+    {
+      "id": "hemoglobin-variants-affinity",
+      "label": "Hemoglobin variants affinity",
+      "kind": "application",
+      "groups": [
+        [
+          "hemoglobin variant",
+          "hemoglobin variants",
+          "haemoglobin variant",
+          "HBB mutation",
+          "HBA1",
+          "high oxygen affinity"
+        ],
+        [
+          "oxygen affinity",
+          "oxygen transport",
+          "oxygen dissociation"
+        ]
+      ]
+    },
+    {
+      "id": "sickle-cell-therapeutics",
+      "label": "Sickle cell therapeutics",
+      "kind": "application",
+      "groups": [
+        [
+          "sickle cell disease",
+          "sickle cell anemia",
+          "HbS"
+        ],
+        [
+          "oxygen affinity",
+          "voxelotor",
+          "hemoglobin modifier",
+          "polymerization inhibitor"
+        ]
+      ]
+    },
+    {
+      "id": "temperature-effects",
+      "label": "Temperature effects",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "hemoglobin",
+          "haemoglobin"
+        ],
+        [
+          "temperature",
+          "hypothermia",
+          "hyperthermia"
+        ],
+        [
+          "oxygen affinity",
+          "oxygen binding"
+        ]
+      ]
+    },
+    {
+      "id": "hemoglobin-oxygen-transport",
+      "label": "Hemoglobin oxygen transport",
+      "kind": "exploratory",
+      "groups": [
+        [
+          "hemoglobin oxygenation",
+          "haemoglobin oxygenation",
+          "hemoglobin oxygen binding",
+          "thalassemia oxygen"
+        ]
+      ]
+    }
+  ],
+  "origin": "ai",
+  "model": "claude-opus-5-5",
+  "generatedAt": "2026-11-30T02:39:18.292Z"
+}

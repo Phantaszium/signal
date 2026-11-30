@@ -26,20 +26,27 @@ import {
   upsertPublications,
 } from "@/lib/db/evaluations";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
-import { listTopics, markTopicsChecked, topicsByUser } from "@/lib/db/topics";
+import { listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
 import { digestDue, digestWindow, selectDigestEntries } from "@/lib/digests/plan";
 import { emailConfigured, sendAlertEmail, sendDigestEmail } from "@/lib/email/digest";
+import { angleMatches, deriveStrategy, describeAngle, foldText, strategyIsCurrent } from "@/lib/discovery/angles";
+import { rankTopicRecords, runEmbeddings, topicEmbeddings, type StrategyWithEmbeddings } from "@/lib/discovery/rank";
+import { generateStrategy } from "@/lib/discovery/strategy";
+import { loadPool, POOL_MIN_SCORE, POOL_PER_TOPIC, savePool, type PooledEntry } from "@/lib/db/pool";
 import { fetchPreprints, type PreprintServer } from "@/lib/ingestion/biorxiv";
-import { fetchTrials } from "@/lib/ingestion/clinicaltrials";
-import { fetchEuropePmcPreprints } from "@/lib/ingestion/europepmc";
-import type { SourceResult } from "@/lib/ingestion/http";
-import { fetchPubMed } from "@/lib/ingestion/pubmed";
+import { searchTrialsAngles } from "@/lib/ingestion/clinicaltrials";
+import { searchEuropePmcAngles } from "@/lib/ingestion/europepmc";
+import type { AngleSourceResult, SourceResult } from "@/lib/ingestion/http";
+import { searchPubMedAngles } from "@/lib/ingestion/pubmed";
+import { fetchRegulatory } from "@/lib/ingestion/regulatory";
+import { searchZenodoAngles } from "@/lib/ingestion/zenodo";
+import { tfidfSimilarities, topicQueryText } from "@/lib/ranking/hybrid";
+import { costUsd } from "@/lib/monitoring/cost";
 import { diagnoseTopic } from "@/lib/monitoring/diagnosis";
 import { topicStatus } from "@/lib/monitoring/status";
-import { allocateCandidates, daysBefore, topicWindow, type Candidate } from "@/lib/monitoring/plan";
-import type { RunDiagnostics, RunMode, RunRecord, SourceCheck, TopicCheck } from "@/lib/monitoring/types";
-import { prefilterScore } from "@/lib/ranking/scoring";
+import { allocateCandidates, BACKFILL_DAYS, daysBefore, topicWindow, type Candidate } from "@/lib/monitoring/plan";
+import type { AngleCheck, RunDiagnostics, RunMode, RunRecord, SourceCheck, TopicCheck } from "@/lib/monitoring/types";
 import type { MonitoringTopic, Publication, SourceKey } from "@/lib/types";
 
 /**
@@ -67,7 +74,7 @@ import type { MonitoringTopic, Publication, SourceKey } from "@/lib/types";
 const SCHEDULED_CANDIDATES = Number(process.env.SIGNAL_NIGHTLY_CANDIDATES) || 25;
 /** Smaller, so a manual check finishes in a minute or two. */
 const MANUAL_CANDIDATES = Number(process.env.SIGNAL_ON_DEMAND_CANDIDATES) || 12;
-/** Extra assessments for each topic on its first, 30-day look-back. */
+/** Extra assessments for each topic on its first, 90-day look-back. */
 const BACKFILL_CANDIDATES = Number(process.env.SIGNAL_BACKFILL_CANDIDATES) || 15;
 /** Upper bound on one manual run, so it fits inside the function's time limit. */
 const MANUAL_MAX = 30;
@@ -95,21 +102,31 @@ function log(event: string, data: Record<string, unknown>): void {
 
 // ------------------------------------------------------------- retrieval
 
-type SharedFeeds = Partial<Record<PreprintServer, SourceResult | null>>;
+type SharedKey = PreprintServer | "regulatory";
+type SharedFeeds = Partial<Record<SharedKey, SourceResult | null>>;
 
-/** bioRxiv and medRxiv cannot be searched by topic: read them once per run and share them. */
+/**
+ * bioRxiv, medRxiv and the FDA/EMA feeds cannot be searched by topic: read
+ * them once per run and share them. The regulatory feeds are small, so they
+ * are read over the longest window any topic needs.
+ */
 async function fetchSharedFeeds(
   topicsList: MonitoringTopic[],
   window: { from: string; to: string },
   deadline: number,
 ): Promise<SharedFeeds> {
-  const servers = (["biorxiv", "medrxiv"] as const).filter((s) =>
-    topicsList.some((t) => t.sources.includes(s)),
-  );
-  const results = await Promise.all(
-    servers.map((s) => fetchPreprints(s, { ...window, deadline })),
-  );
-  return Object.fromEntries(servers.map((s, i) => [s, results[i]]));
+  const servers = (["biorxiv", "medrxiv"] as const).filter((s) => topicsList.some((t) => t.sources.includes(s)));
+  const wantsRegulatory = topicsList.some((t) => t.sources.includes("regulatory"));
+  const [preprints, regulatory] = await Promise.all([
+    Promise.all(servers.map((s) => fetchPreprints(s, { ...window, deadline }))),
+    wantsRegulatory
+      ? fetchRegulatory({ from: daysBefore(window.to, BACKFILL_DAYS), to: window.to, deadline })
+      : Promise.resolve(undefined),
+  ]);
+  return {
+    ...Object.fromEntries(servers.map((s, i) => [s, preprints[i]])),
+    ...(regulatory !== undefined ? { regulatory } : {}),
+  };
 }
 
 function sourceCheck(result: SourceResult | null, kept: number, shared = false): SourceCheck {
@@ -129,10 +146,61 @@ interface Gathered {
   checks: TopicCheck[];
 }
 
+/** Don't retry AI strategy generation more than daily after a failure. */
+const STRATEGY_RETRY_MS = DAY;
+/** Retrieval limits per angle: newest records first. */
+const LIMITS = {
+  backfill: { perAngle: 40, exploratory: 25, pubmedMax: 300, trials: 15, zenodo: 10 },
+  monitoring: { perAngle: 25, exploratory: 15, pubmedMax: 200, trials: 10, zenodo: 6 },
+} as const;
+/** Shared-feed records matching no angle that still get a semantic look, per topic. */
+const FEED_SEMANTIC_SHORTLIST = 40;
+
 /**
- * Retrieve and screen records for each of a user's topics, then pick this
- * run's candidates. Topics are searched one after another so a user with
- * several topics stays inside NCBI's request rate.
+ * The topic's search strategy: the cached one when it is current, otherwise
+ * a fresh one from AI (when there is time) or derived from its terms.
+ */
+async function ensureStrategy(
+  topic: MonitoringTopic,
+  context: string,
+  deadline: number,
+): Promise<{ strategy: StrategyWithEmbeddings; changed: boolean }> {
+  const cached = topic.strategy as StrategyWithEmbeddings | null | undefined;
+  if (
+    strategyIsCurrent(cached, topic.profile) &&
+    (cached.origin === "ai" || Date.now() - Date.parse(cached.generatedAt) < STRATEGY_RETRY_MS)
+  ) {
+    return { strategy: cached, changed: false };
+  }
+  const left = deadline - Date.now();
+  const strategy =
+    left > 40_000
+      ? await generateStrategy(topic.profile, { context, timeoutMs: Math.min(25_000, left - 15_000) })
+      : deriveStrategy(topic.profile);
+  return { strategy, changed: true };
+}
+
+interface Retrieved {
+  pub: Publication;
+  source: SourceKey;
+  angles: Set<string>;
+  /** From a shared feed: not searched with the topic's queries. */
+  feed: boolean;
+  carried?: PooledEntry;
+}
+
+const isoDate = (d: string) => d.slice(0, 10);
+
+/**
+ * Retrieve, rank and select a run's candidates for each of a user's topics:
+ *
+ *   search angles (cached; AI-written) → one search per angle per source
+ *   → shared feeds kept when they satisfy an angle or are close semantically
+ *   → merge, dedupe by id and DOI; add candidates carried from earlier runs
+ *   → hybrid ranking (embeddings + lexical; lexical only if embeddings fail)
+ *   → skip anything already assessed
+ *   → near-duplicate removal, angle-diverse ordering, exploratory reserve
+ *   → round-robin across topics up to the budget; leftovers carried forward
  */
 async function gather(
   account: Account,
@@ -140,106 +208,218 @@ async function gather(
   shared: SharedFeeds,
   opts: { cap: number; max: number; deadline: number; now: number },
 ): Promise<Gathered> {
-  const seen = await assessedKeys(account.id);
+  const [seen, pool] = await Promise.all([assessedKeys(account.id), loadPool(account.id)]);
   const checks: TopicCheck[] = [];
-  const perTopic = new Map<string, Candidate[]>();
+  const context = account.student?.projectDescription ?? "";
 
+  // ---- 1. strategies, then retrieval, topic by topic (NCBI rate limit)
+  const perTopicRecords: { topic: MonitoringTopic; strategy: StrategyWithEmbeddings; check: TopicCheck; records: Retrieved[]; changed: boolean }[] = [];
   for (const topic of activeTopics) {
-    const { profile, sensitivity } = topic;
+    const { strategy, changed } = await ensureStrategy(topic, context, opts.deadline);
     const window = topicWindow(topic, opts.now);
     const has = (s: SourceKey) => topic.sources.includes(s);
-    const fetchOpts = { from: window.from, to: window.to, deadline: opts.deadline };
+    const lim = window.backfill ? LIMITS.backfill : LIMITS.monitoring;
+    const base = { from: window.from, to: window.to, deadline: opts.deadline };
+    const angles = strategy.angles;
 
-    const [pubmed, trials, epmc] = await Promise.all([
-      has("pubmed") ? fetchPubMed(profile, { ...fetchOpts, limit: window.backfill ? 200 : 120 }) : undefined,
+    const [pubmed, trials, epmc, zenodo] = await Promise.all([
+      has("pubmed")
+        ? searchPubMedAngles(angles, { ...base, perAngle: lim.perAngle, exploratoryLimit: lim.exploratory, max: lim.pubmedMax })
+        : undefined,
       has("clinicaltrials")
-        ? fetchTrials(profile, { ...fetchOpts, limit: window.backfill ? 100 : 50 })
+        ? searchTrialsAngles(angles, { ...base, perAngle: lim.trials, exploratoryLimit: lim.trials })
         : undefined,
       has("europepmc") || has("biorxiv") || has("medrxiv")
-        ? fetchEuropePmcPreprints(profile, {
-            ...fetchOpts,
+        ? searchEuropePmcAngles(angles, {
+            ...base,
             from: window.backfill ? window.from : daysBefore(window.from, EPMC_LAG_DAYS),
+            perAngle: lim.perAngle,
+            exploratoryLimit: lim.exploratory,
           })
         : undefined,
+      has("zenodo") ? searchZenodoAngles(angles, { ...base, perAngle: lim.zenodo }) : undefined,
     ]);
 
+    const sources: TopicCheck["sources"] = {};
+    const angleChecks: AngleCheck[] = angles.map((a) => ({
+      id: a.id,
+      label: a.label,
+      kind: a.kind,
+      query: describeAngle(a),
+      sources: {},
+      matched: 0,
+      queued: 0,
+    }));
+    const records: Retrieved[] = [];
+    const byKey = new Map<string, Retrieved>();
+    let duplicates = 0;
+    const add = (source: SourceKey, pub: Publication, angleIds: string[], feed: boolean) => {
+      const doi = pub.doi?.toLowerCase();
+      const existing = byKey.get(pub.id) ?? (doi ? byKey.get(`doi:${doi}`) : undefined);
+      if (existing) {
+        duplicates += 1;
+        for (const a of angleIds) existing.angles.add(a);
+        return;
+      }
+      const r: Retrieved = { pub, source, angles: new Set(angleIds), feed };
+      records.push(r);
+      byKey.set(pub.id, r);
+      if (doi) byKey.set(`doi:${doi}`, r);
+    };
+    const addSearched = (source: SourceKey, result: AngleSourceResult | null | undefined, keep?: (p: Publication) => boolean) => {
+      if (result === undefined) return;
+      const kept = (result?.publications ?? []).filter((p) => !keep || keep(p));
+      sources[source] = sourceCheck(result, kept.length);
+      for (const [id, a] of Object.entries(result?.perAngle ?? {})) {
+        const ac = angleChecks.find((x) => x.id === id);
+        if (ac) ac.sources[source] = a;
+      }
+      for (const pub of kept) add(source, pub, result?.angleIds.get(pub.id) ?? [], false);
+    };
+    addSearched("pubmed", pubmed);
+    addSearched("clinicaltrials", trials);
     // Europe PMC returns preprints from every server; keep the ones this
     // topic monitors (bioRxiv/medRxiv results need those sources enabled).
-    const epmcKept = (epmc?.publications ?? []).filter((p) => has(p.origin));
+    addSearched("europepmc", epmc, (p) => has(p.origin as SourceKey));
+    addSearched("zenodo", zenodo);
+    for (const key of ["biorxiv", "medrxiv", "regulatory"] as const) {
+      if (!has(key)) continue;
+      const result = shared[key] ?? null;
+      const inWindow = (result?.publications ?? []).filter((p) => isoDate(p.publishedAt) >= window.from);
+      sources[key] = sourceCheck(result, inWindow.length, true);
+      for (const pub of inWindow) add(key, pub, [], true);
+    }
 
-    const sources: TopicCheck["sources"] = {};
-    const records: { pub: Publication; source: SourceKey }[] = [];
-    const add = (source: SourceKey, result: SourceResult | null | undefined, pubs?: Publication[], isShared = false) => {
-      if (result === undefined) return;
-      const list = pubs ?? result?.publications ?? [];
-      sources[source] = sourceCheck(result, list.length, isShared);
-      for (const pub of list) records.push({ pub, source });
-    };
-    add("pubmed", pubmed);
-    add("clinicaltrials", trials);
-    if (epmc !== undefined) add("europepmc", epmc, epmcKept);
-    for (const server of ["biorxiv", "medrxiv"] as const) {
-      if (has(server)) add(server, shared[server] ?? null, undefined, true);
+    const fetched = records.length + duplicates;
+    // Candidates carried from earlier runs, ranked again with today's records.
+    const carriedEntries = pool.filter((e) => e.topicId === topic.id && !byKey.has(e.publicationId));
+    const carriedPubs = await publicationsByIds(carriedEntries.map((e) => e.publicationId));
+    const entryById = new Map(carriedEntries.map((e) => [e.publicationId, e]));
+    for (const pub of carriedPubs) {
+      const entry = entryById.get(pub.id)!;
+      records.push({ pub, source: sourceOfOrigin(pub.origin), angles: new Set(entry.angle ? [entry.angle] : []), feed: false, carried: entry });
     }
 
     const check: TopicCheck = {
       topicId: topic.id,
-      name: profile.program,
+      name: topic.profile.program,
       window: { from: window.from, to: window.to },
       backfill: window.backfill,
       sources,
-      fetched: (["pubmed", "clinicaltrials", "europepmc"] as SourceKey[]).reduce(
-        (n, s) => n + (sources[s]?.fetched ?? 0),
-        0,
-      ),
+      fetched,
       matched: 0,
       excluded: 0,
       alreadyAssessed: 0,
       queued: 0,
       deferred: 0,
+      strategy: strategy.origin,
+      angles: angleChecks,
+      duplicates,
+      belowFloor: 0,
+      carriedIn: carriedPubs.length,
     };
+    perTopicRecords.push({ topic, strategy, check, records, changed });
+  }
 
+  // ---- 2. shortlist shared-feed records, then embed everything once
+  for (const t of perTopicRecords) {
+    const feed = t.records.filter((r) => r.feed);
+    if (!feed.length) continue;
+    for (const r of feed) {
+      const text = foldText(`${r.pub.title} ${r.pub.abstract}`);
+      for (const a of t.strategy.angles) if (angleMatches(text, a)) r.angles.add(a.id);
+    }
+    // Feed records that match no angle get a semantic look only if they are
+    // among the closest by vocabulary; the rest are dropped unranked.
+    const unmatched = feed.filter((r) => r.angles.size === 0);
+    const sims = tfidfSimilarities(
+      topicQueryText(t.topic.profile),
+      unmatched.map((r) => `${r.pub.title} ${r.pub.abstract}`),
+    );
+    const shortlist = new Set(
+      unmatched
+        .map((r, i) => ({ r, s: sims[i] }))
+        .filter((x) => x.s > 0.04)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, FEED_SEMANTIC_SHORTLIST)
+        .map((x) => x.r),
+    );
+    const dropped = unmatched.filter((r) => !shortlist.has(r));
+    t.check.belowFloor! += dropped.length;
+    t.records = t.records.filter((r) => !(r.feed && r.angles.size === 0 && !shortlist.has(r)));
+  }
+  const allPubs = [...new Map(perTopicRecords.flatMap((t) => t.records.map((r) => [r.pub.id, r.pub]))).values()];
+  const vectors = await runEmbeddings(allPubs, opts.deadline);
+
+  // ---- 3. rank per topic; keep what is new to this user
+  const perTopic = new Map<string, Candidate[]>();
+  for (const t of perTopicRecords) {
+    const { topic, strategy, check } = t;
+    const { embeddings, computed } = await topicEmbeddings(topic, strategy, opts.deadline);
+    if (t.changed || computed) {
+      await saveTopicStrategy(topic.id, embeddings ? { ...strategy, embeddings } : strategy).catch((e) =>
+        console.warn(`[paperpuffin:strategy] save failed for ${topic.id}`, e),
+      );
+    }
+    const ranked = rankTopicRecords(
+      { topic, strategy, embeddings, records: t.records.map((r) => ({ pub: r.pub, angles: [...r.angles] })) },
+      embeddings ? vectors : null,
+    );
+    check.ranking = embeddings && vectors?.size ? "embedding" : "lexical";
     const fresh: Candidate[] = [];
-    const counted = new Set<string>();
-    const dois = new Set<string>();
-    for (const { pub, source } of records) {
-      // The same record can arrive from two sources (a preprint from the
-      // bioRxiv feed and Europe PMC): count and consider it once.
-      const doi = pub.doi?.toLowerCase();
-      if (counted.has(pub.id) || (doi && dois.has(doi))) continue;
-      counted.add(pub.id);
-      if (doi) dois.add(doi);
-
-      const pf = prefilterScore(pub, profile, sensitivity);
-      if (pf.excludedBy) {
+    for (const r of t.records) {
+      const h = ranked.get(r.pub.id)!;
+      if (h.excludedBy) {
         check.excluded += 1;
         continue;
       }
-      if (!pf.passes) continue;
-      check.matched += 1;
-      sources[source]!.matched += 1;
-      const prior = seen.ids.get(pub.id) ?? (doi ? seen.dois.get(doi) : undefined);
+      if (!h.passes) {
+        check.belowFloor! += 1;
+        continue;
+      }
+      if (!r.carried) {
+        check.matched += 1;
+        if (check.sources[r.source]) check.sources[r.source]!.matched += 1;
+      }
+      for (const a of h.angles) {
+        const ac = check.angles!.find((x) => x.id === a);
+        if (ac) ac.matched += 1;
+      }
+      const doi = r.pub.doi?.toLowerCase();
+      const prior = seen.ids.get(r.pub.id) ?? (doi ? seen.dois.get(doi) : undefined);
       // A new topic's first look-back re-assesses records that were judged
       // only against other topics, before this one existed; otherwise it
       // would inherit their verdicts and could look falsely quiet.
       const reassess =
-        window.backfill &&
-        prior?.publicationId === pub.id &&
+        check.backfill &&
+        prior?.publicationId === r.pub.id &&
         prior.status === "done" &&
         prior.topicId !== topic.id &&
         Date.parse(prior.createdAt) < Date.parse(topic.createdAt);
       if (prior && !reassess) {
-        check.alreadyAssessed += 1;
+        if (!r.carried) check.alreadyAssessed += 1;
         continue;
       }
-      fresh.push({ publication: pub, prefilter: pf.score, topicId: topic.id, ...(reassess ? { reassess } : {}) });
+      fresh.push({
+        publication: r.pub,
+        prefilter: h.score,
+        topicId: topic.id,
+        angle: h.primaryAngle,
+        exploratory: h.exploratory,
+        carried: Boolean(r.carried),
+        firstSeenAt: r.carried?.firstSeenAt,
+        discovery: check.backfill && !r.carried ? "initial" : "monitoring",
+        profileHash: strategy.profileHash,
+        ...(reassess ? { reassess } : {}),
+      });
     }
     perTopic.set(topic.id, fresh);
     checks.push(check);
   }
 
+  // ---- 4. allocate the run's budget
   const backfills = checks.filter((c) => c.backfill).length;
-  const { chosen, deferred } = allocateCandidates(
+  const { chosen, deferred, leftover, duplicates } = allocateCandidates(
     perTopic,
     Math.min(opts.max, opts.cap + backfills * BACKFILL_CANDIDATES),
   );
@@ -248,8 +428,31 @@ async function gather(
     check.queued = mine.length;
     check.queuedIds = mine.map((c) => c.publication.id);
     check.deferred = deferred.get(check.topicId) ?? 0;
+    check.duplicates = (check.duplicates ?? 0) + (duplicates.get(check.topicId) ?? 0);
+    check.bestDeferredScore = Math.max(0, ...(leftover.get(check.topicId) ?? []).map((c) => c.prefilter));
+    for (const c of mine) {
+      const ac = check.angles?.find((a) => a.id === c.angle);
+      if (ac) ac.queued += 1;
+    }
+  }
+
+  // ---- 5. carry promising leftovers to the next run
+  const toPool = new Map(
+    [...leftover].map(([id, list]) => [id, list.filter((c) => c.prefilter >= POOL_MIN_SCORE).slice(0, POOL_PER_TOPIC)]),
+  );
+  try {
+    await upsertPublications([...toPool.values()].flat().map((c) => c.publication));
+    const carried = await savePool(account.id, toPool, opts.now);
+    for (const check of checks) check.carriedOut = Math.min(toPool.get(check.topicId)?.length ?? 0, carried);
+  } catch (error) {
+    console.warn(`[paperpuffin:pool] could not carry leftovers for ${account.id}`, error);
   }
   return { candidates: chosen, checks };
+}
+
+/** Which source key a stored record belongs to. */
+function sourceOfOrigin(origin: Publication["origin"]): SourceKey {
+  return origin === "fda" || origin === "ema" ? "regulatory" : origin;
 }
 
 // ------------------------------------------------------------ completion
@@ -273,8 +476,20 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
       );
       const filed = evaluations.filter((e) => e.topicId === check.topicId && e.status === "done" && e.assessment);
       const level = sensitivity.get(check.topicId) ?? "balanced";
+      const rejected: Record<string, number> = {};
+      for (const e of searched) {
+        if (e.status !== "done" || !e.assessment || isDevelopment(e.assessment, level)) continue;
+        const kind = e.assessment.relevanceKind ?? "unknown";
+        rejected[kind] = (rejected[kind] ?? 0) + 1;
+      }
+      const cost = searched.reduce(
+        (n, e) => n + (e.assessment?.usage ? costUsd(e.assessment.usage, e.assessment.model) : 0),
+        0,
+      );
       return {
         ...check,
+        rejected,
+        costUsd: Math.round(cost * 10000) / 10000,
         assessed: searched.filter((e) => e.status === "done").length,
         failedAssessments: searched.filter((e) => e.status === "failed").length,
         developments: filed.filter((e) => isDevelopment(e.assessment!, level)).length,
@@ -417,6 +632,8 @@ export async function runManual(account: Account, runId: string): Promise<void> 
         publicationId: c.publication.id,
         prefilterScore: c.prefilter,
         reassess: c.reassess,
+        discovery: c.discovery,
+        profileHash: c.profileHash,
       })),
     );
 
@@ -484,7 +701,8 @@ export async function runScheduledSweep(): Promise<SweepReport> {
       const { candidates, checks } = await gather(account, active, shared, {
         cap: SCHEDULED_CANDIDATES,
         max: SCHEDULED_MAX,
-        deadline: now + 25_000,
+        // Room for one AI strategy (only when a topic has none) plus searches.
+        deadline: now + 50_000,
         now,
       });
       const runId = randomUUID();
@@ -520,6 +738,8 @@ export async function runScheduledSweep(): Promise<SweepReport> {
           prefilterScore: c.prefilter,
           customId: requests[i].customId,
           reassess: c.reassess,
+          discovery: c.discovery,
+          profileHash: c.profileHash,
         })),
       );
       const batchId = await submitBatch(requests);

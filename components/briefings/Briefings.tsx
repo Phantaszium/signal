@@ -89,7 +89,7 @@ export function Briefings({ digests, items }: { digests: DigestView[]; items: Ev
 
   const since =
     digests[0]?.periodEnd ?? new Date(now - (PERIOD_MS[account.digestFrequency] ?? 7 * 86_400_000)).toISOString();
-  const soFar = developments.filter((d) => d.evaluatedAt >= since);
+  const soFar = developments.filter((d) => d.evaluatedAt >= since && d.freshness !== "earlier");
   const topicCount = new Set(soFar.map((d) => d.topicId)).size;
 
   return (

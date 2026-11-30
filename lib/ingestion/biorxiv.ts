@@ -91,6 +91,7 @@ export function mapPreprint(server: PreprintServer, r: BiorxivRecord): Publicati
     source: SOURCE_LABEL[server],
     publishedAt: r.date ?? new Date().toISOString().slice(0, 10),
     type: "preprint",
+    kind: "preprint",
     authors: (r.authors ?? "")
       .split(";")
       .map((a) => a.trim())

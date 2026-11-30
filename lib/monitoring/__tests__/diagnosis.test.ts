@@ -165,3 +165,30 @@ describe("topicStatus", () => {
     expect(topicStatus("t1", []).diagnosis).toBeNull();
   });
 });
+
+describe("diagnoseTopic: hybrid discovery", () => {
+  it("never calls a topic judged while promising candidates wait for the next check", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 300, matched: 160, queued: 25, assessed: 25, deferred: 40, bestDeferredScore: 71 }),
+      "complete",
+    );
+    expect(d.detail).toContain("not fully judged yet");
+    expect(d.fix).toBeNull();
+  });
+
+  it("says what kind of irrelevance the AI found", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 30, matched: 12, queued: 12, assessed: 12, rejected: { superficial: 8, adjacent: 4 } }),
+      "complete",
+    );
+    expect(d.detail).toContain("8 shared terms but not substance, 4 only background");
+  });
+
+  it("does not blame the terms when the rejections were mostly near misses", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 300, matched: 150, queued: 25, assessed: 25, rejected: { adjacent: 20, superficial: 5 } }),
+      "complete",
+    );
+    expect(d.fix).toBeNull();
+  });
+});

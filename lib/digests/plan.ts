@@ -6,6 +6,7 @@
  */
 
 import { isDevelopment, isHighPriority, significanceOf } from "@/lib/developments";
+import { freshness } from "@/lib/discovery/novelty";
 import { rankEvaluated } from "@/lib/ranking/scoring";
 import type {
   DigestFrequency,
@@ -67,7 +68,8 @@ export interface DigestEntry {
 
 /**
  * The developments a digest includes: assessed in the window, above their
- * topic's threshold, not dismissed. High priority first, then by score.
+ * topic's threshold, genuinely new or newly updated, not dismissed. High
+ * priority first, then by score.
  */
 export function selectDigestEntries(
   items: EvaluatedItem[],
@@ -86,7 +88,10 @@ export function selectDigestEntries(
         at >= window.start &&
         at < window.end &&
         !dismissed.has(i.publication.id) &&
-        isDevelopment(i.assessment, topic.sensitivity)
+        isDevelopment(i.assessment, topic.sensitivity) &&
+        // A briefing reports new developments: older work found later (a
+        // topic's first look-back) is shown as existing literature instead.
+        freshness(i.publication, i.evaluatedAt) !== "earlier"
       );
     })
     .map((i) => {

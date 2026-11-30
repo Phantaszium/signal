@@ -45,7 +45,7 @@ function TopicRow({ check, run }: { check: TopicCheck; run: RunRecord }) {
         <span className="text-[13px] font-medium text-ink">{check.name}</span>
         <span className="text-[11px] text-ink-faint">
           {check.window.from} → {check.window.to}
-          {check.backfill ? " · first 30-day look-back" : ""}
+          {check.backfill ? " · first 90-day look-back" : ""}
         </span>
       </div>
       <p className="mt-0.5 text-[12px] text-ink">{d.headline}</p>

@@ -31,7 +31,20 @@ interface PublicationRow {
   published_at: string;
   url: string | null;
   doi: string | null;
+  // Added in migration 0005; absent before it runs.
+  kind?: string | null;
+  first_available_at?: string | null;
+  updated_at?: string | null;
 }
+
+/**
+ * Postgres "undefined column" / "undefined table" (directly or via
+ * PostgREST's schema cache): a migration has not been applied yet.
+ */
+export const isSchemaMissing = (error: { code?: string } | null) =>
+  ["42703", "42P01", "PGRST204", "PGRST205"].includes(error?.code ?? "");
+
+const LATER_COLUMNS = ["kind", "first_available_at", "updated_at"] as const;
 
 const toRow = (p: Publication): PublicationRow => ({
   id: p.id,
@@ -45,6 +58,9 @@ const toRow = (p: Publication): PublicationRow => ({
   published_at: p.publishedAt,
   url: p.url ?? null,
   doi: p.doi ?? null,
+  kind: p.kind ?? null,
+  first_available_at: p.firstAvailableAt ?? null,
+  updated_at: p.updatedAt ?? null,
 });
 
 const fromRow = (r: PublicationRow): Publication => ({
@@ -59,6 +75,9 @@ const fromRow = (r: PublicationRow): Publication => ({
   publishedAt: r.published_at,
   url: r.url ?? undefined,
   doi: r.doi ?? undefined,
+  kind: (r.kind as Publication["kind"]) ?? undefined,
+  firstAvailableAt: r.first_available_at ?? undefined,
+  updatedAt: r.updated_at ?? undefined,
   summary: r.abstract ? `${r.abstract.slice(0, 220).trim()}…` : r.title,
   tags: [],
 });
@@ -71,11 +90,21 @@ export async function publicationsByIds(ids: string[]): Promise<Publication[]> {
 }
 
 export async function upsertPublications(pubs: Publication[]): Promise<void> {
-  for (let i = 0; i < pubs.length; i += 500) {
-    const { error } = await db()
-      .from("publications")
-      .upsert(pubs.slice(i, i + 500).map(toRow), { onConflict: "id" });
-    if (error) throw error;
+  // The same record can arrive from two sources in one call.
+  const unique = [...new Map(pubs.map((p) => [p.id, p])).values()];
+  for (let i = 0; i < unique.length; i += 500) {
+    const rows = unique.slice(i, i + 500).map(toRow);
+    const { error } = await db().from("publications").upsert(rows, { onConflict: "id" });
+    if (!error) continue;
+    if (!isSchemaMissing(error)) throw error;
+    // Before migration 0005: store without the newer columns.
+    const legacy = rows.map((r) => {
+      const copy: Record<string, unknown> = { ...r };
+      for (const c of LATER_COLUMNS) delete copy[c];
+      return copy;
+    });
+    const { error: retry } = await db().from("publications").upsert(legacy, { onConflict: "id" });
+    if (retry) throw retry;
   }
 }
 
@@ -136,6 +165,10 @@ export interface PendingRow {
    * before the topic existed.
    */
   reassess?: boolean;
+  /** "initial" for a topic's first look-back, else "monitoring". */
+  discovery?: "initial" | "monitoring";
+  /** The topic version (lib/discovery/angles.ts profileHash) it was ranked against. */
+  profileHash?: string;
 }
 
 export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void> {
@@ -156,13 +189,10 @@ export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void
     return !s || (s === "done" && r.reassess);
   });
   if (!rows.length) return;
-  const { error } = await db()
-    .from("evaluations")
-    .upsert(
-      rows.map((r) => ({
-        user_id: r.userId,
-        publication_id: r.publicationId,
-        run_id: r.runId,
+  const payload = rows.map((r) => ({
+      user_id: r.userId,
+      publication_id: r.publicationId,
+      run_id: r.runId,
         topic_id: r.topicId,
         prefilter_score: r.prefilterScore,
         custom_id: r.customId ?? null,
@@ -173,10 +203,20 @@ export async function insertPendingEvaluations(rows: PendingRow[]): Promise<void
         // alerted_at is left alone, so a re-assessed record is not alerted twice.
         status: "pending",
         error: null,
-      })),
-      { onConflict: "user_id,publication_id" },
-    );
-  if (error) throw error;
+        discovery: r.discovery ?? null,
+        profile_hash: r.profileHash ?? null,
+      }));
+  const { error } = await db().from("evaluations").upsert(payload, { onConflict: "user_id,publication_id" });
+  if (!error) return;
+  if (!isSchemaMissing(error)) throw error;
+  const legacy = payload.map((row) => {
+    const copy: Record<string, unknown> = { ...row };
+    delete copy.discovery;
+    delete copy.profile_hash;
+    return copy;
+  });
+  const { error: retry } = await db().from("evaluations").upsert(legacy, { onConflict: "user_id,publication_id" });
+  if (retry) throw retry;
 }
 
 /**
@@ -248,6 +288,7 @@ export async function runEvaluations(
 }
 
 interface EvaluationJoinRow {
+  discovery?: string | null;
   run_id: string | null;
   topic_id: string | null;
   evaluated_at: string | null;
@@ -256,7 +297,8 @@ interface EvaluationJoinRow {
   publications: PublicationRow;
 }
 
-const ITEM_COLUMNS = "run_id, topic_id, evaluated_at, created_at, assessment, publications!inner(*)";
+const ITEM_COLUMNS = "run_id, topic_id, evaluated_at, created_at, assessment, discovery, publications!inner(*)";
+const LEGACY_ITEM_COLUMNS = "run_id, topic_id, evaluated_at, created_at, assessment, publications!inner(*)";
 
 function toItems(rows: unknown[] | null): EvaluatedItem[] {
   return ((rows ?? []) as EvaluationJoinRow[]).map((r) => ({
@@ -265,6 +307,7 @@ function toItems(rows: unknown[] | null): EvaluatedItem[] {
     runId: r.run_id,
     topicId: r.topic_id,
     evaluatedAt: r.evaluated_at ?? r.created_at,
+    discovery: r.discovery === "initial" || r.discovery === "monitoring" ? r.discovery : null,
   }));
 }
 
@@ -276,17 +319,21 @@ export async function recentItems(
   userId: string,
   opts: { since?: Date; minRelevance?: number; maxRelevance?: number; limit?: number } = {},
 ): Promise<EvaluatedItem[]> {
-  let query = db()
-    .from("evaluations")
-    .select(ITEM_COLUMNS)
-    .eq("user_id", userId)
-    .eq("status", "done")
-    .order("evaluated_at", { ascending: false })
-    .limit(opts.limit ?? 300);
-  if (opts.since) query = query.gte("evaluated_at", opts.since.toISOString());
-  if (opts.minRelevance !== undefined) query = query.gte("relevance", opts.minRelevance);
-  if (opts.maxRelevance !== undefined) query = query.lt("relevance", opts.maxRelevance);
-  const { data, error } = await query;
+  const run = async (columns: string) => {
+    let query = db()
+      .from("evaluations")
+      .select(columns)
+      .eq("user_id", userId)
+      .eq("status", "done")
+      .order("evaluated_at", { ascending: false })
+      .limit(opts.limit ?? 300);
+    if (opts.since) query = query.gte("evaluated_at", opts.since.toISOString());
+    if (opts.minRelevance !== undefined) query = query.gte("relevance", opts.minRelevance);
+    if (opts.maxRelevance !== undefined) query = query.lt("relevance", opts.maxRelevance);
+    return query;
+  };
+  let { data, error } = await run(ITEM_COLUMNS);
+  if (error && isSchemaMissing(error)) ({ data, error } = await run(LEGACY_ITEM_COLUMNS));
   if (error) throw error;
   return toItems(data);
 }
@@ -297,12 +344,15 @@ export async function itemsByIds(
   publicationIds: string[],
 ): Promise<EvaluatedItem[]> {
   if (!publicationIds.length) return [];
-  const { data, error } = await db()
-    .from("evaluations")
-    .select(ITEM_COLUMNS)
-    .eq("user_id", userId)
-    .eq("status", "done")
-    .in("publication_id", publicationIds);
+  const run = (columns: string) =>
+    db()
+      .from("evaluations")
+      .select(columns)
+      .eq("user_id", userId)
+      .eq("status", "done")
+      .in("publication_id", publicationIds);
+  let { data, error } = await run(ITEM_COLUMNS);
+  if (error && isSchemaMissing(error)) ({ data, error } = await run(LEGACY_ITEM_COLUMNS));
   if (error) throw error;
   return toItems(data);
 }

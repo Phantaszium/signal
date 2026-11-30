@@ -58,11 +58,46 @@ export interface TopicCheck {
    * inside a later check's window get another chance; older ones do not.
    */
   deferred: number;
+  // --- Hybrid discovery (absent on earlier runs) ---
+  /** Where the search angles came from: written by AI, or derived from the terms. */
+  strategy?: "ai" | "derived";
+  /** Whether ranking used embeddings or fell back to lexical similarity. */
+  ranking?: "embedding" | "lexical";
+  /** Per angle: what each source returned, how many passed ranking, how many were queued. */
+  angles?: AngleCheck[];
+  /** Records removed as duplicates: same id or DOI across sources, or the same development under two records. */
+  duplicates?: number;
+  /** Retrieved records that did not pass ranking (matched no angle and were not similar enough). */
+  belowFloor?: number;
+  /** Candidates carried in from earlier runs' leftovers. */
+  carriedIn?: number;
+  /** Candidates over this run's limit, carried forward to the next run. */
+  carriedOut?: number;
+  /** Highest ranking score among candidates left unassessed. */
+  bestDeferredScore?: number;
   // Filled in when the run's assessments are complete.
   assessed?: number;
   failedAssessments?: number;
   developments?: number;
   highPriority?: number;
+  /** Assessed records below the relevance threshold, by the AI's kind of relevance. */
+  rejected?: Partial<Record<string, number>>;
+  /** Estimated AI cost of this topic's assessments, in US dollars. */
+  costUsd?: number;
+}
+
+export interface AngleCheck {
+  id: string;
+  label: string;
+  kind: string;
+  /** The query, human-readable. */
+  query: string;
+  /** Per source: records matching, records read, whether the search failed. */
+  sources: Partial<Record<SourceKey, { count: number; read: number; failed: boolean }>>;
+  /** Records from this angle that passed ranking. */
+  matched: number;
+  /** Of those, queued for assessment this run. */
+  queued: number;
 }
 
 export interface RunDiagnostics {

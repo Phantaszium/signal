@@ -1,0 +1,74 @@
+{
+  "window": {
+    "from": "2026-08-31",
+    "to": "2026-11-28"
+  },
+  "k": 40,
+  "embeddings": false,
+  "results": [
+    {
+      "profile": "hemoglobin",
+      "discipline": "Biochemistry / biophysics",
+      "specificity": "moderate",
+      "strategy": {
+        "origin": "ai",
+        "angles": 9
+      },
+      "ranking": "lexical",
+      "labelled": 244,
+      "relevantPooled": 25,
+      "reference": {
+        "size": 60,
+        "relevant": 4,
+        "foundByOld": 0,
+        "foundByNew": 1,
+        "missedByNew": [
+          "Controlling Hemoglobin F Expression in Sickle Cell Disease and \u03b2-thalassemia",
+          "Clinical base editing for \u03b2-hemoglobinopathies across different genetic backgrounds",
+          "Core physical principles of allostery"
+        ]
+      },
+      "missedRelevantByNew": [
+        "Controlling Hemoglobin F Expression in Sickle Cell Disease and \u03b2-thalassemia",
+        "Core physical principles of allostery",
+        "Clinical base editing for \u03b2-hemoglobinopathies across different genetic backgrounds"
+      ],
+      "old": {
+        "retrieved": 400,
+        "passedFilter": 286,
+        "retrievalRecall": 0,
+        "candidateRecall": 0,
+        "precisionAtK": 0,
+        "relevantInTopK": 0,
+        "highlyRelevantInTopK": 0,
+        "ndcgAtK": 0.1344181439367615,
+        "anglesCovered": 0,
+        "costPerRelevant": null,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 6149,
+        "latencyMs": 7024
+      },
+      "new": {
+        "retrieved": 104,
+        "passedFilter": 98,
+        "retrievalRecall": 0.88,
+        "candidateRecall": 0.72,
+        "precisionAtK": 0.47368421052631576,
+        "relevantInTopK": 18,
+        "highlyRelevantInTopK": 2,
+        "ndcgAtK": 0.6351602785830915,
+        "anglesCovered": 6,
+        "costPerRelevant": 0.0511,
+        "estimatedUnlabelledRelevant": 0,
+        "scanned": 158,
+        "latencyMs": 14504
+      },
+      "expanded": {
+        "zenodoRetrieved": 0,
+        "regulatoryInWindow": 27,
+        "passing": 0,
+        "relevant": []
+      }
+    }
+  ]
+}

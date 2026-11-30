@@ -1,4 +1,5 @@
 import "server-only";
+import { evidenceCaveat, KIND_INFO, kindOf } from "@/lib/discovery/kinds";
 
 import { Resend } from "resend";
 import { env } from "@/lib/env";
@@ -27,7 +28,10 @@ function entryHtml(entry: DigestEntry, topicName: string, site: string): string 
   const pub = item.publication;
   const link = `${site}/paper/${encodeURIComponent(pub.id)}`;
   const tone = highPriority ? HIGH : ACCENT;
+  const kind = KIND_INFO[kindOf(pub)];
+  const caveat = evidenceCaveat(pub);
   const meta = [
+    escapeHtml(kind.label + (kind.peerReviewed ? "" : " (not peer reviewed)")),
     escapeHtml(pub.source),
     escapeHtml(pub.publishedAt),
     escapeHtml(topicName),
@@ -42,6 +46,7 @@ function entryHtml(entry: DigestEntry, topicName: string, site: string): string 
     <div style="margin-top:8px;padding:8px 12px;border-left:2px solid ${tone};background:${highPriority ? "#fdf1e8" : "#e6f1f4"};font-size:13px;line-height:1.55;color:#15233f">
       <strong style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:${tone}">Why this matters to your research</strong><br>${escapeHtml(item.whyThisMatters)}
     </div>
+    ${caveat ? `<div style="margin-top:6px;font-size:12px;color:#8b95a5">Evidence note: ${escapeHtml(caveat)}</div>` : ""}
     ${pub.url ? `<div style="margin-top:6px;font-size:12px"><a href="${escapeHtml(pub.url)}" style="color:${ACCENT}">Original source</a></div>` : ""}
   </td></tr>`;
 }
@@ -55,7 +60,7 @@ function shell(title: string, intro: string, body: string, site: string): string
     <tr><td style="padding-top:6px;font-size:13px;line-height:1.55;color:#5a6577">${intro}</td></tr>
     ${body}
     <tr><td style="padding-top:24px"><a href="${site}/home" style="display:inline-block;background:${ACCENT};color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px">Open PaperPuffin</a></td></tr>
-    <tr><td style="padding-top:22px;font-size:11px;line-height:1.5;color:#8b95a5">Every paper is a real record PaperPuffin retrieved from PubMed or a preprint server. Explanations are AI readings of titles and abstracts, not the full text; check the source before relying on a claim. Change how often PaperPuffin emails you in <a href="${site}/settings" style="color:#8b95a5">Settings</a>.</td></tr>
+    <tr><td style="padding-top:22px;font-size:11px;line-height:1.5;color:#8b95a5">Every item is a real record PaperPuffin retrieved from PubMed, a preprint server, ClinicalTrials.gov, the FDA or EMA, or Zenodo. Explanations are AI readings of titles and abstracts, not the full text; check the source before relying on a claim. Change how often PaperPuffin emails you in <a href="${site}/settings" style="color:#8b95a5">Settings</a>.</td></tr>
   </table></td></tr></table></body></html>`;
 }
 

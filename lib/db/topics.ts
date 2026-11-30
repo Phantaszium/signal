@@ -1,9 +1,19 @@
 import "server-only";
 
+import type { SearchStrategy } from "@/lib/discovery/angles";
+import { isSchemaMissing } from "@/lib/db/evaluations";
 import { db } from "@/lib/supabase/admin";
 import type { MonitoringTopic, Sensitivity, SourceKey, TopicProfile } from "@/lib/types";
 
-export const ALL_SOURCES: SourceKey[] = ["pubmed", "clinicaltrials", "biorxiv", "medrxiv", "europepmc"];
+export const ALL_SOURCES: SourceKey[] = [
+  "pubmed",
+  "clinicaltrials",
+  "biorxiv",
+  "medrxiv",
+  "europepmc",
+  "zenodo",
+  "regulatory",
+];
 
 interface TopicRow {
   id: string;
@@ -15,6 +25,7 @@ interface TopicRow {
   backfilled_at: string | null;
   last_checked_at: string | null;
   created_at: string;
+  strategy?: SearchStrategy | null;
 }
 
 const list = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
@@ -46,6 +57,7 @@ function toTopic(r: TopicRow): MonitoringTopic & { userId: string } {
     backfilledAt: r.backfilled_at,
     lastCheckedAt: r.last_checked_at,
     createdAt: r.created_at,
+    strategy: r.strategy ?? null,
   };
 }
 
@@ -150,4 +162,10 @@ export async function markTopicsChecked(
       .is("backfilled_at", null);
     if (error) throw error;
   }
+}
+
+/** Cache a topic's search strategy. A no-op before migration 0005. */
+export async function saveTopicStrategy(id: string, strategy: SearchStrategy): Promise<void> {
+  const { error } = await db().from("topics").update({ strategy }).eq("id", id);
+  if (error && !isSchemaMissing(error)) throw error;
 }

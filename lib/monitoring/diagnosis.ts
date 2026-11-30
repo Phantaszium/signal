@@ -14,6 +14,8 @@ export const SOURCE_LABEL: Record<SourceKey, string> = {
   biorxiv: "bioRxiv",
   medrxiv: "medRxiv",
   europepmc: "Europe PMC preprints",
+  zenodo: "Zenodo datasets and software",
+  regulatory: "FDA and EMA announcements",
 };
 
 export type TopicState =
@@ -47,10 +49,16 @@ export type TermFix = "narrow" | "broaden" | null;
 
 /** Hundreds of term matches and nothing relevant: the terms are doing the damage, not the field being quiet. */
 export function looksTooBroad(check: TopicCheck): boolean {
-  return (check.developments ?? 0) === 0 && check.matched >= 100 && (check.assessed ?? 0) >= 10;
+  if ((check.developments ?? 0) > 0 || check.matched < 100 || (check.assessed ?? 0) < 10) return false;
+  // When the AI says what it rejected, require that most of it was keyword overlap.
+  const r = check.rejected;
+  if (!r || !Object.keys(r).length) return true;
+  const total = Object.values(r).reduce((n: number, x) => n + (x ?? 0), 0);
+  return ((r.superficial ?? 0) + (r.unrelated ?? 0)) / total >= 0.5;
 }
 
 export function termFix(check: TopicCheck): TermFix {
+  if (promisingUnassessed(check)) return null;
   if (looksTooBroad(check)) return "narrow";
   if (check.matched === 0) return "broaden";
   return null;
@@ -64,26 +72,60 @@ function sourcesWith(check: TopicCheck, status: SourceCheck["status"]): string[]
     .map(([key]) => SOURCE_LABEL[key]);
 }
 
+/** Score at which an unassessed candidate looks promising enough to mention. */
+const PROMISING_SCORE = 50;
+
+/** Candidates that ranked well but were over the run's limit: the topic is not fully judged yet. */
+export function promisingUnassessed(check: TopicCheck): number {
+  // Runs before hybrid discovery did not carry leftovers forward or record their scores.
+  return check.deferred > 0 && check.bestDeferredScore !== undefined && check.bestDeferredScore >= PROMISING_SCORE
+    ? check.deferred
+    : 0;
+}
+
+const KIND_PHRASE: Record<string, string> = {
+  superficial: "shared terms but not substance",
+  unrelated: "unrelated",
+  adjacent: "only background",
+};
+
+/** "Of 12 assessed: 7 shared terms but not substance, 3 only background." */
+function rejectionSummary(check: TopicCheck): string {
+  const r = check.rejected ?? {};
+  const parts = Object.entries(r)
+    .filter(([k, n]) => n && KIND_PHRASE[k])
+    .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
+    .map(([k, n]) => `${n} ${KIND_PHRASE[k]}`);
+  return parts.length ? ` Of those: ${parts.join(", ")}.` : "";
+}
+
 /** Where records stopped in the funnel, for a topic with no developments. */
 function quietReason(check: TopicCheck): string {
   const window = `${check.window.from} and ${check.window.to}`;
   if (check.matched === 0 && check.fetched === 0) {
-    return `The sources returned no records containing this topic's terms between ${window}.`;
+    return `The sources returned no records containing this topic's terms between ${window}. The topic may be unusually narrow: a broader term or synonym would help.`;
   }
   if (check.matched === 0) {
-    return `${plural(check.fetched, "record")} came back from the searches, but none matched the topic closely enough to assess${
+    return `${plural(check.fetched, "record")} came back from the searches, but none was close enough to the topic to assess${
       check.excluded ? ` (${plural(check.excluded, "was", "were")} excluded by your exclusion terms)` : ""
     }.`;
   }
   if (check.queued === 0 && check.deferred === 0) {
-    return `${plural(check.matched, "matching record")} found, all already assessed in earlier checks.`;
+    return `${plural(check.matched, "matching record")} found, all already assessed in earlier checks. No genuinely new work has appeared since.`;
   }
   const assessed = check.assessed ?? 0;
   if (assessed === 0) return "No candidate could be assessed yet.";
-  const deferred = check.deferred
+  const waiting = promisingUnassessed(check);
+  const over = check.deferred && !waiting
     ? ` ${plural(check.deferred, "lower-ranked match", "lower-ranked matches")} ${check.deferred === 1 ? "was" : "were"} over this check's assessment limit.`
     : "";
-  const base = `${plural(assessed, "candidate")} assessed; none was relevant enough to recommend.${deferred}`;
+  const base = `${plural(assessed, "candidate")} assessed; none was relevant enough to recommend.${rejectionSummary(check)}${over}`;
+  if (waiting) {
+    // Never call a topic empty while promising candidates are still unread.
+    return `${base} ${plural(waiting, "more candidate")} ranked well but ${waiting === 1 ? "was" : "were"} over this check's limit; ${
+      waiting === 1 ? "it is" : "they are"
+    } carried to the next check, so this topic is not fully judged yet.`;
+  }
   if (looksTooBroad(check)) {
     return `${base} ${plural(check.matched, "record")} matched this topic's terms, which usually means some terms are too general. Remove the broadest ones or switch the topic to Strict.`;
   }

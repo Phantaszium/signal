@@ -27,6 +27,7 @@ import {
   type QueryTerms,
   type SourceResult,
 } from "./http";
+import { searchPubMedText } from "./pubmed";
 
 const API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
 const DEFAULT_LIMIT = 100;
@@ -269,8 +270,18 @@ export function mapEpmcArticle(r: EpmcArticle): SearchHit | null {
 }
 
 export type SearchOutcome =
-  | { ok: true; hits: SearchHit[]; total: number; nextCursor: string | null }
+  | {
+      ok: true;
+      hits: SearchHit[];
+      total: number;
+      nextCursor: string | null;
+      /** Set when the results come from the PubMed fallback, not Europe PMC. */
+      fallback?: "pubmed";
+    }
   | { ok: false; reason: string };
+
+/** Cursor prefix for pages of the PubMed fallback, so later pages stay on PubMed. */
+const PUBMED_CURSOR = "pubmed:";
 
 /** Live literature search for the Discover page. */
 export async function searchLiterature(
@@ -280,6 +291,12 @@ export async function searchLiterature(
 ): Promise<SearchOutcome> {
   const query = buildSearchQuery(text, filters);
   if (!query) return { ok: true, hits: [], total: 0, nextCursor: null };
+  if (opts.cursor?.startsWith(PUBMED_CURSOR)) {
+    return (await pubmedFallback(text, filters, opts, Number(opts.cursor.slice(PUBMED_CURSOR.length)) || 0)) ?? {
+      ok: false,
+      reason: "PubMed could not be reached, so no more results could be loaded. Try again in a moment.",
+    };
+  }
   const params = new URLSearchParams({
     query,
     format: "json",
@@ -292,7 +309,7 @@ export async function searchLiterature(
     const res = await fetchWithDeadline(`${API}?${params}`, Date.now() + 20_000, 15_000);
     if (!res.ok) {
       logSourceFailure("europepmc-search", `HTTP ${res.status}`);
-      return { ok: false, reason: `Europe PMC returned an error (HTTP ${res.status}).` };
+      return await outage(text, filters, opts);
     }
     const json = (await res.json()) as EpmcResponse & { nextCursorMark?: string; resultList?: { result?: EpmcArticle[] } };
     const records = (json.resultList?.result ?? []) as EpmcArticle[];
@@ -302,7 +319,7 @@ export async function searchLiterature(
     return { ok: true, hits, total, nextCursor: next };
   } catch (error) {
     logSourceFailure("europepmc-search", error);
-    return { ok: false, reason: "Europe PMC could not be reached. Try again in a moment." };
+    return await outage(text, filters, opts);
   }
 }
 
@@ -327,4 +344,48 @@ export async function lookupPaper(
     logSourceFailure("europepmc-lookup", error);
     return null;
   }
+}
+
+/**
+ * Europe PMC is down: search PubMed alone when the filters allow it. Only the
+ * first page falls back; a later Europe PMC page that fails is reported as an
+ * outage, since switching sources mid-list would repeat or skip records.
+ */
+async function outage(
+  text: string,
+  filters: SearchFilters,
+  opts: { cursor?: string; pageSize?: number },
+): Promise<SearchOutcome> {
+  const down = "Europe PMC, our main search source, is not responding right now.";
+  if (opts.cursor && opts.cursor !== "*") {
+    return { ok: false, reason: `${down} No more results could be loaded. Try again in a moment.` };
+  }
+  if (filters.type === "preprint") {
+    return { ok: false, reason: `${down} Preprint search depends on it, so it could not run. Try again in a moment.` };
+  }
+  return (
+    (await pubmedFallback(text, filters, opts, 0)) ?? {
+      ok: false,
+      reason: `${down} PubMed could not be reached either. This is a source outage, not an empty search. Try again in a moment.`,
+    }
+  );
+}
+
+async function pubmedFallback(
+  text: string,
+  filters: SearchFilters,
+  opts: { pageSize?: number },
+  offset: number,
+): Promise<SearchOutcome | null> {
+  const result = await searchPubMedText(text, filters, { offset, pageSize: opts.pageSize ?? 20 });
+  if (!result) return null;
+  return {
+    ok: true,
+    // PubMed records carry the same pmid-<n> ids as Europe PMC's, so a paper is one paper either way.
+    // Only the open-access filter tells us a record is free to read.
+    hits: result.publications.map((publication) => ({ publication, openAccess: Boolean(filters.openAccessOnly) })),
+    total: result.total,
+    nextCursor: result.nextOffset === null ? null : `${PUBMED_CURSOR}${result.nextOffset}`,
+    fallback: "pubmed",
+  };
 }

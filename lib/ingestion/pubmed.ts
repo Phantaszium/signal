@@ -326,3 +326,75 @@ export async function searchPubMedAngles(
     return null;
   }
 }
+
+/** Discover-page filters the PubMed fallback can honour (preprint-only cannot be). */
+export interface PubMedSearchFilters {
+  from?: string;
+  openAccessOnly?: boolean;
+  journal?: string;
+  sort?: "relevance" | "date";
+}
+
+/**
+ * Free-text search of PubMed alone, used by the Discover page only when
+ * Europe PMC is unavailable. `offset` pages through results. Null when
+ * PubMed cannot be reached either.
+ */
+export async function searchPubMedText(
+  text: string,
+  f: PubMedSearchFilters,
+  opts: { offset?: number; pageSize?: number } = {},
+): Promise<{ publications: Publication[]; total: number; nextOffset: number | null } | null> {
+  const q = text.trim();
+  if (!q) return { publications: [], total: 0, nextOffset: null };
+  const parts = [`(${q})`];
+  if (f.openAccessOnly) parts.push("pubmed pmc open access[filter]");
+  const journal = f.journal?.replace(/["\\[\]]/g, " ").replace(/\s+/g, " ").trim();
+  if (journal) parts.push(`"${journal}"[ta]`);
+  const offset = opts.offset ?? 0;
+  const size = opts.pageSize ?? 20;
+  const params = new URLSearchParams({
+    db: "pubmed",
+    term: parts.join(" AND "),
+    retstart: String(offset),
+    retmax: String(size),
+    sort: f.sort === "date" ? "pub_date" : "relevance",
+    retmode: "json",
+  });
+  if (f.from && /^\d{4}-\d{2}-\d{2}$/.test(f.from)) {
+    params.set("datetype", "pdat");
+    params.set("mindate", f.from.replaceAll("-", "/"));
+    params.set("maxdate", "3000");
+  }
+  const deadline = Date.now() + 20_000;
+  try {
+    const res = await ncbi(withKey(`${EUTILS}/esearch.fcgi?${params}`), deadline);
+    if (!res.ok) {
+      logSourceFailure("pubmed-search", `esearch HTTP ${res.status}`);
+      return null;
+    }
+    const json = await res.json();
+    const ids: string[] = json?.esearchresult?.idlist ?? [];
+    const total = Number(json?.esearchresult?.count ?? ids.length);
+    if (!ids.length) return { publications: [], total, nextOffset: null };
+    const publications = await fetchDetails(ids, deadline);
+    if (!publications) return null;
+    const next = offset + ids.length;
+    return { publications, total, nextOffset: next < total ? next : null };
+  } catch (error) {
+    logSourceFailure("pubmed-search", error);
+    return null;
+  }
+}
+
+/** One PubMed record by PMID, for opening a fallback search result. */
+export async function fetchPubMedRecord(pmid: string): Promise<Publication | null> {
+  if (!/^\d+$/.test(pmid)) return null;
+  try {
+    const [pub] = (await fetchDetails([pmid], Date.now() + 15_000)) ?? [];
+    return pub ?? null;
+  } catch (error) {
+    logSourceFailure("pubmed", error);
+    return null;
+  }
+}

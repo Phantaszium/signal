@@ -17,6 +17,7 @@ import {
   upsertPublications,
 } from "@/lib/db/evaluations";
 import { lookupPaper, searchLiterature, type SearchHit } from "@/lib/ingestion/europepmc";
+import { fetchPubMedRecord } from "@/lib/ingestion/pubmed";
 import type { PaperGuide, Publication } from "@/lib/types";
 
 /** On-demand "Explain this paper" assessments per user per day: the cost guard. */
@@ -40,6 +41,8 @@ export interface SearchPage {
   hits: SearchHit[];
   total: number;
   nextCursor: string | null;
+  /** Results come from PubMed alone because Europe PMC is unavailable. */
+  fallback?: "pubmed";
 }
 
 /** Live search of PubMed, PubMed Central and preprints via Europe PMC. */
@@ -50,9 +53,15 @@ export async function searchAction(input: unknown): Promise<Result<SearchPage>> 
   const { query, cursor, ...filters } = parsed.data;
   const result = await searchLiterature(query, filters, { cursor });
   // The query text is never recorded: only that a search happened.
-  if (!cursor) await track(account.id, "search", { ok: result.ok, results: result.ok ? result.total : null });
+  if (!cursor) {
+    await track(account.id, "search", {
+      ok: result.ok,
+      results: result.ok ? result.total : null,
+      ...(result.ok && result.fallback ? { fallback: result.fallback } : {}),
+    });
+  }
   if (!result.ok) return { ok: false, error: result.reason };
-  return { ok: true, value: { hits: result.hits, total: result.total, nextCursor: result.nextCursor } };
+  return { ok: true, value: { hits: result.hits, total: result.total, nextCursor: result.nextCursor, fallback: result.fallback } };
 }
 
 // ----------------------------------------------------------- resolve a paper
@@ -73,15 +82,20 @@ async function resolvePublication(ref: z.infer<typeof paperRef>): Promise<Public
   const pmid = ref.id.match(/^pmid-(\d+)$/)?.[1];
   const ppr = ref.id.match(/^ppr-(.+)$/)?.[1];
   const other = ref.id.match(/^epmc-([A-Z]+)-(.+)$/);
-  const hit = pmid
-    ? await lookupPaper({ pmid })
-    : ppr
-      ? await lookupPaper({ source: "PPR", extId: ppr })
-      : other
-        ? await lookupPaper({ source: other[1], extId: other[2] })
-        : ref.doi
-          ? await lookupPaper({ doi: ref.doi })
-          : null;
+  if (pmid) {
+    // Europe PMC first (it knows open access); PubMed when Europe PMC is down.
+    const pub = (await lookupPaper({ pmid }))?.publication ?? (await fetchPubMedRecord(pmid));
+    if (!pub || pub.id !== ref.id) return null;
+    await upsertPublications([pub]);
+    return pub;
+  }
+  const hit = ppr
+    ? await lookupPaper({ source: "PPR", extId: ppr })
+    : other
+      ? await lookupPaper({ source: other[1], extId: other[2] })
+      : ref.doi
+        ? await lookupPaper({ doi: ref.doi })
+        : null;
   if (!hit || hit.publication.id !== ref.id) return null;
   await upsertPublications([hit.publication]);
   return hit.publication;

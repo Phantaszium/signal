@@ -36,6 +36,7 @@ export function LiteratureSearch() {
   const [total, setTotal] = useState(0);
   const [cursor, setCursor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [fallback, setFallback] = useState(false);
   const [pending, startTransition] = useTransition();
 
   const suggestions = [...new Set(topics.flatMap((t) => t.profile.keywords))].slice(0, 6);
@@ -56,7 +57,13 @@ export function LiteratureSearch() {
         if (!more) setHits([]);
         return;
       }
-      setHits((prev) => (more && prev ? [...prev, ...result.value.hits] : result.value.hits));
+      setFallback(result.value.fallback === "pubmed");
+      // Pages never overlap, but keep one card per paper regardless.
+      setHits((prev) => {
+        if (!more || !prev) return result.value.hits;
+        const seen = new Set(prev.map((h) => h.publication.id));
+        return [...prev, ...result.value.hits.filter((h) => !seen.has(h.publication.id))];
+      });
       setTotal(result.value.total);
       setCursor(result.value.nextCursor);
     });
@@ -150,18 +157,33 @@ export function LiteratureSearch() {
         </p>
       )}
 
+      {fallback && hits && !error && (
+        <p role="status" className="mt-4 rounded-xl border border-line bg-surface px-4 py-3 text-[13px] text-ink-muted">
+          Europe PMC is not responding right now, so these results come from PubMed alone. Preprints and records only in
+          PubMed Central are not included; search again later for the full set.
+        </p>
+      )}
+
       {pending && !hits?.length && <PuffinLoader message="Searching the literature…" />}
 
       {hits && !pending && hits.length === 0 && !error && (
         <div className="mt-4">
-          <EmptyState title="No papers found" body="Try fewer or different words, a longer date range, or remove filters." />
+          <EmptyState
+            title={fallback ? "No papers found in PubMed" : "No papers found"}
+            body={
+              fallback
+                ? "Only PubMed was searched. Try again later to include preprints and PubMed Central, or try different words."
+                : "Try fewer or different words, a longer date range, or remove filters."
+            }
+          />
         </div>
       )}
 
       {hits && hits.length > 0 && (
         <>
           <p className="mt-4 text-[12.5px] text-ink-faint">
-            {total.toLocaleString("en-US")} result{total === 1 ? "" : "s"} · showing {hits.length}
+            {total.toLocaleString("en-US")} result{total === 1 ? "" : "s"}
+            {fallback ? " in PubMed" : ""} · showing {hits.length}
           </p>
           <ul className="mt-2 space-y-3">
             {hits.map((h) => (

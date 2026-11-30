@@ -173,6 +173,8 @@ export interface MonitoringTopic {
   createdAt: string;
   /** Cached search angles; rebuilt when the profile changes. Absent before migration 0005. */
   strategy?: SearchStrategy | null;
+  /** When the onboarding first look-back was started (migration 0006). */
+  initialCheckClaimedAt?: string | null;
 }
 
 /**

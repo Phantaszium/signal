@@ -106,7 +106,8 @@ export function RunHistory({ runs }: { runs: RunRecord[] }) {
           <li key={run.id} className="rounded-2xl border border-line bg-surface">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-4 py-2.5">
               <span className="text-[13px] font-medium text-ink">
-                {run.mode === "scheduled" ? "Scheduled check" : "Manual check"} · <LocalTime iso={run.createdAt} />
+                {run.mode === "scheduled" ? "Scheduled check" : run.mode === "onboarding" ? "First look-back" : "Manual check"} ·{" "}
+                <LocalTime iso={run.createdAt} />
               </span>
               <span
                 className={cx(

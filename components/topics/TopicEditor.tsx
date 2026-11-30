@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { TopicActivity } from "@/components/topics/TopicActivity";
 import { EMPTY_TOPIC, TopicForm, type TopicDraft } from "@/components/topics/TopicForm";
 import { EXAMPLE_PROFILE } from "@/lib/data/profile";
 import { useSignal } from "@/lib/store/SignalProvider";
@@ -39,9 +40,14 @@ export function TopicEditor({ id }: { id: string | null }) {
         <p className="mt-1 text-[13px] leading-relaxed text-ink-muted">
           {topic
             ? "Changes apply from the next search."
-            : "A topic is one research question you want papers on. Its first search looks back 30 days; after that, PaperPuffin searches every morning."}
+            : "A topic is one research question you want papers on. Its first search looks back 90 days; after that, PaperPuffin searches every morning."}
         </p>
       </header>
+      {topic && (
+        <div className="mt-6 max-w-3xl">
+          <TopicActivity topic={topic} />
+        </div>
+      )}
       <div className="mt-6 max-w-3xl">
         <TopicForm
           id={id}

@@ -86,6 +86,8 @@ export interface TopicCheck {
   costUsd?: number;
   /** Failed assessments by kind of failure (no_credit, rate_limited, ...). */
   failedKinds?: Partial<Record<string, number>>;
+  /** Assessments filed under this topic with relevance ≥ 75 ("directly relevant"). */
+  highlyRelevant?: number;
   // --- Cheap relevance screen (absent when it is off, and on earlier runs) ---
   /** Candidates the cheap screen looked at. */
   triaged?: number;
@@ -126,7 +128,8 @@ export interface RunDiagnostics {
   aiFailure?: { kind: string; count: number };
 }
 
-export type RunMode = "scheduled" | "manual";
+/** "onboarding": a new topic's first 90-day look-back, started when it is created. */
+export type RunMode = "scheduled" | "manual" | "onboarding";
 export type RunStatus = "running" | "evaluating" | "complete" | "failed";
 
 export interface RunRecord {

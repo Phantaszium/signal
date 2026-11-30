@@ -1,9 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { requireAccount } from "@/lib/auth/session";
-import { looksClinical, strategyIsCurrent } from "@/lib/discovery/angles";
+import { strategyIsCurrent } from "@/lib/discovery/angles";
+import { runInitialCheck } from "@/lib/monitoring/run";
 import { generateStrategy } from "@/lib/discovery/strategy";
 import { ALL_SOURCES, createTopic, deleteTopic, getTopic, listTopics, saveTopicStrategy, updateTopic } from "@/lib/db/topics";
 import type { SourceKey, TopicProfile } from "@/lib/types";
@@ -72,13 +74,15 @@ export async function saveTopicAction(id: string | null, input: unknown): Promis
   if (existing.length >= MAX_TOPICS) {
     return { ok: false, error: `You can follow up to ${MAX_TOPICS} topics. Remove or merge one first.` };
   }
-  const topicInput = { ...parsed.data };
-  // Sensible defaults: datasets and tools for everyone; trials and
-  // regulatory news when the research is clinical or therapeutic.
-  const extra: SourceKey[] = ["zenodo", ...(looksClinical(topicInput.profile) ? (["clinicaltrials", "regulatory"] as const) : [])];
-  topicInput.sources = [...new Set([...topicInput.sources, ...extra])];
-  const created = await createTopic(account.id, topicInput);
-  await refreshStrategy(created, topicInput.profile, account.student?.projectDescription ?? "", account.id);
+  // The sources are what the student chose in the form (its defaults are
+  // set there); they are never overridden here.
+  const created = await createTopic(account.id, parsed.data);
+  // After the response: the first 90-day look-back (approved accounts), which
+  // also writes the search angles; otherwise just the angles.
+  after(async () => {
+    if (account.approved) await runInitialCheck(account, created);
+    else await refreshStrategy(created, parsed.data.profile, account.student?.projectDescription ?? "", account.id);
+  });
   revalidatePath("/", "layout");
   return { ok: true, id: created };
 }

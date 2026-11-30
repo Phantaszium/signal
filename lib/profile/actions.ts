@@ -1,11 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { suggestSearchTerms, type SuggestedTerms } from "@/lib/ai/student";
 import { requireAccount } from "@/lib/auth/session";
-import { updateAccount } from "@/lib/db/accounts";
+import { getAccount, updateAccount } from "@/lib/db/accounts";
 import { createTopic, listTopics } from "@/lib/db/topics";
+import { looksClinical } from "@/lib/discovery/angles";
+import { runInitialCheck } from "@/lib/monitoring/run";
+import type { SourceKey } from "@/lib/types";
 import { lookupPaper } from "@/lib/ingestion/europepmc";
 import { parsePaperIdentifier } from "@/lib/profile/student";
 import type { FoundationalPaper, StudentProfile } from "@/lib/types";
@@ -67,14 +71,26 @@ export async function completeOnboardingAction(input: unknown): Promise<Result> 
     digestFrequency,
   });
   if (!(await listTopics(account.id)).length) {
-    await createTopic(account.id, {
-      profile: { ...topic, organizations: [], exclusions: [] },
-      sensitivity: "balanced",
-      // Clinical-trial registrations are opt-in: most student projects are
-      // better served by papers and preprints.
-      sources: ["pubmed", "biorxiv", "medrxiv", "europepmc"],
-      active: true,
-    });
+    const profile = { ...topic, organizations: [], exclusions: [] };
+    // Papers, preprints, datasets and tools for everyone; trial registries
+    // and regulatory news only when the research is clinical or therapeutic.
+    const sources: SourceKey[] = [
+      "pubmed",
+      "biorxiv",
+      "medrxiv",
+      "europepmc",
+      "zenodo",
+      ...(looksClinical(profile) ? (["clinicaltrials", "regulatory"] as const) : []),
+    ];
+    const topicId = await createTopic(account.id, { profile, sensitivity: "balanced", sources, active: true });
+    // The first 90-day look-back runs after the response, so onboarding is
+    // not kept waiting. Approved accounts only: unapproved ones cost nothing.
+    if (account.approved) {
+      after(async () => {
+        const fresh = await getAccount(account.id);
+        if (fresh) await runInitialCheck(fresh, topicId);
+      });
+    }
   }
   revalidatePath("/", "layout");
   return { ok: true, value: undefined };

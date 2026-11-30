@@ -41,7 +41,7 @@ import {
 } from "@/lib/db/evaluations";
 import { triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
-import { listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
+import { claimInitialCheck, listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
 import { digestDue, digestWindow, selectDigestEntries, selectEarlierEntries, smartDecision } from "@/lib/digests/plan";
 import {
@@ -643,6 +643,7 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
         failedAssessments: searched.filter((e) => e.status === "failed").length,
         developments: filed.filter((e) => isDevelopment(e.assessment!, level)).length,
         highPriority: filed.filter((e) => isHighPriority(e.assessment!, level)).length,
+        highlyRelevant: filed.filter((e) => e.assessment!.relevance.score >= 75).length,
       };
     }),
     durationMs: Date.now() - Date.parse(run.createdAt),
@@ -893,6 +894,47 @@ function pendingRow(userId: string, runId: string, c: Candidate, customId?: stri
   };
 }
 
+/** Full assessments for a new topic's first look-back from onboarding (the backfill adds BACKFILL_CANDIDATES). */
+const ONBOARDING_CANDIDATES = MANUAL_CANDIDATES;
+
+/**
+ * A new topic's first 90-day look-back, run right after the topic is created
+ * (from `after()`, so the student is not kept waiting). Claimed once per
+ * topic, so retries and edits never start a second one. Searches only the
+ * new topic; the AI judges against all the user's topics as usual. If it
+ * fails, the topic stays un-backfilled and the next scheduled check does it.
+ */
+export async function runInitialCheck(account: Account, topicId: string): Promise<void> {
+  if (!(await claimInitialCheck(topicId))) return;
+  const active = (await listTopics(account.id)).filter((t) => t.active);
+  const topic = active.find((t) => t.id === topicId);
+  if (!topic) return;
+  const runId = await createRun({ userId: account.id, mode: "onboarding" });
+  try {
+    const now = Date.now();
+    const deadline = now + 120_000;
+    // The daily bioRxiv/medRxiv feeds add nothing to a 90-day look-back
+    // (Europe PMC covers those preprints); the regulatory feeds are small.
+    const shared: SharedFeeds = topic.sources.includes("regulatory")
+      ? { regulatory: await fetchRegulatory({ from: daysBefore(isoDay(now), BACKFILL_DAYS), to: isoDay(now), deadline }) }
+      : {};
+    await checkAndAssessNow(account, [topic], active, runId, {
+      cap: ONBOARDING_CANDIDATES,
+      max: MANUAL_MAX,
+      deadline,
+      now,
+      shared,
+      workflow: "onboarding",
+    });
+    const run = (await getRun(runId))!;
+    if (run.status !== "failed") await completeRun(run, active);
+    log("initial-check", { run: runId, user: account.id, topic: topicId, durationMs: Date.now() - now });
+  } catch (error) {
+    console.error(`[paperpuffin:run] initial check ${runId} failed`, error);
+    await abandonRun(runId, "run failed", "The first look-back stopped before it finished. It will run with the next scheduled check.").catch(() => {});
+  }
+}
+
 /** Run a manual check to completion. */
 export async function runManual(account: Account, runId: string): Promise<void> {
   try {
@@ -1056,8 +1098,12 @@ async function sweepAccount(
 export async function runScheduledSweep(): Promise<SweepReport> {
   const started = Date.now();
   const [accounts, allTopics] = await Promise.all([listApprovedAccounts(), topicsByUser()]);
+  // A topic whose onboarding look-back started in the last two hours is left
+  // to it, so the same 90 days are not searched and paid for twice.
+  const busy = (t: MonitoringTopic) =>
+    !t.backfilledAt && t.initialCheckClaimedAt && started - Date.parse(t.initialCheckClaimedAt) < 2 * 3_600_000;
   const due = accounts
-    .map((account) => ({ account, active: (allTopics.get(account.id) ?? []).filter((t) => t.active) }))
+    .map((account) => ({ account, active: (allTopics.get(account.id) ?? []).filter((t) => t.active && !busy(t)) }))
     .filter((a) => a.active.length > 0);
 
   // bioRxiv alone takes ~45s for two days; give the shared feeds most of the

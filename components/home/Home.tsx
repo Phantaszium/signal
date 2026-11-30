@@ -5,6 +5,7 @@ import { EmptyState, Puffin } from "@/components/brand/Puffin";
 import { CheckNow } from "@/components/monitoring/CheckNow";
 import { MonitoringStatus } from "@/components/monitoring/MonitoringStatus";
 import { PaperCard, paperHref } from "@/components/papers/PaperCard";
+import { TopicActivity } from "@/components/topics/TopicActivity";
 import { READING_LABEL } from "@/components/papers/useLibrary";
 import { Icon } from "@/components/ui/Icon";
 import { Panel, authorLine, cx, timeAgo } from "@/components/ui/primitives";
@@ -205,6 +206,12 @@ export function Home() {
         </section>
 
         <aside className="min-w-0 space-y-5">
+          {/* A new topic's first look-back: how active it has been (two weeks after creation). */}
+          {activeTopics
+            .filter((t) => now - Date.parse(t.createdAt) < 14 * DAY)
+            .map((t) => (
+              <TopicActivity key={t.id} topic={t} compact />
+            ))}
           <Panel
             title="New this week"
             action={

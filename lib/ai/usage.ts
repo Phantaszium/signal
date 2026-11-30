@@ -29,8 +29,27 @@ export function classifyAiError(error: unknown): AiErrorKind {
     if (error.status === 429) return "rate_limited";
     if (error.status === 529 || (error.status ?? 0) >= 500) return "overloaded";
     if (error.status === 400 || error.status === 404 || error.status === 413) return "invalid_request";
+    return "network";
   }
+  const kind = aiFailureKind(error);
+  if (kind) return kind;
+  const message = error instanceof Error ? error.message : String(error);
+  console.warn(`[paperpuffin:ai-failure] unexpected error treated as transient: ${message.slice(0, 300)}`);
   return "network";
+}
+
+/**
+ * The failure kind when an error came from the AI service or its
+ * configuration, or null for anything else (our own bugs). The SDK throws a
+ * plain Error, before sending anything, when no API key is set: that is a
+ * configuration failure, classified as auth so runs stop instead of failing
+ * open on every record.
+ */
+export function aiFailureKind(error: unknown): AiErrorKind | null {
+  if (error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError) return classifyAiError(error);
+  const message = error instanceof Error ? error.message : String(error);
+  if (/could not resolve authentication method|api[_ ]?key/i.test(message)) return "auth";
+  return null;
 }
 
 export interface CallMeta {

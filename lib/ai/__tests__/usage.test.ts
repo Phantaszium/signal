@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it } from "vitest";
-import { classifyAiError } from "@/lib/ai/usage";
+import { aiFailureKind, classifyAiError } from "@/lib/ai/usage";
 import { topicStatus } from "@/lib/monitoring/status";
 import type { RunRecord } from "@/lib/monitoring/types";
 
@@ -21,6 +21,17 @@ describe("classifyAiError", () => {
     expect(classifyAiError(apiError(529, "overloaded"))).toBe("overloaded");
     expect(classifyAiError(new Anthropic.APIConnectionError({ message: "socket hang up" }))).toBe("network");
     expect(classifyAiError(new Error("anything else"))).toBe("network");
+  });
+
+  it("treats a missing API key as auth (blocking), not a transient network error", () => {
+    const missingKey = new Error(
+      'Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set.',
+    );
+    expect(classifyAiError(missingKey)).toBe("auth");
+    expect(aiFailureKind(missingKey)).toBe("auth");
+    // Our own bugs are not AI failures.
+    expect(aiFailureKind(new TypeError("cannot read properties of undefined"))).toBeNull();
+    expect(aiFailureKind(apiError(429, "rate limited"))).toBe("rate_limited");
   });
 });
 

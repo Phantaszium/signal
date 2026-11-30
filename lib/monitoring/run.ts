@@ -2,15 +2,14 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import { collectBatch, submitBatch, type BatchRequest } from "@/lib/ai/batch";
-import Anthropic from "@anthropic-ai/sdk";
 import { evaluateNow, mapWithConcurrency, type EvaluationOutcome } from "@/lib/ai/evaluate";
 import {
   AI_FAILURE_COPY,
   averageCost,
   BLOCKING_KINDS,
   BUDGET,
+  aiFailureKind,
   checkBudget,
-  classifyAiError,
   recordUsage,
   type AiErrorKind,
 } from "@/lib/ai/usage";
@@ -1081,7 +1080,7 @@ async function sweepAccount(
   } catch (error) {
     console.error(`[paperpuffin:run] scheduled sweep failed for account ${account.id}`, error);
     // Tell an AI failure (credit, key, rate limit) apart from our own bugs.
-    const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : null;
+    const kind = aiFailureKind(error);
     if (kind) {
       await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId: openRun, model: env.model(), ok: false, errorKind: kind }]);
       if (BLOCKING_KINDS.has(kind)) {

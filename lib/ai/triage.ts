@@ -1,6 +1,5 @@
 import "server-only";
 
-import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
@@ -137,7 +136,7 @@ async function screen(
     if (!parsed?.success) return { ok: false, kind: errorKind ?? "malformed", costUsd: cost };
     return { ok: true, ...parsed.data, model: message.model, costUsd: cost };
   } catch (error) {
-    const kind = error instanceof Anthropic.APIError || error instanceof Anthropic.APIConnectionError ? classifyAiError(error) : "network";
+    const kind = classifyAiError(error);
     await recordUsage([{ ...base, model, ok: false, errorKind: kind, latencyMs: Date.now() - started }]);
     return { ok: false, kind };
   }

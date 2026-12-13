@@ -1300,10 +1300,12 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
     try {
       const pending = await pendingEvaluations(run.id);
       const byCustomId = new Map(pending.map((p) => [p.customId, p.publicationId]));
+      const workflow = run.mode === "onboarding" ? ("onboarding" as const) : ("monitoring" as const);
       const status = await collectBatch(run.batchId, run.diagnostics.topicOrder, {
         userId: run.userId,
         runId: run.id,
         publicationOf: (id) => byCustomId.get(id),
+        workflow,
       });
       if (!status.done) continue;
       // The batch's real usage is now recorded; drop its reserved estimate.
@@ -1329,7 +1331,7 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
       // Retries are full price, so they are held to the spending limit too.
       const retryEstimate = candidates.length * (await averageCost("assessment", false, ESTIMATE.assessmentDirect));
       const reservation = candidates.length
-        ? await reserveBudget(retryEstimate, { workflow: "monitoring", stage: "assessment", userId: run.userId, runId: run.id }, { perUser: !account?.isAdmin })
+        ? await reserveBudget(retryEstimate, { workflow, stage: "assessment", userId: run.userId, runId: run.id }, { perUser: !account?.isAdmin })
         : null;
       const retry = reservation?.ok ? candidates : [];
       if (candidates.length && !reservation?.ok) log("batch-retry-over-budget", { run: run.id, retryable: candidates.length });
@@ -1339,7 +1341,7 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
             run.userId,
             pub.id,
             run.id,
-            await evaluateNow(ordered, pub, account?.student, { workflow: "monitoring", userId: run.userId, runId: run.id }),
+            await evaluateNow(ordered, pub, account?.student, { workflow, userId: run.userId, runId: run.id }),
           );
         });
       } finally {

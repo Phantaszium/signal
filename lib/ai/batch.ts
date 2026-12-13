@@ -50,7 +50,13 @@ function batchErrorKind(error: { type?: string; message?: string } | undefined):
 export async function collectBatch(
   batchId: string,
   topicIds: string[],
-  meta: { userId: string; runId: string; publicationOf: (customId: string) => string | undefined },
+  meta: {
+    userId: string;
+    runId: string;
+    publicationOf: (customId: string) => string | undefined;
+    /** "onboarding" for the batched part of a look-back, so its cost counts toward new accounts. */
+    workflow?: "monitoring" | "onboarding";
+  },
 ): Promise<BatchStatus> {
   const batch = await anthropic().messages.batches.retrieve(batchId);
   if (batch.processing_status !== "ended") return { done: false };
@@ -58,7 +64,7 @@ export async function collectBatch(
   const results = new Map<string, EvaluationOutcome>();
   const usage: UsageRow[] = [];
   for await (const entry of await anthropic().messages.batches.results(batchId)) {
-    const base = { workflow: "monitoring" as const, stage: "assessment" as const, userId: meta.userId, runId: meta.runId, publicationId: meta.publicationOf(entry.custom_id) };
+    const base = { workflow: meta.workflow ?? "monitoring", stage: "assessment" as const, userId: meta.userId, runId: meta.runId, publicationId: meta.publicationOf(entry.custom_id) };
     // Keyed by custom_id: batch results arrive in any order.
     if (entry.result.type === "succeeded") {
       const outcome = parseEvaluation(entry.result.message, topicIds, { batch: true });

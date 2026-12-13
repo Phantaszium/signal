@@ -262,7 +262,9 @@ export async function saveScreened(rows: (PendingRow & { triage: unknown })[]): 
     profile_hash: r.profileHash ?? null,
   }));
   const { error } = await db().from("evaluations").upsert(payload, { onConflict: "user_id,publication_id" });
-  if (error) throw error;
+  // Before migration 0006 there is no triage column: skip storing the verdicts
+  // (those records are screened again next run) rather than fail the run.
+  if (error && !isSchemaMissing(error)) throw error;
 }
 
 /**

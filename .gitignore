@@ -51,3 +51,4 @@ next-env.d.ts
 # Local production backups (contain user data)
 /.backups/
 /supabase/.temp/
+/benchmark/model-compare/

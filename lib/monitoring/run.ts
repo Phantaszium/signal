@@ -41,6 +41,7 @@ import {
 } from "@/lib/db/evaluations";
 import { inScreenAudit, storedTriage, triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
+import { restrictionActive } from "@/lib/test-restriction";
 import { claimInitialCheck, listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
 import { isDevelopment, isHighPriority } from "@/lib/developments";
 import { digestDue, digestWindow, selectDigestEntries, selectEarlierEntries, smartDecision } from "@/lib/digests/plan";
@@ -1150,7 +1151,14 @@ export interface FinalizeReport {
  * their runs, send alerts, then build any digests that are due.
  */
 export async function finalizeRuns(): Promise<FinalizeReport> {
-  const open = await listOpenRuns();
+  let open = await listOpenRuns();
+  // Under a test restriction, only touch runs of matching accounts: collecting
+  // another account's batch or retrying its declined records spends AI credit
+  // and writes results for a real user.
+  if (restrictionActive()) {
+    const allowed = new Set((await listApprovedAccounts()).map((a) => a.id));
+    open = open.filter((run) => allowed.has(run.userId));
+  }
   const report: FinalizeReport = {
     batchesChecked: 0,
     runsCompleted: 0,

@@ -1,0 +1,6 @@
+# Never upload local data or secrets with a CLI deploy (Git deploys only see tracked files).
+/.backups/
+/benchmark/review/key.json
+/benchmark/model-compare/
+/supabase/.temp/
+.env*

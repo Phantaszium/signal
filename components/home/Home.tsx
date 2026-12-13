@@ -5,10 +5,11 @@ import { EmptyState, Puffin } from "@/components/brand/Puffin";
 import { CheckNow } from "@/components/monitoring/CheckNow";
 import { MonitoringStatus } from "@/components/monitoring/MonitoringStatus";
 import { PaperCard, paperHref } from "@/components/papers/PaperCard";
+import { TopicActivity } from "@/components/topics/TopicActivity";
 import { READING_LABEL } from "@/components/papers/useLibrary";
 import { Icon } from "@/components/ui/Icon";
 import { Panel, authorLine, cx, timeAgo } from "@/components/ui/primitives";
-import { byPriority, type Development } from "@/lib/developments";
+import { byPriority, isFresh, type Development } from "@/lib/developments";
 import { topicStatus } from "@/lib/monitoring/status";
 import { profileCompleteness } from "@/lib/profile/student";
 import { useSignal } from "@/lib/store/SignalProvider";
@@ -16,6 +17,7 @@ import { useSignal } from "@/lib/store/SignalProvider";
 const DAY = 86_400_000;
 const RECOMMENDED_DAYS = 14;
 const RECOMMENDED_MAX = 5;
+const EARLIER_MAX = 6;
 
 const EMPTY = {
   never: {
@@ -53,11 +55,18 @@ const FIX_LINK = {
 export function Home() {
   const { developments, activeTopics, topics, runs, now, student, savedIds, library, allItems, unassessed } = useSignal();
 
-  const week = developments.filter((d) => now - Date.parse(d.evaluatedAt) < 7 * DAY);
-  const recommended = developments
+  const fresh = developments.filter(isFresh);
+  const week = fresh.filter((d) => now - Date.parse(d.evaluatedAt) < 7 * DAY);
+  const recommended = fresh
     .filter((d) => now - Date.parse(d.evaluatedAt) < RECOMMENDED_DAYS * DAY)
     .sort(byPriority)
     .slice(0, RECOMMENDED_MAX);
+  // Relevant work published before PaperPuffin started watching (found in a
+  // topic's first look-back): useful, but never presented as new.
+  const earlier = developments
+    .filter((d) => !isFresh(d) && now - Date.parse(d.evaluatedAt) < 60 * DAY)
+    .sort(byPriority)
+    .slice(0, EARLIER_MAX);
 
   const statuses = activeTopics.map((t) => ({ topic: t, diagnosis: topicStatus(t.id, runs).diagnosis }));
   const states = statuses.map((s) => s.diagnosis?.state ?? null);
@@ -178,11 +187,33 @@ export function Home() {
               />
             )}
           </div>
+
+          {earlier.length > 0 && (
+            <div className="mt-8">
+              <h2 id="earlier" className="font-display text-[18px] font-semibold text-ink">
+                Worth knowing from the past few months
+              </h2>
+              <p className="mt-0.5 text-[12.5px] text-ink-faint">
+                Relevant work published before PaperPuffin started watching your topics. Not new, but a good place to start.
+              </p>
+              <div className="mt-3 space-y-3">
+                {earlier.map((d) => (
+                  <PaperCard key={d.publication.id} item={d} />
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <aside className="min-w-0 space-y-5">
+          {/* A new topic's first look-back: how active it has been (two weeks after creation). */}
+          {activeTopics
+            .filter((t) => now - Date.parse(t.createdAt) < 14 * DAY)
+            .map((t) => (
+              <TopicActivity key={t.id} topic={t} compact />
+            ))}
           <Panel
-            title="Your weekly briefing"
+            title="New this week"
             action={
               <Link href="/briefings" className="text-[12px] font-medium text-accent hover:underline">
                 Open
@@ -203,7 +234,7 @@ export function Home() {
               </>
             ) : (
               <p className="text-[13px] leading-relaxed text-ink-muted">
-                Nothing new this week yet. Your briefing fills in as PaperPuffin finds papers for your topics.
+                Nothing new this week yet. PaperPuffin checks every day; quiet weeks are normal for focused topics.
               </p>
             )}
           </Panel>

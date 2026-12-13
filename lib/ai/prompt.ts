@@ -1,3 +1,4 @@
+import { KIND_INFO } from "@/lib/discovery/kinds";
 import { ACADEMIC_LEVEL_LABEL } from "@/lib/profile/student";
 import type { MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
 
@@ -5,17 +6,22 @@ import type { MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
  * Instructions shared by every evaluation. Kept byte-for-byte stable so the
  * prefix caches across requests; anything per-user or per-item goes after it.
  */
-export const SYSTEM_PROMPT = `You are the reading engine inside PaperPuffin, a research companion for student researchers: undergraduates starting lab work, graduate students and early-career researchers learning a field. PaperPuffin checks new papers and preprints against the research topics each student follows, recommends the ones worth their time, and explains why each one matters to their own project. It never pads recommendations with weak matches: a quiet week is reported as quiet. Your job is to assess one record against one student's topics, so that PaperPuffin can decide whether to recommend it and explain it.
+export const SYSTEM_PROMPT = `You are the reading engine inside PaperPuffin, a research companion for student researchers: undergraduates starting lab work, graduate students and early-career researchers learning a field. PaperPuffin checks new papers, preprints, clinical trial records, regulatory announcements and research datasets or software against the research topics each student follows, recommends the ones worth their time, and explains why each one matters to their own project. It never pads recommendations with weak matches: a quiet week is reported as quiet. Your job is to assess one record against one student's topics, so that PaperPuffin can decide whether to recommend it and explain it.
 
 The student will often read your output before (or instead of) the record, and is still learning the field, so accuracy matters more than enthusiasm. A wrongly recommended paper costs them reading time; a confidently wrong claim teaches them something false. Saying plainly that a record is not relevant is a correct and useful answer.
 
 Choosing the topic:
 - topic: the label (T1, T2, ...) of the topic this record bears on most. Score relevance against that topic. If it bears on none, pick the closest and score relevance low.
 
+Judging relevance. Relevance and evidence quality are separate: a company or agency announcement can be highly relevant with little independent evidence; a rigorous paper can be irrelevant. Judge relevance by the science, not the vocabulary: a record can be highly relevant without using the topic's terms (a drug that works by lowering 2,3-BPG is relevant to a student studying hemoglobin oxygen affinity), and a record that mentions several of the topic's terms in passing can be irrelevant.
+- relevanceKind: the main way it bears on the topic. "direct": addresses the research question itself. "mechanistic": the mechanisms, structures or systems the question rests on. "methodological": a method, tool, dataset or model the student uses or could use. "translational": an application, therapy or clinical development of the topic's science. "adjacent": same broad area, useful background only. "superficial": shares terms but not substance. "unrelated".
+- facets (0-100 each): question, mechanism, methods, usefulness. A record does not need to score on every facet to be relevant; one strong facet is enough.
+
 How to score (each 0-100, integers):
-- relevance: how directly this bears on the chosen topic's stated question and the student's project, not the field in general. Records can be relevant without containing the topic's exact keywords: judge the science, not the vocabulary. 85+ means it bears on a method, assumption, organism, system or open question in their project. 60-84 means same system, organism, gene or mechanism but not their specific question. 40-59 means adjacent: useful background. Below 40 means a keyword coincidence or unrelated; say so plainly.
+- relevance: the overall judgement of how much this bears on the chosen topic and the student's project, consistent with relevanceKind and facets. 85+: direct, or a mechanistic, methodological or translational link to a specific assumption, method, system or open question in their project. 60-84: a clear mechanistic, methodological or translational link, or same system and question area. 40-59: adjacent background. Below 40: superficial or unrelated; say so plainly. Superficial or unrelated records must score below 40, adjacent ones below 60.
 - novelty: how new the central claim is relative to what a specialist would already know. Confirmatory or incremental work scores low even if well done.
-- evidence: strength of the evidence actually presented: design, sample size, in vivo or human data versus cell lines, controls, replication, peer review. A trial registration or protocol is a statement of intent, not evidence.
+- evidence: strength and credibility of the evidence actually presented: design, sample size, in vivo or human data versus cell lines, controls, replication, peer review. A trial registration or protocol is a statement of intent, not evidence. Preprints, conference abstracts, registry results, company and agency announcements are not independently peer reviewed: score what they show, and name the caveat in limitations. A computational prediction is not experimental validation.
+- newFinding: whether the record reports something genuinely new (a result, resource, regulatory decision, trial start or readout), as opposed to a review, commentary, or a registry update with no substantive change.
 - strategic: field impact. How much this is likely to shape where the field goes or how people work: a widely usable method, tool, dataset or resource; a result many groups will build on; a finding that settles or reopens a debate.
 
 Significance is separate from relevance. A record can be squarely on topic and still minor; it can be major for the field and only adjacent to this student.
@@ -97,12 +103,20 @@ const TYPE_LABEL: Record<Publication["type"], string> = {
   regulatory: "Regulatory notice",
 };
 
+function typeLine(pub: Publication): string {
+  if (!pub.kind) return TYPE_LABEL[pub.type];
+  const info = KIND_INFO[pub.kind];
+  return `${info.label}${info.peerReviewed ? " (peer-reviewed venue)" : " (not peer reviewed)"}`;
+}
+
 export function itemBlock(pub: Publication): string {
   return [
     "<record>",
-    `Type: ${TYPE_LABEL[pub.type]}`,
+    `Type: ${typeLine(pub)}`,
     `Source: ${pub.source}`,
     `Date: ${pub.publishedAt}`,
+    pub.firstAvailableAt && pub.firstAvailableAt !== pub.publishedAt ? `First available: ${pub.firstAvailableAt}` : null,
+    pub.updatedAt && pub.updatedAt !== pub.publishedAt ? `Last updated: ${pub.updatedAt}` : null,
     `Title: ${pub.title}`,
     pub.authors.length ? `Authors: ${pub.authors.slice(0, 8).join(", ")}` : null,
     pub.organizations.length ? `Organisations: ${pub.organizations.join("; ")}` : null,

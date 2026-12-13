@@ -4,6 +4,10 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { evaluateNow } from "@/lib/ai/evaluate";
 import { generateGuide } from "@/lib/ai/student";
+import { averageCost, SPENDING_LIMIT_MESSAGE, withinOnDemandBudget } from "@/lib/ai/usage";
+import { ESTIMATE } from "@/lib/monitoring/cost";
+import type { AiErrorKind } from "@/lib/ai/failures";
+import { track } from "@/lib/analytics";
 import { requireReadyAccount } from "@/lib/auth/session";
 import { listTopics } from "@/lib/db/topics";
 import {
@@ -16,6 +20,7 @@ import {
   upsertPublications,
 } from "@/lib/db/evaluations";
 import { lookupPaper, searchLiterature, type SearchHit } from "@/lib/ingestion/europepmc";
+import { fetchPubMedRecord } from "@/lib/ingestion/pubmed";
 import type { PaperGuide, Publication } from "@/lib/types";
 
 /** On-demand "Explain this paper" assessments per user per day: the cost guard. */
@@ -39,17 +44,27 @@ export interface SearchPage {
   hits: SearchHit[];
   total: number;
   nextCursor: string | null;
+  /** Results come from PubMed alone because Europe PMC is unavailable. */
+  fallback?: "pubmed";
 }
 
 /** Live search of PubMed, PubMed Central and preprints via Europe PMC. */
 export async function searchAction(input: unknown): Promise<Result<SearchPage>> {
-  await requireReadyAccount();
+  const account = await requireReadyAccount();
   const parsed = searchSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "Enter something to search for." };
   const { query, cursor, ...filters } = parsed.data;
   const result = await searchLiterature(query, filters, { cursor });
+  // The query text is never recorded: only that a search happened.
+  if (!cursor) {
+    await track(account.id, "search", {
+      ok: result.ok,
+      results: result.ok ? result.total : null,
+      ...(result.ok && result.fallback ? { fallback: result.fallback } : {}),
+    });
+  }
   if (!result.ok) return { ok: false, error: result.reason };
-  return { ok: true, value: { hits: result.hits, total: result.total, nextCursor: result.nextCursor } };
+  return { ok: true, value: { hits: result.hits, total: result.total, nextCursor: result.nextCursor, fallback: result.fallback } };
 }
 
 // ----------------------------------------------------------- resolve a paper
@@ -70,15 +85,20 @@ async function resolvePublication(ref: z.infer<typeof paperRef>): Promise<Public
   const pmid = ref.id.match(/^pmid-(\d+)$/)?.[1];
   const ppr = ref.id.match(/^ppr-(.+)$/)?.[1];
   const other = ref.id.match(/^epmc-([A-Z]+)-(.+)$/);
-  const hit = pmid
-    ? await lookupPaper({ pmid })
-    : ppr
-      ? await lookupPaper({ source: "PPR", extId: ppr })
-      : other
-        ? await lookupPaper({ source: other[1], extId: other[2] })
-        : ref.doi
-          ? await lookupPaper({ doi: ref.doi })
-          : null;
+  if (pmid) {
+    // Europe PMC first (it knows open access); PubMed when Europe PMC is down.
+    const pub = (await lookupPaper({ pmid }))?.publication ?? (await fetchPubMedRecord(pmid));
+    if (!pub || pub.id !== ref.id) return null;
+    await upsertPublications([pub]);
+    return pub;
+  }
+  const hit = ppr
+    ? await lookupPaper({ source: "PPR", extId: ppr })
+    : other
+      ? await lookupPaper({ source: other[1], extId: other[2] })
+      : ref.doi
+        ? await lookupPaper({ doi: ref.doi })
+        : null;
   if (!hit || hit.publication.id !== ref.id) return null;
   await upsertPublications([hit.publication]);
   return hit.publication;
@@ -97,6 +117,7 @@ export async function toggleSaveAction(input: unknown, saved: boolean): Promise<
     saved,
     ...(saved ? { readingStatus: "to_read" as const } : {}),
   });
+  await track(account.id, "paper_saved", { saved, from: "library", kind: pub.kind ?? pub.type });
   revalidatePath("/", "layout");
   return { ok: true, value: { saved } };
 }
@@ -127,6 +148,12 @@ export async function markViewedAction(publicationId: string): Promise<void> {
   const [pub] = await publicationsByIds([String(publicationId)]);
   if (!pub) return;
   await setItemState(account.id, pub.id, { viewedAt: new Date().toISOString() });
+  const [item] = await itemsByIds(account.id, [pub.id]);
+  await track(account.id, "paper_opened", {
+    kind: pub.kind ?? pub.type,
+    recommended: Boolean(item),
+    discovery: item?.discovery ?? null,
+  });
 }
 
 // ------------------------------------------------------- AI explanations
@@ -155,12 +182,39 @@ export async function explainPaperAction(input: unknown): Promise<Result<{ id: s
   if (!pub) return { ok: false, error: "That paper could not be found at its source." };
   const topics = (await listTopics(account.id)).filter((t) => t.active);
   if (!topics.length) return { ok: false, error: "Follow at least one research topic first." };
-
-  const outcome = await evaluateNow(topics, pub, account.student);
-  if (!outcome.ok) return { ok: false, error: "PaperPuffin couldn't explain this paper right now. Try again shortly." };
+  const estimate = await averageCost("assessment", false, ESTIMATE.assessmentDirect);
+  const outcome = await withinOnDemandBudget({ workflow: "explain", stage: "assessment", userId: account.id }, estimate, account.isAdmin, () =>
+    evaluateNow(topics, pub, account.student, { workflow: "explain", userId: account.id }),
+  );
+  if (!outcome) return { ok: false, error: SPENDING_LIMIT_MESSAGE };
+  await track(account.id, "explain_requested", {
+    ok: outcome.ok,
+    relevance: outcome.ok ? outcome.assessment.relevance.score : null,
+    failure: outcome.ok ? null : (outcome.kind ?? null),
+  });
+  if (!outcome.ok) return { ok: false, error: explainFailure(outcome.kind) };
   await saveDirectAssessment(account.id, pub.id, topics[0].id, outcome.assessment);
   revalidatePath("/", "layout");
   return { ok: true, value: { id: pub.id } };
+}
+
+/** What a person is told when an explanation fails, by kind of failure. */
+function explainFailure(kind: AiErrorKind | undefined): string {
+  switch (kind) {
+    case "declined":
+      return "The AI service's safety checks declined to assess this paper, so PaperPuffin can't explain it automatically. You can still read it at its source.";
+    case "no_credit":
+    case "auth":
+      return "PaperPuffin's AI service is temporarily unavailable. Try again later.";
+    case "rate_limited":
+    case "overloaded":
+    case "network":
+      return "The AI service is busy right now. Try again in a few minutes.";
+    case "malformed":
+      return "PaperPuffin couldn't read the AI service's answer for this paper. Try again shortly.";
+    default:
+      return "PaperPuffin couldn't explain this paper right now. Try again shortly.";
+  }
 }
 
 /** A study guide at one explanation level, generated once and then cached. */
@@ -174,10 +228,17 @@ export async function generateGuideAction(
   const [item] = await itemsByIds(account.id, [String(publicationId)]);
   if (!item) return { ok: false, error: "Ask PaperPuffin to explain this paper first." };
   const cached = item.assessment.guides?.[parsedLevel.data];
+  await track(account.id, "guide_requested", { level: parsedLevel.data, cached: Boolean(cached) });
   if (cached) return { ok: true, value: cached };
 
   const topics = (await listTopics(account.id)).filter((t) => t.active);
-  const result = await generateGuide(item.publication, parsedLevel.data, { topics, student: account.student });
+  const result = await withinOnDemandBudget(
+    { workflow: "guide", userId: account.id, publicationId: item.publication.id },
+    ESTIMATE.guide,
+    account.isAdmin,
+    () => generateGuide(item.publication, parsedLevel.data, { topics, student: account.student, userId: account.id }),
+  );
+  if (!result) return { ok: false, error: SPENDING_LIMIT_MESSAGE };
   if (!result.ok) return { ok: false, error: result.reason };
   await saveGuide(account.id, item.publication.id, result.value);
   return { ok: true, value: result.value };

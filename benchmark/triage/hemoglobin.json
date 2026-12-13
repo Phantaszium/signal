@@ -1,0 +1,3298 @@
+{
+  "pmid-43099696": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record covers sickle cell disease pathogenesis and hydroxyurea therapy, which matches the student's interest in SCD therapeutics, though it is transcriptomic rather than focused on oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002125
+    },
+    "sonnet": null
+  },
+  "pmid-43092070": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record uses machine learning to classify alpha-thalassemia genotypes from routine blood counts, which shares only the hemoglobin/thalassemia theme with the student's focus on oxygen binding mechanisms and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002476
+    },
+    "sonnet": null
+  },
+  "pmid-43087923": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A review on sickle cell disease red cell function and hypoxia-induced sickling touches hemoglobin S polymerization and therapeutic applications the student cares about, though it focuses on rheology rather than oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002167
+    },
+    "sonnet": null
+  },
+  "pmid-43101003": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record covers clinical morbidity in sickle cell anemia tied to hemoglobin variants (HbS, HbF), which is a therapeutic and disease application the student listed, though it does not address oxygen affinity mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025330000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43105864": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical ophthalmology study of dry eye in beta-thalassemia patients, sharing only the thalassemia and hemoglobin terms with the student's hemoglobin oxygen-affinity and allosteric mechanism topic, and it does not address oxygen binding, molecular mechanisms, or simulation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002566
+    },
+    "sonnet": null
+  },
+  "pmid-43105755": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns glycaemic biomarkers for type 2 diabetes; HbA1c is glycated haemoglobin, sharing only the term haemoglobin with the student's oxygen-transport topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002483
+    },
+    "sonnet": null
+  },
+  "pmid-43105954": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns perioperative glycemic variability and surgical outcomes, which shares no meaningful mechanism, method, or application with hemoglobin oxygen binding beyond the word hemoglobin in HbA1c.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002575
+    },
+    "sonnet": null
+  },
+  "pmid-43105946": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns dietary patterns and haemoglobin concentration in blood donors for iron-deficiency screening, not the molecular oxygen binding, allostery, or hemoglobin structure central to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023370000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43105631": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns adolescent iron deficiency screening and treatment, which shares only the blood-related term hemoglobin with the student's hemoglobin oxygen-binding biophysics topic and has no mechanistic or methodological overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023380000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43101875": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper is epidemiological on infant anaemia and haemoglobinopathy screening, touching sickle cell disease and thalassaemia traits but not hemoglobin oxygen binding mechanisms, allostery, or simulations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002336
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Epidemiological study of anaemia and haemoglobinopathies (sickle cell, thalassaemia) in Omani infants; it covers the researcher's disease areas but has no oxygen-binding, structural or mechanistic content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004672
+    }
+  },
+  "pmid-43096802": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Case report on β-thalassemia trait and iron indices in pregnancy touches thalassemia and anemia but not hemoglobin oxygen affinity or allosteric mechanisms, so it is only loosely connected to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002049
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Case report on iron indices and reticulocyte hemoglobin in a thalassemia trait parturient; it does not address oxygen binding, allostery, structure, or modeling of hemoglobin.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003968
+    }
+  },
+  "nct-NCT07884773": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A clinical trial for beta-thalassemia therapy relates to hemoglobin disorders and the student's therapeutic interest, but it does not address oxygen binding, allosteric mechanisms, or hemoglobin structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002108
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Beta-thalassemia is a listed disease and HBB-related, but this trial tests drug combinations for transfusion dependence and hemoglobin levels without addressing oxygen binding, allostery, or hemoglobin structure.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004226
+    }
+  },
+  "pmid-43095673": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The case report describes a beta-globin variant (HbE-Saskatoon) co-inherited with HbS, directly touching on hemoglobin variants and sickle cell disease, though it lacks oxygen-affinity mechanistic data.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002019
+    },
+    "sonnet": null
+  },
+  "pmid-43105560": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns renal tubular lesions and SGLT2 inhibitor therapy; its only overlap with the hemoglobin topic is the shared term HbA1c, which is a superficial link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023270000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43105190": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This record concerns prediction models for biologic treatment response in Crohn's disease, which shares no mechanism, method, or application with hemoglobin oxygen binding; the only overlap is the incidental mention of hemoglobin as a predictor variable.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000259
+    },
+    "sonnet": null
+  },
+  "pmid-43105174": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a machine learning study of acute kidney injury in cirrhotic sepsis patients; it only shares hemoglobin as one routine lab variable and has no bearing on oxygen binding or hemoglobin mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002518
+    },
+    "sonnet": null
+  },
+  "pmid-43105110": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical laser surgery study for hepatic cysts that only mentions hemoglobin as a laser photothermal absorber, with no link to oxygen binding, allostery, or hemoglobin variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002517
+    },
+    "sonnet": null
+  },
+  "pmid-43105195": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns phagocytic clearance of erythrocytes and heme/iron handling after intracerebral hemorrhage, which shares only the hemoglobin-derived cargo theme and not oxygen binding, allostery, or hemoglobin structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002278
+    },
+    "sonnet": null
+  },
+  "pmid-43105484": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns sodium and fluid shifts in diabetic hyperglycemia; its only overlap with the hemoglobin oxygenation topic is that it measured blood hemoglobin levels as a hemodilution marker, not oxygen binding or transport.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002375
+    },
+    "sonnet": null
+  },
+  "pmid-43105128": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record covers cultured red blood cell manufacturing with a hemoglobin-oxygen dissociation assay as a functional readout, which touches the student's oxygen-transport interest and blood-therapy applications, though it does not study hemoglobin allostery or mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002553
+    },
+    "sonnet": null
+  },
+  "pmid-43105087": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns psychosocial stress, inflammatory and neuroendocrine markers, and cognitive aging; its only overlap with hemoglobin oxygenation is a passing mention of reduced hemoglobin levels as a stress-associated biomarker, not oxygen binding or transport mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002325
+    },
+    "sonnet": null
+  },
+  "pmid-43105024": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns pulmonary hemosiderosis diagnosis and treatment via cryobiopsy, sharing only the word hemoglobin/anemia context with the student's study of hemoglobin oxygen-binding biophysics and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002305
+    },
+    "sonnet": null
+  },
+  "pmid-43104912": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns gut microbiota and metabolomics in aplastic anemia treatment response, where 'hemoglobin' refers to blood hemoglobin level rather than oxygen binding or hemoglobin structure and function.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002611
+    },
+    "sonnet": null
+  },
+  "pmid-43104565": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is an obstetric case report on placenta percreta and hemorrhage management, which shares only the word hemoglobin-level decline with the student's molecular hemoglobin oxygen-affinity research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022510000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43104859": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This leukemia/HLH case report shares only the word hemoglobin as a lab value and has no bearing on hemoglobin oxygen binding, allostery, or sickle cell disease research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021760000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43104498": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a scoping review on gendered social determinants of blood donation; it touches hemoglobin only as a donor deferral criterion, not its oxygen-binding biology, mechanisms, or sickle cell/thalassemia research the student needs.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002469
+    },
+    "sonnet": null
+  },
+  "pmid-43104654": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns anti-VEGF cataract surgery in diabetic retinopathy; its only link to hemoglobin research is the shared term 'glycosylated hemoglobin A1c', which is unrelated to oxygen binding or hemoglobin structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002472
+    },
+    "sonnet": null
+  },
+  "pmid-43104518": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a review of cerebrovascular disease signalling; it mentions haemoglobin/haem-TLR4 signalling in haemorrhagic stroke, which shares only the term with the student's study of haemoglobin oxygen binding and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002452
+    },
+    "sonnet": null
+  },
+  "pmid-43104423": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns vitamin D and insulin requirements in type 1 diabetes, which shares no meaningful mechanism, method, or application with hemoglobin oxygen transport or sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023110000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43104347": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is an epidemiological study of anaemia prevalence and risk factors in pregnant women in Nigeria, which shares only the broad blood-related theme with hemoglobin oxygen binding mechanisms and does not address oxygen affinity, allostery, or hemoglobin structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002636
+    },
+    "sonnet": null
+  },
+  "pmid-43104391": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns sex hormone ratios and thromboelastography clot strength in diabetic men, which shares no mechanism, method, or application with hemoglobin oxygen binding beyond the word blood.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025330000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43104380": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns amputation risk in diabetic foot ulcers, which shares no meaningful mechanism, method, or application with hemoglobin oxygen binding; the only overlap is a mention of hemoglobin as a lab value.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002374
+    },
+    "sonnet": null
+  },
+  "pmid-43104275": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns anaemia diagnostic thresholds, smoking correction and mortality in NHANES, which shares only the haemoglobin term with the student's molecular study of oxygen binding and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002239
+    },
+    "sonnet": null
+  },
+  "pmid-43104228": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical trial of a Chinese herbal formula for chemotherapy-related GI symptoms in lung cancer; its only overlap with the hemoglobin oxygen-transport topic is the word 'hemoglobin' as a routine lab marker that showed no difference.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002645
+    },
+    "sonnet": null
+  },
+  "pmid-43103041": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns fresh whole blood versus albumin resuscitation in hemorrhagic shock and glycocalyx markers, which shares only the word blood and hemoglobin concentration with the student's study of hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024160000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43103883": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns hypospadias surgery outcomes and inflammatory-nutritional biomarkers in pediatric urology, sharing only the word 'hemoglobin' in the HALP score with the student's hemoglobin oxygen-transport research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00026220000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43102812": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is about abemaciclib dosing and treatment persistence in breast cancer; hemoglobin appears only as an exploratory covariate, not as a study of oxygen binding or hemoglobin biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002012
+    },
+    "sonnet": null
+  },
+  "pmid-43102595": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This spine surgery frailty and readmission study shares only generic clinical terms like hemoglobin A1c and blood pressure with the student's hemoglobin oxygen-binding research, so there is no real scientific link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002456
+    },
+    "sonnet": null
+  },
+  "pmid-43102295": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns adiponectin and mortality in hemodialysis patients, with no bearing on hemoglobin oxygen binding, allostery, or hemoglobin variants; the only overlap is the word hemoglobin as a covariate.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002507
+    },
+    "sonnet": null
+  },
+  "pmid-43102196": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns PCOS glycemic and lipid biomarkers; it shares only the word 'hemoglobin' via HbA1c, a glycation marker, with no bearing on oxygen binding or hemoglobin function.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002322
+    },
+    "sonnet": null
+  },
+  "pmid-43103513": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The record is about hypoxic Leydig cell steroidogenesis, which does not concern hemoglobin oxygen binding, but it uses bovine hemoglobin as a CO scavenger, a weak link to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002459
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper studies hypoxia-induced steroidogenic failure in Leydig cells, and hemoglobin appears only as a CO scavenger tool, not as a subject of oxygen binding or allostery.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004858
+    }
+  },
+  "pmid-43102107": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical oncology study of C-reactive protein and survival in urothelial carcinoma, with no bearing on hemoglobin oxygen binding, structure, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000231
+    },
+    "sonnet": null
+  },
+  "pmid-43101999": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns COVID-19 and thrombotic risk; its only link to the student's hemoglobin oxygen-transport topic is a passing mention of low hemoglobin as a biomarker, with no bearing on oxygen binding or hemoglobin biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002477
+    },
+    "sonnet": null
+  },
+  "pmid-43101840": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns oral semaglutide weight-loss response in obesity patients, which shares no meaningful mechanism, method, or application with hemoglobin oxygen binding or sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002358
+    },
+    "sonnet": null
+  },
+  "pmid-43101918": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns continuous glucose monitoring and glycemic instability in cystic fibrosis-related diabetes, sharing no meaningful mechanism, method, or application with hemoglobin oxygen transport beyond the word 'hemoglobin' in HbA1c context.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000249
+    },
+    "sonnet": null
+  },
+  "pmid-43101793": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical cohort study on transfusion thresholds and blood loss in traumatic brain injury, sharing only the word hemoglobin with the student's molecular oxygen-binding research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000261
+    },
+    "sonnet": null
+  },
+  "pmid-43101685": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This oncology study of metastatic triple-negative breast cancer prognosis has no bearing on hemoglobin oxygen binding, allostery, or hemoglobin variants, sharing only the word hemoglobin in a hemoglobin-albumin-lymphocyte-platelet index.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002635
+    },
+    "sonnet": null
+  },
+  "pmid-43102639": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Belzutifan (a HIF-2α inhibitor) safety signals for anaemia and hypoxia touch on haemoglobin and oxygenation, but the paper is pharmacovigilance and oncology rather than oxygen-binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023380000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Pharmacovigilance study of belzutifan adverse event reports (anemia, hypoxia) shares only the words hemoglobin/oxygenation, with no molecular, structural, or oxygen-binding content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004536
+    }
+  },
+  "pmid-43101594": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns a dietary spread for iron deficiency anemia in rats, sharing only the hemoglobin/anemia theme with the student's focus on hemoglobin oxygen binding mechanisms and structural biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000226
+    },
+    "sonnet": null
+  },
+  "pmid-43101007": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns prediabetes and food insecurity epidemiology; it only shares the word glycosylated hemoglobin (HbA1c test) with the student's hemoglobin oxygen-transport topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002343
+    },
+    "sonnet": null
+  },
+  "pmid-43101591": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns semaglutide and atrial fibrillation risk in diabetes and obesity trials, which shares no mechanism, method, or application with hemoglobin oxygen binding beyond the word 'glycated hemoglobin' used as a covariate.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002654
+    },
+    "sonnet": null
+  },
+  "pmid-43101509": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns nutritional anaemia treatment with guava juice and haemoglobin concentration levels, not hemoglobin's oxygen binding mechanisms, allostery, or variants studied by the student.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002508
+    },
+    "sonnet": null
+  },
+  "pmid-43101347": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a public health survey of university students' anemia, BMI, and lifestyle, with only a passing hemoglobin concentration measure and no link to oxygen binding mechanisms, allostery, or hemoglobin variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023520000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43100984": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a preoperative nomogram for perineural invasion in cholangiocarcinoma; it only shares the hemoglobin-related term MCHC as a routine lab variable, not any oxygen transport or hemoglobin mechanism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025120000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43101824": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns clinical intracerebral hemorrhage in erythrocytosis, but it touches hemoglobin variants with high oxygen affinity, a point tied to the student's oxygen-binding topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Mostly a clinical review of ICH in erythrocytosis, but it includes cases tied to high-oxygen-affinity hemoglobin variants, which touches the topic only peripherally.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00454
+    }
+  },
+  "pmid-43101378": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical case on rectal arteriovenous malformation and embolization; the only overlap with the student's topic is the word 'hemoglobin' as a lab value, with no bearing on oxygen binding or hemoglobin biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022360000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-43101618": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns hemolysis detection in blood gas specimens after dialysis, which shares only the blood-gas and hemoglobin-measurement context with the student's hemoglobin oxygen-binding research rather than its mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022490000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This is a clinical lab quality study on hemolysis detection in post-dialysis blood gas samples, sharing only the word hemoglobin with a topic on oxygen binding mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004368
+    }
+  },
+  "pmid-43100790": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns brain morphometric networks and cognition in type 2 diabetes, sharing only the word hemoglobin via glycated hemoglobin as a clinical marker, with no link to hemoglobin oxygen binding or related mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000242
+    },
+    "sonnet": null
+  },
+  "pmid-43100736": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns vitamin B12 status and erythrocyte indices in vegetarians, sharing only hemoglobin and red cell terms with the student's study of hemoglobin oxygen binding and allosteric mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00026660000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43098585": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about automated hematology analyzer interference from cold agglutinins and thalassemia screening indices, not the molecular mechanisms of hemoglobin oxygen binding or allosteric regulation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002357
+    },
+    "sonnet": null
+  },
+  "pmid-43095577": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns prognostic factors in stage IV lung cancer; it mentions hemoglobin levels only as a clinical lab marker, with no link to oxygen binding, allostery, or hemoglobin biophysics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002542
+    },
+    "sonnet": null
+  },
+  "pmid-43091882": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns population genetic variant interpretation of globin genes HBB and HBA1 in hemoglobinopathies, which touches the student's hemoglobin variant interest, though it does not address oxygen binding or allosteric mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022760000000000003
+    },
+    "sonnet": null
+  },
+  "nct-NCT06219239": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record covers gene therapy for beta-thalassemia using a hemoglobin variant (beta-A-T87Q globin, which alters oxygen affinity), which bears on the student's interest in hemoglobin variants and therapeutic applications for thalassemia and sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002075
+    },
+    "sonnet": null
+  },
+  "nct-NCT07797582": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a behavioral mindfulness trial for pain and sleep in sickle cell disease patients, sharing only the disease name with the student's molecular study of hemoglobin oxygen affinity and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001898
+    },
+    "sonnet": null
+  },
+  "nct-NCT07887932": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns tinnitus phenotyping in ENT patients, which shares no mechanism, method, or application with hemoglobin oxygen binding or sickle cell research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001876
+    },
+    "sonnet": null
+  },
+  "nct-NCT04397263": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A guselkumab Crohn's disease safety trial shares no meaningful mechanism, method, or application with hemoglobin oxygen binding research; only the generic word 'hematology' appears in an outcome measure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019820000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43091565": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns obstetric uterotonic drugs (carbetocin vs oxytocin) for cesarean delivery, with hemoglobin only as a secondary blood-loss measure, and does not bear on hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002455
+    },
+    "sonnet": null
+  },
+  "pmid-43100981": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The photoacoustic breast imaging review shares only hemoglobin oxygenation as a measured contrast, not the molecular oxygen-binding mechanisms the student studies, though it could contain relevant hemoglobin saturation methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002229
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers photoacoustic imaging of breast cancer and only uses hemoglobin absorption as an imaging contrast, with no link to hemoglobin oxygen binding mechanisms, allostery, variants or sickle cell disease.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004478
+    }
+  },
+  "pmid-43092927": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This is a pediatric infant formula nutrition trial on growth and hormones; it only mentions hemoglobin as a routine blood measure, with no link to hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000237
+    },
+    "sonnet": null
+  },
+  "nct-NCT05891249": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The trial concerns beta-thalassemia, a hemoglobin disorder the student lists, but it is a clinical anemia treatment study that does not address oxygen binding mechanisms, hemoglobin structure, or allosteric regulation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002009
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Luspatercept trial in beta-thalassemia (a listed disease) addresses anemia and erythropoiesis, not hemoglobin oxygen binding or allostery, so only a loose disease-level link to the topic.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003958
+    }
+  },
+  "pmid-43090876": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns osteopontin as a biomarker in endometrial cancer; its only overlap with the hemoglobin topic is the incidental mention of glycated hemoglobin as a covariate.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002243
+    },
+    "sonnet": null
+  },
+  "pmid-43090815": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns prognostic factors for intracerebral hemorrhage in hemodialysis patients, with no connection to hemoglobin oxygen binding, allostery, or hemoglobinopathies beyond unrelated clinical context.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016930000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT06992115": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a dietary intervention trial in multiple sclerosis, with no bearing on hemoglobin oxygen binding, allostery, or hemoglobin variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020060000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43094105": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns transfusion strategy in trauma resuscitation, sharing only the word hemoglobin/hemoglobin levels with the student's molecular study of oxygen binding and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002319
+    },
+    "sonnet": null
+  },
+  "nct-NCT03948867": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A sickle cell disease hydroxyurea stroke-prevention trial touches the student's therapeutic interest in sickle cell disease, but it does not address hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001995
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical hydroxyurea trial in sickle cell anemia (stroke risk via TCD) is disease-adjacent to the sickle cell therapeutic interest but has no hemoglobin oxygen-binding or structural content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00409
+    }
+  },
+  "pmid-43089690": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This Madagascar nutrition and anaemia rehabilitation study shares only the general word haematological with the student's molecular study of hemoglobin oxygen binding and has no mechanistic, methodological, or therapeutic link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002347
+    },
+    "sonnet": null
+  },
+  "pmid-43086171": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about diabetic striatopathy from hyperglycemia correction; it only shares the term glycated hemoglobin (HbA1c) with the student's hemoglobin oxygen-binding topic, with no bearing on oxygen affinity or hemoglobin mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020820000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43085780": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns vacuum-assisted kidney stone surgery; its only overlap with the student's hemoglobin oxygenation topic is the shared word 'hemoglobin' as a postoperative lab value.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002618
+    },
+    "sonnet": null
+  },
+  "nct-NCT07389109": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "A long-term safety trial of a topical acne gel has no bearing on hemoglobin oxygen binding, allostery, or sickle cell therapeutics beyond the generic word 'trial'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021930000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07837323": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a dietary oil trial in fatty liver disease; its only link to the hemoglobin oxygenation topic is the shared term 'glycated hemoglobin' (HbA1c), which is a different science.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020470000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43087667": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns glycemic control and diabetes treatment in hematologic cancer patients, sharing only the word 'hemoglobin' via HbA1c with the student's hemoglobin oxygen-transport research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002413
+    },
+    "sonnet": null
+  },
+  "nct-NCT03935854": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a ketogenic diet trial in psychiatric patients with metabolic outcomes, with no bearing on hemoglobin oxygen binding, allosteric regulation, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020620000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07857538": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns perioperative prewarming and peripheral perfusion after colon surgery, with no bearing on hemoglobin oxygen binding, allosteric mechanisms, or hemoglobin variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002108
+    },
+    "sonnet": null
+  },
+  "pmid-43095272": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns testicular tissue transplantation for fertility preservation; its only link to the hemoglobin topic is that the patient had sickle cell disease, not any shared mechanism or method.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002477
+    },
+    "sonnet": null
+  },
+  "pmid-43097300": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns an adjunctive ursodeoxycholic acid trial for glycemic control in type 2 diabetes; the only overlap with the hemoglobin topic is the HbA1c glycated hemoglobin marker, which is a clinical biomarker rather than hemoglobin oxygen transport or structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002544
+    },
+    "sonnet": null
+  },
+  "nct-NCT05937685": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a behavioral hypertension trial in cardiovascular patients, with no connection to hemoglobin oxygen binding, allosteric mechanisms, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019820000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT06218355": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns postpartum telemedicine care delivery and maternal morbidity, with no link to hemoglobin oxygen binding, allosteric mechanisms, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001889
+    },
+    "sonnet": null
+  },
+  "nct-NCT07820111": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This GLP-1 receptor agonist obesity trial shares no mechanism, method, or application with hemoglobin oxygen binding; only the word 'HbA1c' appears, which is a superficial overlap.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002549
+    },
+    "sonnet": null
+  },
+  "pmid-42737656": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies how gentamicin binds adult hemoglobin, alters oxygen equilibrium curves and oxygen affinity, and affects heme oxidation and structure, which directly overlaps the student's hemoglobin oxygenation and oxygen affinity topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002525
+    },
+    "sonnet": null
+  },
+  "pmid-42898797": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record engineers a hemoglobin variant with altered oxygen affinity using molecular dynamics and binding free energy methods, closely matching the student's interest in hemoglobin variants, computational modeling, and oxygen transport therapeutics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023160000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-43087706": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns prosaposin, diabetes and nerve conduction; its only link to the hemoglobin topic is the shared HbA1c marker, a glycated hemoglobin diagnostic measure unrelated to oxygen binding or hemoglobin structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002472
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1309232": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The review addresses HbS polymerization, the R-state Val1α allosteric pocket, and hemoglobin oxygen-affinity modulators for sickle cell disease, overlapping the student's allosteric and therapeutic interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002568
+    },
+    "sonnet": null
+  },
+  "pmid-42719225": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record concerns high oxygen affinity hemoglobin variants and their clinical consequences, which bears directly on the student's interest in hemoglobin variants and oxygen affinity, though it is a clinical commentary with no abstract.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016610000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42927570": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper studies a drug binding human hemoglobin with structural and thermodynamic analysis, touching hemoglobin structure and ligand interaction relevant to the student's hemoglobin-focused topic, though it does not address oxygen affinity or allostery directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002365
+    },
+    "sonnet": null
+  },
+  "pmid-42839848": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly studies hemoglobin oxygen affinity (P50), cooperativity, PLP/allosteric modulation, and structural properties of human and bovine hemoglobin, matching the student's topic closely.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00026710000000000004
+    },
+    "sonnet": null
+  },
+  "nct-NCT05795140": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This trial concerns the complement inhibitor iptacopan in atypical hemolytic uremic syndrome, with no bearing on hemoglobin oxygen binding, its allosteric regulation, or sickle cell disease or thalassemia.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002726
+    },
+    "sonnet": null
+  },
+  "pmid-42836992": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "A case report of a low-oxygen-affinity hemoglobin variant directly concerns hemoglobin oxygen affinity and variants, though the clinical context is diabetic ketoacidosis and the abstract is missing.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016410000000000003
+    },
+    "sonnet": null
+  },
+  "nct-NCT05675436": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The trial measures hemoglobin oxygen affinity via p50 in sickle cell disease patients treated with mitapivat, directly matching the student's interest in oxygen affinity, allosteric regulation, and SCD therapeutics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002391
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1325386": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record discusses hemoglobin-based oxygen carriers and oxygen affinity and unloading as determinants of delivery, which bears on the student's interest in hemoglobin oxygen affinity and therapeutic applications, though it is framed around clinical oxygen therapeutics rather than molecular mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000262
+    },
+    "sonnet": null
+  },
+  "pmid-43027383": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies 2,3-DPG, the key allosteric modulator of hemoglobin-oxygen affinity, and its depletion during RBC storage, which directly bears on oxygen dissociation and unloading relevant to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000227
+    },
+    "sonnet": null
+  },
+  "pmid-42687589": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "Describes a novel beta-globin variant that increases oxygen affinity and destabilizes hemoglobin via heme interaction, directly matching the student's focus on oxygen affinity, hemoglobin variants, and HBB mutations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002078
+    },
+    "sonnet": null
+  },
+  "pmid-42953670": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "methodological",
+      "reason": "The record models oxygen-hemoglobin binding dynamics with a computational agent-based approach, which bears on the student's interest in computational models of oxygen affinity and cooperative binding, though the abstract is absent.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001625
+    },
+    "sonnet": null
+  },
+  "pmid-42872021": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The paper examines fetal hemoglobin oxygen affinity and the HbF-to-HbA transition, which bears on hemoglobin oxygen transport and clinical hemoglobin biology, though it focuses on neonatal transfusion outcomes rather than molecular oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00026680000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42876045": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns food-processing modification of porcine hemoglobin with EGCG for sausage texture, not oxygen binding, allosteric regulation, or hemoglobin variants relevant to oxygen transport or sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002299
+    },
+    "sonnet": null
+  },
+  "pmid-42876272": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers sickle cell disease, hemoglobin S polymerization, and therapeutic strategies, which connect to the student's interest in hemoglobin variants and therapeutic applications for sickle cell disease, though it does not address oxygen affinity mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023760000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42880978": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record is a clinical trial of voxelotor, a hemoglobin S polymerization/oxygen-affinity modulator, in sickle cell disease, which bears on the student's interest in therapeutic applications for sickle cell disease and hemoglobin oxygen affinity.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024270000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42813594": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "Uses hemoglobin crystals to study X-ray radiation damage in serial femtosecond crystallography, which is a structural method only loosely connected to the student's oxygen-binding and allosteric mechanism focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019930000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Uses hemoglobin crystals as a model for XFEL radiation damage, not oxygen binding, though it offers structural data and MD simulation methods that could be marginally useful.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003866
+    }
+  },
+  "pmid-42820981": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "Myoglobin is a close globin oxygen-binding homolog, and the study examines oxygenated-state stability, autoxidation and drug-protein interactions, with an explicit parallel to hemoglobin work.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002239
+    },
+    "sonnet": null
+  },
+  "pmid-42732535": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers hemoglobin biology beyond erythrocytes, including non-erythroid functions and tumor expression, which only loosely touches the student's focus on oxygen affinity, allosteric regulation, and erythroid variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000211
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of non-erythroid and tumor hemoglobin expression covers oxygen storage and hypoxia roles but not oxygen-binding mechanisms, allostery, variants, or sickle cell disease, so it is only loosely related.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00424
+    }
+  },
+  "pmid-42922501": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The preprint addresses therapeutic gene editing for sickle cell disease and reports sickling reduction and bulk oxygen affinity, which matches the student's stated interest in SCD therapeutic applications.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000338
+    },
+    "sonnet": null
+  },
+  "nct-NCT06023199": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Voxelotor is a hemoglobin modulator that increases oxygen affinity via allosteric stabilization of oxygenated HbS, bearing on the student's interest in therapeutic applications for sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001955
+    },
+    "sonnet": null
+  },
+  "pmid-42724164": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The paper studies how temperature and oxygenation state alter hemoglobin's spectral properties and heme chemistry, touching on oxygenated versus deoxygenated structural states, though not on the student's core focus of oxygen affinity and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002295
+    },
+    "sonnet": null
+  },
+  "pmid-42810305": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "The record concerns hemoglobin oxidation and heme-adjacent dynamics via molecular dynamics, which overlaps with the student's MD and hemoglobin structural interests, but the focus is food lipid oxidation rather than oxygen affinity or allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021810000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Food-science study of polyphenols limiting hemoglobin-mediated lipid oxidation, but it uses molecular dynamics on Hb beta and examines metHb/oxyHb and heme-pocket dynamics, which overlap loosely with the researcher's methods and system.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004392
+    }
+  },
+  "pmid-43011352": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns aldose reductase inhibitors for diabetes; its only overlap with the hemoglobin topic is incidental mention of haemoglobin levels and general molecular dynamics methods, not oxygen binding or hemoglobin mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002793
+    },
+    "sonnet": null
+  },
+  "pmid-42913682": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The trial treats sickle cell disease, a hemoglobin disorder the student named, and touches on 2,3-DPG levels, though it centers on pyruvate kinase activation rather than oxygen binding mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002424
+    },
+    "sonnet": null
+  },
+  "pmid-42852398": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns NIRS-based tissue oxygen saturation estimation confounded by skin melanin, which shares only the general oxygenation theme with the student's molecular study of hemoglobin oxygen binding and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002124
+    },
+    "sonnet": null
+  },
+  "pmid-42866185": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Voxelotor is an allosteric hemoglobin modulator that raises oxygen affinity, and this clinical study addresses therapeutic applications for sickle cell disease, which the student asked about.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0003377
+    },
+    "sonnet": null
+  },
+  "pmid-42727417": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record studies sickling tendency in sickle cell disease via oxygen gradient ektacytometry and includes 2,3-DPG, a key modulator of hemoglobin oxygen affinity mentioned in the topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002377
+    },
+    "sonnet": null
+  },
+  "pmid-42966281": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record is a crystal structure study of avian hemoglobin quaternary states and phosphate (IPP) binding, directly bearing on allosteric regulation and oxygen affinity mechanisms in hemoglobin.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002087
+    },
+    "sonnet": null
+  },
+  "pmid-43066506": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The paper models hemoglobin polymerization-driven erythrocyte sickling with a kinetic model and PK/PD for antisickling drugs like voxelotor, which directly touches the student's sickle cell therapeutic and computational interests, though it does not focus on oxygen affinity mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002344
+    },
+    "sonnet": null
+  },
+  "pmid-42982414": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns methemoglobinemia from CYB5R3 deficiency, a hemoglobin redox/oxygen transport disorder, which touches the student's hemoglobin variant interests but not oxygen affinity, cooperativity, or allosteric mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Methemoglobinemia (Fe3+ heme impairing oxygen transport, with HBA/HBB screening and a CYB5R3 variant) is a hemoglobin disorder related to oxygen transport, though it is a clinical case report rather than oxygen-binding mechanism work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00505
+    }
+  },
+  "pmid-42905989": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A paleophysiology review that mentions hemoglobin affinity, Bohr effect and O2 transport in sauropods, but it is not about hemoglobin biochemistry or molecular mechanisms and may only touch the topic speculatively.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002255
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of sauropod cardiovascular physiology that only briefly discusses hemoglobin affinity and Bohr/Haldane effects as comparative adaptations, not the molecular mechanisms, variants or simulations the student studies.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00449
+    }
+  },
+  "pmid-43041945": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers hemoglobin oxygen affinity allosteric activators and hypoxia tolerance, which touch the student's topic, but its focus is HIF signaling and hypoxic training rather than hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002254
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review is mainly about HIF signaling and hypoxia tolerance but briefly covers hemoglobin oxygen affinity allosteric activators and pyruvate kinase activators, which touch on therapeutic modulation of Hb affinity.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004488
+    }
+  },
+  "nct-NCT05031780": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A Phase 2/3 trial of mitapivat for sickle cell disease addresses a therapeutic application the student explicitly requested, though it does not study oxygen binding mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020830000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42690431": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns MRI measures of hemoglobin oxygenation-related signals (T2*, BOLD-like) in exercising muscle, which touches on hemoglobin oxygenation but not on the student's molecular or allosteric mechanisms of hemoglobin oxygen binding.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002402
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Muscle MRI (T2*) study of exercise responses that only mentions hemoglobin oxygenation as a signal source, with no molecular, structural, or oxygen-affinity content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004474
+    }
+  },
+  "pmid-42921219": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about a plant extract's anticancer activity against EGFR; its only overlap with the hemoglobin oxygenation topic is incidental hemoglobin level restoration in tumor-bearing mice and generic molecular dynamics use.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1327831": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint examines ITPP, an allosteric effector of hemoglobin oxygen affinity, and whether it acts intracellularly on hemoglobin and alters oxygenation, which directly matches the student's focus on allosteric regulation and oxygen binding.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002189
+    },
+    "sonnet": null
+  },
+  "pmid-42836422": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns anti-inflammatory essential oil effects on COX-2 and liver/kidney markers; it only shares hemoglobin as a blood marker measured in rats, with no bearing on oxygen binding, allostery, or hemoglobin mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023480000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42673532": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This ECMO device study shares only the word oxygenation and incidental plasma free hemoglobin measurements with the student's molecular study of hemoglobin oxygen affinity and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020920000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT03814746": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A Phase 3 sickle cell disease therapy trial touches the student's therapeutic interest, but it concerns vaso-occlusion and P-selectin blockade rather than hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019580000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Sickle cell therapeutic trial of an anti-P-selectin antibody targeting vaso-occlusion, not hemoglobin oxygen binding or allostery, though it matches the sickle cell therapy interest.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003906
+    }
+  },
+  "pmid-42721489": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns sickle cell disease therapy via endothelin blockade, which touches the student's interest in sickle cell applications but not hemoglobin oxygen affinity, allostery, or molecular mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002154
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review of endothelin receptor antagonism as SCD therapy; it concerns sickle cell therapeutics, which the student cares about, but not hemoglobin oxygen binding, allostery or structure, so the link is only adjacent.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004368
+    }
+  },
+  "pmid-42940733": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns hypoxemia after Glenn palliation in a cardiac physiology model with machine learning, sharing only the general oxygen-saturation theme with the student's hemoglobin oxygen-binding molecular mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000245
+    },
+    "sonnet": null
+  },
+  "nct-NCT06439082": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The trial studies a P-selectin antibody for sickle cell vaso-occlusive crises, a therapeutic application of hemoglobin disease research but not about oxygen binding mechanisms or hemoglobin structure.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002012
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Sickle cell therapeutic trial of crizanlizumab (P-selectin inhibitor targeting vaso-occlusion) is on the disease in the topic but not hemoglobin oxygen binding or allostery, so only loosely related.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004094
+    }
+  },
+  "pmid-42861623": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper concerns clinical blood-gas measurement artifacts and fetal hemoglobin physiology, which touches oxygen binding and temperature effects on PaO2 but does not study hemoglobin oxygen affinity mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002521
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical blood-gas study linking PaO2 to saturation via temperature effects on oxygen affinity and fetal hemoglobin's higher affinity, which bears on the oxygen dissociation curve and hemoglobin variants, though it is not molecular or mechanistic work.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.005142
+    }
+  },
+  "nct-NCT07566494": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A phase 1 trial of a curcumin gel in sickle cell disease touches the student's SCD therapeutic interest and red cell health, but it does not study hemoglobin oxygen binding or allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024410000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Phase 1 safety trial of transdermal curcuminoids in sickle cell disease, a therapeutic application the student names, but it has no stated link to hemoglobin oxygen affinity, allostery or molecular mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004972
+    }
+  },
+  "pmid-42935009": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record reports venous oxygen tension and saturation reductions and methaemoglobin formation from heated tobacco use, which touches hemoglobin oxygenation indirectly, but it is a clinical cardiovascular study without hemoglobin mechanism, allostery, or variant analysis.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002608
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A clinical study of heated tobacco effects on endothelial function that incidentally measures methaemoglobin and venous blood gas, with no work on hemoglobin oxygen binding mechanisms, allostery, variants or modeling.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.005026
+    }
+  },
+  "pmid-43068104": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This COPD and sarcopenia clinical study only touches hemoglobin as a routine blood marker and blood gases, with no bearing on hemoglobin oxygen binding mechanisms, variants, or simulations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000238
+    },
+    "sonnet": null
+  },
+  "pmid-42725021": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns blood gas changes and acidosis during adrenaline-treated CPR in pigs, sharing only the word hemoglobin with the student's topic of molecular oxygen binding and allosteric regulation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002333
+    },
+    "sonnet": null
+  },
+  "nct-NCT06964620": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "This diabetes trial measures HbA1c as a glycemic marker and does not involve hemoglobin oxygen binding, allostery, or hemoglobin variants, so the shared term is superficial.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023830000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42676613": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical ICU stay prediction nomogram for acute myocardial infarction; it only touches on hemoglobin-related terms (pH, PaCO2, MCHC) as routine lab predictors, with no link to hemoglobin oxygen binding mechanisms or the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002735
+    },
+    "sonnet": null
+  },
+  "nct-NCT05726136": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns perioperative fluid challenges and plasma volume expansion; it only uses hemoglobin as a dilution indicator and does not address hemoglobin oxygen binding, allostery, or variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001989
+    },
+    "sonnet": null
+  },
+  "pmid-43062919": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns photoacoustic imaging reconstruction of hemoglobin and lipid distributions in plaques, sharing only the hemoglobin term with the student's study of oxygen binding and allosteric hemoglobin mechanisms, so there is no meaningful mechanistic or methodological link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002324
+    },
+    "sonnet": null
+  },
+  "pmid-42970331": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record measures 2,3-DPG levels and erythrocyte function in salvaged blood, which touches on the 2,3-BPG regulation of hemoglobin oxygen affinity in the student's topic, though the study is clinical blood-banking rather than molecular oxygen binding.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002603
+    },
+    "sonnet": null
+  },
+  "nct-NCT04610866": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A long-term safety trial of mitapivat in sickle cell disease addresses a therapeutic application the student listed, though it does not study oxygen binding mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002263
+    },
+    "sonnet": null
+  },
+  "pmid-42876922": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical study of CO2 and noninvasive ventilation outcomes in COPD, sharing only superficial terms like PaCO2 and hemoglobin-adjusted covariates with the student's hemoglobin oxygen-binding research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024040000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42777127": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns ECMO membrane lung CO2 removal and dead space in COVID-19 patients, sharing only general gas-exchange and hemoglobin saturation terms with the student's hemoglobin oxygen-binding biophysics topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022730000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07796542": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Wearable anemia screening touches hemoglobin and oxygen saturation measurement but does not study hemoglobin oxygen binding mechanisms, so the link to the student's molecular topic is weak.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021020000000000001
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "Smartwatch-based deep learning screening for anemia uses hemoglobin concentration only as a reference label and does not address hemoglobin oxygen binding, allostery, variants, or molecular mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004234
+    }
+  },
+  "pmid-42938233": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about neonatal surfactant decisions and inflammatory blood indices in preterm infants; its only overlap with the hemoglobin oxygenation topic is incidental mention of hemoglobin levels as a clinical variable, not oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000265
+    },
+    "sonnet": null
+  },
+  "pmid-42973171": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns Te-based p-type semiconductor films for infrared photodetectors, sharing no mechanism, method, or application with hemoglobin oxygen binding; the only overlap is the word 'oxygen' in an oxidation context.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002202
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1368994": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns fNIRS haemodynamic and autonomic signals during peroneal nerve stimulation after stroke, sharing only the word haemoglobin with the student's molecular study of hemoglobin oxygen binding.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024870000000000003
+    },
+    "sonnet": null
+  },
+  "nct-NCT04628481": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a Phase 2 trial of ladarixin preserving beta-cell function in type 1 diabetes, which shares no meaningful mechanism, method, or application with hemoglobin oxygen binding research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019470000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT07447817": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a myelofibrosis drug trial on selinexor and pacritinib, with no bearing on hemoglobin oxygen binding, allosteric mechanisms, or sickle cell or thalassemia research, despite the shared word 'anemia'.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001991
+    },
+    "sonnet": null
+  },
+  "pmid-42798833": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The review covers wearable ultrasound and photoacoustic imaging devices; its only link to hemoglobin oxygenation is passing mention of hemoglobin-based optical contrast, with no bearing on oxygen binding mechanisms, allostery, or hemoglobin variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002124
+    },
+    "sonnet": null
+  },
+  "pmid-43099268": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is about clinical diagnosis of erythrocytosis via red cell mass measurement, which touches hemoglobin and oxygen affinity (p50) only peripherally and not the molecular mechanisms or variants the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002494
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Erythrocytosis work-up uses p50/COHb (hemoglobin oxygen affinity) to screen for high-affinity variants, but the study centers on isotopic red cell mass, not hemoglobin oxygen binding mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.005048
+    }
+  },
+  "nct-NCT06967259": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a Phase 1 safety trial of ENA-001 for opioid-induced respiratory depression, which shares no clear mechanism, method, or application with hemoglobin oxygen binding and transport.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001999
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1327772": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about fNIRS-based machine learning for tinnitus severity; it only shares the term cerebral hemoglobin oxygenation (neuroimaging signal), not the molecular oxygen-binding biology of hemoglobin.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020960000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-43058858": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns household animal-source food allocation and child nutrition in Kenya; the only overlap with the hemoglobin topic is measuring hemoglobin levels as a nutritional marker, not hemoglobin oxygen binding biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022920000000000001
+    },
+    "sonnet": null
+  },
+  "nct-NCT05971433": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns cardiovascular and sleep outcomes in combat-injured service members, with no connection to hemoglobin oxygen binding, its allosteric mechanisms, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002335
+    },
+    "sonnet": null
+  },
+  "pmid-43087854": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a photodynamic therapy case report for a facial melanocytic nevus; it only shares a passing measurement of hemoglobin oxygenation via spectroscopy, not the hemoglobin oxygen-binding mechanisms the student studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023920000000000001
+    },
+    "sonnet": null
+  },
+  "nct-NCT07824674": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a clinical trial of sildenafil for exercise capacity in pulmonary arterial hypertension, which does not involve hemoglobin oxygen binding, allosteric mechanisms, or sickle cell or thalassemia.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019559999999999998
+    },
+    "sonnet": null
+  },
+  "nct-NCT07950605": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns gait retraining for knee cartilage health in older adults, which shares no mechanism, method, or application with hemoglobin oxygen binding or sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019170000000000002
+    },
+    "sonnet": null
+  },
+  "nct-NCT06421987": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns NIRS measurement of cerebral blood flow and oxygenation in Hodgkin lymphoma survivors after chest radiation, sharing only the general theme of oxygenation with the student's hemoglobin oxygen-binding biophysics project.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002299
+    },
+    "sonnet": null
+  },
+  "nct-NCT05663931": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns a hospital discharge toolkit for type 2 diabetes glucose control, sharing no mechanism, method, or application with hemoglobin oxygen transport research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017680000000000001
+    },
+    "sonnet": null
+  },
+  "nct-NCT07514338": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This trial studies KL1333 (napazimone) for primary mitochondrial disease fatigue, which does not bear on hemoglobin oxygen binding, allostery, or hemoglobinopathies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001946
+    },
+    "sonnet": null
+  },
+  "pmid-42718929": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is about photoacoustic endoscopy imaging hardware and clinical translation; it mentions hemoglobin oxygenation only as an imaging contrast, with no link to hemoglobin's oxygen-binding mechanisms, allostery, or variants.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000206
+    },
+    "sonnet": null
+  },
+  "nct-NCT07696988": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns peripheral nerve stimulation for limb vascular function in amputees and diabetics, which shares only tangential tissue oxygenation terms with the student's hemoglobin oxygen-binding biophysics topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020009999999999998
+    },
+    "sonnet": null
+  },
+  "nct-NCT06347094": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a dietary polyphenol and cardiometabolic risk trial, which shares no mechanism, method, or application with hemoglobin oxygen binding or sickle cell research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002167
+    },
+    "sonnet": null
+  },
+  "nct-NCT03299049": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is an HIV antiretroviral trial of cabotegravir and rilpivirine, with no bearing on hemoglobin oxygen binding, allostery, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024670000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42762330": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns HbA1c glycation and erythrocyte oxygenation-linked glucose uptake, which touches hemoglobin oxygenation via band 3 and hypoxia, but its core topic is glycaemic biomarkers rather than oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review on HbA1c glycation and erythrocyte glucose metabolism linked to hemoglobin oxygenation state via band 3, but it does not address oxygen binding mechanisms, allostery or variants.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004364
+    }
+  },
+  "nct-NCT05568225": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Etavopivat is a pyruvate kinase activator that raises red cell 2,3-BPG and can lower hemoglobin oxygen affinity, but this MDS anemia trial record does not describe that mechanism.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00034710000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Etavopivat is a PKR activator that lowers 2,3-DPG and is developed for sickle cell disease, which touches hemoglobin oxygen affinity, but this trial studies anemia in MDS and does not measure hemoglobin oxygen binding.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004012
+    }
+  },
+  "nct-NCT03741283": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns nutrition and medication optimisation in older acute medical patients, with no bearing on hemoglobin oxygen binding, allostery, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002135
+    },
+    "sonnet": null
+  },
+  "nct-NCT04576455": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is an oncology trial of giredestrant in ER-positive breast cancer, which shares no meaningful mechanism, method, or application with hemoglobin oxygen transport or sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000216
+    },
+    "sonnet": null
+  },
+  "nct-NCT06370884": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns fecal microbiota transplantation for C. difficile and colon surgery, with no connection to hemoglobin oxygen binding, its mechanisms, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002517
+    },
+    "sonnet": null
+  },
+  "nct-NCT07073781": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a probiotic trial for cognition and metabolic health, sharing no meaningful mechanism, method, or application with hemoglobin oxygen binding or sickle cell disease.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000205
+    },
+    "sonnet": null
+  },
+  "nct-NCT03593746": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is a trial of exercise training and LED therapy in type 2 diabetes, sharing no meaningful mechanism, method, or system with hemoglobin oxygen binding research beyond the general word oxygen-free context.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002339
+    },
+    "sonnet": null
+  },
+  "nct-NCT04293224": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "This dietary weight-loss trial in obesity has no bearing on hemoglobin oxygen binding, its mechanisms, or hemoglobin disorders.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020280000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-29489205": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record is a clinical overview of sickle cell disease, which the student lists as a target disorder and therapeutic application, though it lacks the molecular oxygen-binding mechanism focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000211
+    },
+    "sonnet": null
+  },
+  "pmid-42794599": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers hemoglobin in sickle cell disease and thalassemia with hypoxia and therapeutic Hb-targeting, which touches the student's disease and therapeutic interests, though it focuses on pulmonary vascular remodeling rather than oxygen binding mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002434
+    },
+    "sonnet": null
+  },
+  "pmid-42776914": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review addresses sickle cell disease clinical phenotype and HbF modulation, which relates to the student's interest in hemoglobin variants and therapeutic applications for sickle cell disease, though it does not cover oxygen binding mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022360000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-30725815": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The record covers sickle cell trait clinically (genotype, carrier state, complications) rather than oxygen binding mechanisms, but it touches the sickle beta-globin variant and sickle cell disease the student is interested in, so a full read is warranted.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021470000000000001
+    },
+    "sonnet": null
+  },
+  "pmid-42949601": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a bioethics commentary on the word 'cure' in sickle cell gene therapy, sharing only the disease name with the student's molecular hemoglobin oxygen-binding topic and containing no mechanistic, methodological, or structural content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001754
+    },
+    "sonnet": null
+  },
+  "pmid-42705820": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record concerns hemoglobin F expression in sickle cell disease and beta-thalassemia, a therapeutic angle the student's topic explicitly includes, though it does not address oxygen binding mechanics directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001621
+    },
+    "sonnet": null
+  },
+  "pmid-42802263": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The record is a bare commentary title with no abstract from a haematology journal, so its topic cannot be determined; it may or may not concern hemoglobin.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001495
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Title is uninformative and has no abstract; a Br J Haematol commentary could concern a sickle cell therapy trial, but the link to hemoglobin oxygenation cannot be determined.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00314
+    }
+  },
+  "pmid-42808897": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A radiology case of hepatic mass in a sickle cell patient with alpha-thalassemia touches the disease context but not hemoglobin oxygen-binding mechanisms, allostery, or dissociation curves.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021210000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A radiology case report of a hepatic mass in a sickle cell patient shares the disease term but has no bearing on hemoglobin oxygen binding, allostery, or molecular mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004172
+    }
+  },
+  "pmid-30285376": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "This clinical review of beta-thalassemia covers HBB variants and hemoglobin disorders relevant to the topic's disease and gene interests, but it lacks any oxygen-binding, allosteric, or molecular mechanism content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002414
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Covers beta-thalassemia (HBB variants, a disease named in the topic) and hemoglobin variants like HbS and HbE, though it is clinical and does not address oxygen binding or allostery.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004718
+    }
+  },
+  "pmid-42705233": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Clinical base editing for sickle cell disease and thalassemia touches the student's therapeutic interest, but the paper concerns gene editing and fetal hemoglobin rather than oxygen binding or hemoglobin biophysics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002054
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "Clinical base editing to reactivate fetal hemoglobin in sickle cell disease and beta-thalassemia is a therapeutic application the researcher explicitly wants, though it does not address oxygen binding mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004078
+    }
+  },
+  "pmid-42785638": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers sickle cell disease and thalassemia (hemoglobinopathies) in a diabetes context, which touches the topic's disease interests, but it does not address oxygen binding, allosteric mechanisms, or hemoglobin molecular biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000226
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers sickle cell disease and thalassemia but focuses on diabetes pathophysiology and HbA1c clinical management, not oxygen binding, allostery or hemoglobin structure.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00433
+    }
+  },
+  "pmid-42793718": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical obstetric review of pregnancy outcomes in sickle cell thalassemia, sharing only disease terms with the student's biophysical study of hemoglobin oxygen affinity and allosteric mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002563
+    },
+    "sonnet": null
+  },
+  "pmid-42681441": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns macrophage erythrophagocytosis and inflammatory responses in sickle cell disease, which is related to the student's SCD interest but does not address hemoglobin oxygen binding or allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001926
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Covers macrophage inflammatory responses to erythrophagocytosis in sickle cell disease, not hemoglobin oxygen binding, allostery, or hemoglobin structure and mutations; the only link is the disease context.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003922
+    }
+  },
+  "pmid-42761173": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The review covers gene therapy for sickle cell disease and thalassemia, which touches the student's therapeutic interest, but it does not address oxygen binding, allostery, or hemoglobin biophysics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002089
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers gene therapy for sickle cell disease and thalassemia (therapeutic applications the student mentioned) but not oxygen binding, allostery, or hemoglobin structure.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004148
+    }
+  },
+  "pmid-42710047": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The review covers sickle cell disease therapy via stem cell transplantation and gene editing, which is a translational application the student mentioned, but it does not address hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021420000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers curative HSCT and gene therapy for sickle cell disease, which touches the therapeutic interest but not oxygen binding, allostery or hemoglobin structure.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004234
+    }
+  },
+  "pmid-42798185": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "methodological",
+      "reason": "The title suggests general allostery theory that could inform hemoglobin cooperative binding, but with no abstract and no hemoglobin-specific content the link cannot be confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001538
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "mechanistic",
+      "reason": "Allostery principles likely cover hemoglobin as the classic cooperative model, but there is no abstract to confirm it.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.002916
+    }
+  },
+  "pmid-42935225": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record concerns transfusion in sickle cell disease, which touches the student's disease application area, but has no abstract and no evident link to oxygen binding mechanisms or molecular studies.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015769999999999998
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Sickle cell transfusion strategy for hip surgery is clinical and only loosely tied to hemoglobin oxygen affinity, with no abstract to show any mechanistic content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003184
+    }
+  },
+  "pmid-42834831": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers thalassemia, a hemoglobin disorder, and therapeutic approaches relevant to the student's interest in hemoglobin disease applications, though it focuses on pyruvate kinase activation rather than oxygen binding mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025110000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-33760465": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record covers sickle cell disease from hemoglobin S, a hemoglobin variant directly within the student's sickle cell and hemoglobin variant interests, though it is a general nursing overview lacking mechanistic oxygenation detail.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00018060000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42940605": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record is about neonatal resuscitation training in a low-resource setting, which shares only the term 'HBB' (Helping Babies Breathe) with the hemoglobin topic and has no bearing on oxygen binding, hemoglobin biochemistry, or sickle cell research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022310000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42683031": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers hemolytic anemias including sickle cell disease and thalassemia, which overlap the student's disease interests, but it focuses on IL-6 immunology rather than hemoglobin oxygen binding or allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002298
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Review covers IL-6 inflammatory signaling in hemolytic anemias (including sickle cell and thalassemia) but not hemoglobin oxygen binding, allostery, structure, or oxygen affinity.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004586
+    }
+  },
+  "pmid-42690854": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record covers sickle cell disease and haemoglobinopathy epidemiology and clinical outcomes, which touches the student's listed disease interest, though it lacks the molecular oxygen-binding mechanism focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019520000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42957504": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record covers in vivo gene therapy for sickle cell disease, a therapeutic application the student mentions, but does not address oxygen binding or hemoglobin biophysics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00017470000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Sickle cell gene therapy review touches the researcher's therapeutic interest in HBB disorders but does not address oxygen binding, allostery, or structural mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003514
+    }
+  },
+  "pmid-42771081": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The paper is about dietary lysine/arginine and tumor growth, with only a passing observation of altered Hba-a1 and Hbb-bt expression in immune cells, not hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002199
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper is about dietary lysine/arginine and tumor growth; hemoglobin genes (Hba-a1, Hbb-bt) appear only as incidental expression changes in immune cells, with no link to oxygen binding or hemoglobin structure.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004498
+    }
+  },
+  "pmid-42949607": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is a bioethics commentary on the word \"cure\" in sickle cell gene therapy, which touches the student's sickle cell disease interest only at a translational/ethical level with no hemoglobin biophysics or oxygen-binding content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001788
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A bioethics commentary on how gene therapy for sickle cell disease is described; it has no bearing on hemoglobin oxygen binding, allostery, or structural mechanisms, and shares only the disease name.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003466
+    }
+  },
+  "pmid-42895679": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers clinical nutrition in sickle cell disease, which touches the student's SCD therapeutic interest but not hemoglobin oxygen binding mechanisms, allostery, or simulations.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002205
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Nutritional requirements review in sickle cell disease; it shares the disease but has no bearing on hemoglobin oxygen binding, allostery, structure, or computational modeling.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00435
+    }
+  },
+  "pmid-42794162": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record covers osteonecrosis complications of sickle cell disease in children, which shares only the disease context with the student's focus on hemoglobin oxygen binding mechanisms, allostery, and molecular dynamics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001915
+    },
+    "sonnet": null
+  },
+  "pmid-42827028": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A commentary on patient perspectives of gene therapy for sickle cell disease touches the student's therapeutic interest but has no abstract and no mechanistic oxygen-binding content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001567
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on patient perspectives of sickle cell gene therapy touches the disease in the topic but not hemoglobin oxygen binding mechanisms, and there is no abstract to judge further.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003194
+    }
+  },
+  "pmid-42911035": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns RSV infection outcomes in youth with sickle cell disease, a disease the student mentions only as a therapeutic application, with no hemoglobin oxygen-binding mechanism or method discussed, so it is only loosely connected to the topic but a full read cannot be ruled out.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002031
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The paper is a clinical epidemiology study of RSV hospitalizations in youth with sickle cell disease and does not address hemoglobin oxygen binding, allostery, or molecular mechanisms; the only link is the sickle cell disease term.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003912
+    }
+  },
+  "pmid-42810137": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns glycated haemoglobin as a diabetes marker and erectile dysfunction in primary care, sharing only the word haemoglobin with the student's oxygen-transport research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00015910000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42679830": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record is a clinical policy review on paediatric sickle cell disease drug development, which touches the student's sickle cell therapeutic interest but not hemoglobin oxygen-binding mechanisms or biophysics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019970000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Review of sickle cell disease therapies (hydroxyurea, pyruvate kinase activators that modulate 2,3-BPG and oxygen affinity) matches the therapeutic interest, but it focuses on paediatric drug development rather than hemoglobin oxygen-binding mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004284
+    }
+  },
+  "pmid-42893122": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers sickle cell disease pathophysiology from the hemoglobin polymerization and β-globin mutation side and discusses therapeutic approaches, matching the student's SCD and therapeutic interests, though it centers on platelets rather than oxygen binding mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022730000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42907168": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on thalassemia longevity with no abstract; it touches the topic's thalassemia disease area but not hemoglobin oxygen binding mechanisms, so only a shallow full read is warranted.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001614
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A commentary on thalassemia (a listed disease) and longevity, with no abstract; it likely concerns clinical outcomes rather than hemoglobin oxygen binding, but it could touch on globin pathophysiology.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003278
+    }
+  },
+  "pmid-42692916": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers sickle cell disease complications, a disease the student mentions, but not hemoglobin oxygen binding biochemistry, though it could touch therapeutic applications.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001975
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical review of cerebral complications in sickle cell disease, which is a listed disease of interest, but it does not address hemoglobin oxygen binding, allostery, or molecular mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00403
+    }
+  },
+  "pmid-42821741": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record concerns hemoglobin H disease, a hemoglobinopathy with anemia and cardiac consequences, which overlaps the student's thalassemia and hemoglobin variant interests, though it does not address oxygen affinity mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002365
+    },
+    "sonnet": null
+  },
+  "pmid-42676307": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A retrospective transfusion practice study in sickle cell disease patients touches the disease and anemia context but does not address hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000256
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A descriptive audit of transfusion practice in a hospital (mostly sickle cell patients) with no hemoglobin oxygen-binding, structural, or mechanistic content, so only the disease term overlaps.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00527
+    }
+  },
+  "pmid-42760781": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "A gene therapy for sickle cell disease is a therapeutic application relevant to the student's interest in hemoglobin variants and SCD treatment, though it does not address oxygen binding mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000161
+    },
+    "sonnet": null
+  },
+  "pmid-42894100": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper is about beta thalassemia carrier screening epidemiology rather than hemoglobin oxygen binding mechanisms, though it touches the HBB gene and thalassemia, which the student listed as topics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002305
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Population screening for beta thalassemia trait (HBB mutations, HbA2, HbE) matches the topic's disease and gene terms but has no oxygen binding, allostery, or structural content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00455
+    }
+  },
+  "pmid-42700724": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record covers racial discrimination and healthcare disparities in sickle cell disease, with no link to hemoglobin oxygen binding mechanisms, molecular dynamics, or allosteric regulation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019470000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42764456": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns depression prevalence in sickle cell disease, a disease the student mentions, but not hemoglobin oxygen-binding mechanisms, and there is no abstract to confirm any molecular or therapeutic link.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00016460000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is an epidemiological study of depression in sickle cell disease patients, sharing only the disease name and not touching hemoglobin oxygen binding, allostery, or its molecular mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003202
+    }
+  },
+  "pmid-42961431": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "A commentary on thalassemia therapy may bear on hemoglobin disorders and therapeutic applications, but with no abstract the specific link to oxygen affinity or allosteric mechanisms cannot be confirmed.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001615
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on curative therapy for thalassemia (a hemoglobinopathy listed in the topic), but with no abstract it is unclear whether it touches oxygen binding or hemoglobin structure-function.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00321
+    }
+  },
+  "pmid-43074691": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical review of splenic interventions in thalassemia and sickle cell disease, sharing only disease terms with the student's molecular study of hemoglobin oxygen binding and does not address oxygen affinity, allostery, or hemoglobin mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002358
+    },
+    "sonnet": null
+  },
+  "pmid-42896182": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns clinical care delivery for sickle cell gene therapy rather than hemoglobin oxygen binding mechanisms, but it touches the disease area and therapeutic applications the student mentioned, so a full read is warranted.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002022
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers clinical implementation of sickle cell gene therapy, which relates to the therapeutic interest in SCD but not to hemoglobin oxygen binding or its molecular mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003914
+    }
+  },
+  "pmid-42840785": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers chronic pain management in aging adults with sickle cell disease, which touches the student's disease interest but not hemoglobin oxygen binding or structural biology.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00019710000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical review of chronic pain management in aging sickle cell patients; it shares the disease but has no hemoglobin oxygen-binding, structural, or allosteric content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003972
+    }
+  },
+  "pmid-42794552": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record studies HBB variants (HbS, HbC) in malaria host genetics, which touches hemoglobin variants but not oxygen binding, allostery, or oxygen transport mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002315
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Reports HBB variant frequencies (HbS, HbC) in a malaria-endemic population, which touches hemoglobin variants but not oxygen binding, allostery, or structural mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00464
+    }
+  },
+  "pmid-42904183": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record covers endocrine complications and growth in transfusion-dependent beta-thalassemia children, sharing only the disease name and hemoglobin-related terms, with no bearing on oxygen binding, allostery, or hemoglobin mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024890000000000003
+    },
+    "sonnet": null
+  },
+  "pmid-42947328": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on sickle cell disease brain injury and arteriopathy is clinical and only loosely connected to hemoglobin oxygen affinity mechanisms, with no abstract to confirm mechanistic content.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000165
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Commentary on brain injury and arteriopathy in sickle cell disease shares the disease context but likely does not address hemoglobin oxygen binding mechanisms, and no abstract is available.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00322
+    }
+  },
+  "pmid-42824276": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a PET/CT imaging case report of Pseudomonas osteomyelitis in sickle cell patients, sharing only the disease name with the student's molecular hemoglobin oxygenation focus.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001654
+    },
+    "sonnet": null
+  },
+  "pmid-42823531": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The paper addresses alpha-thalassemia treatment via reactivating embryonic zeta-globin, which is a hemoglobin disorder directly tied to the student's thalassemia and hemoglobin variant interests, though it focuses on gene regulation rather than oxygen binding mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002125
+    },
+    "sonnet": null
+  },
+  "pmid-42830069": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is an epidemiological survey of hereditary diseases including hemoglobin-enzymopathies and beta-thalassemia prevalence, which touches the student's thalassemia interest but not hemoglobin oxygen-binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002086
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Epidemiological prevalence study including beta-thalassemia and hemoglobinopathies; no oxygen binding or mechanism content, but it touches on hemoglobin variants and disease.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003982
+    }
+  },
+  "pmid-43072248": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The review concerns sickle cell disease complications (pain and kidney injury, free haem) rather than hemoglobin oxygen binding mechanisms, though it touches the SCD and haem-related context the student named as a therapeutic interest.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002174
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "adjacent",
+      "reason": "The review covers pain, analgesics and kidney injury in sickle cell disease clinically, with no focus on hemoglobin oxygen binding, allostery, structure or modeling, so it only shares the disease name.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004278
+    }
+  },
+  "pmid-42988273": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record addresses fetal hemoglobin levels and sickle cell retinopathy risk, which is a clinical application related to the student's sickle cell disease interest but not the molecular oxygen-binding mechanisms central to the topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023410000000000003
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical meta-analysis of fetal hemoglobin and sickle retinopathy in sickle cell disease; it touches the topic's disease and variant angle but not oxygen binding mechanisms, structure, or modeling.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004692
+    }
+  },
+  "pmid-42921053": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record concerns sickle cell disease clinical outcomes under hydroxyurea, which touches the student's therapeutic interest, but it has no abstract and no evident link to hemoglobin oxygen-binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0001663
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "Clinical hydroxyurea outcomes in sickle cell disease relate to the topic's therapeutic interest, but there is no abstract and no clear link to oxygen binding or hemoglobin mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.003286
+    }
+  },
+  "pmid-42944664": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record concerns population carrier prevalence and EMR coding of sickle cell and beta-thalassemia rather than hemoglobin oxygen binding mechanisms, though it touches the same disorders the student named.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022620000000000002
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Covers sickle cell and beta-thalassemia carrier prevalence and EMR documentation, which matches the disease and variant context but not the oxygen-binding mechanisms, structure, or modeling the student is studying.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004554
+    }
+  },
+  "ppr-PPR1343425": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint directly examines hemoglobin oxygen binding, allosteric regulation, and 2,3-BPG effects on oxygen affinity, matching the student's core topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002457
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1317033": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The record directly studies hemoglobin oxygen affinity (P50), 2,3-BPG, Bohr/allosteric unloading mechanisms, and glycation effects on hemoglobin, closely matching the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000281
+    },
+    "sonnet": null
+  },
+  "biorxiv-10.64898_2026.10.09.757834": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "direct",
+      "reason": "The preprint directly studies 2,3-DPG, the key allosteric modulator of hemoglobin-oxygen affinity, and its effect on oxygen unloading in stored red blood cells, which bears on the student's interest in oxygen affinity regulation.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023030000000000001
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1346593": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The review covers transfusion hemoglobin dose, and it explicitly addresses oxygen affinity and oxygen-release kinetics, which overlap with the student's interest in oxygen dissociation and clinical hemoglobin function, though it is focused on transfusion practice rather than molecular mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002254
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1321982": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The review addresses fetal versus adult hemoglobin (HbF vs HbA) differences that alter oxygen affinity, which bears on the student's hemoglobin oxygen-binding and variant questions, though its focus is clinical transfusion management in neonates.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023320000000000003
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1318966": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns serum sodium-to-chloride ratio and mortality in chronic kidney disease, with no bearing on hemoglobin oxygen binding, allosteric regulation, or related mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00021730000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42817913": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The review covers sickle cell disease transfusion and alloimmunisation, which touches the student's SCD therapeutic interest, but not hemoglobin oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002309
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Sickle cell disease transfusion review is clinically related to HbS therapy, but focuses on immunology and transfusion complications rather than hemoglobin oxygen binding mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004648
+    }
+  },
+  "ppr-PPR1357947": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "mechanistic",
+      "reason": "The record models hemoglobin P50, cooperativity (Hill coefficient), 2,3-BPG and glycation effects on oxygen unloading, which directly overlap the student's oxygen affinity and allosteric regulation focus, though it centers on diabetes and erythrocyte mechanics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002805
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1348800": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a photonic metasurface sensor that detects hemoglobin concentration optically, sharing only the molecule name with the student's study of hemoglobin oxygen binding and allostery.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002201
+    },
+    "sonnet": null
+  },
+  "pmid-43095520": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "superficial",
+      "reason": "The paper uses a hemoglobin-like cooperative binding analogy for CO2 capture by a synthetic polymer, which shares the cooperativity concept but not hemoglobin biology, oxygen transport, or the student's molecular mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002185
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "A bioinspired CO2-capture polymer that mimics hemoglobin's positive cooperativity but does not study hemoglobin; it may offer only conceptual parallels on cooperative binding.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.0042
+    }
+  },
+  "nct-NCT07882719": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns ICU bed-cycling rehabilitation and quadriceps activation, with only a loose shared theme of muscle oxygenation via NIRS, not hemoglobin oxygen binding or affinity.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002463
+    },
+    "sonnet": null
+  },
+  "pmid-42779985": {
+    "haiku": {
+      "ok": true,
+      "decision": "relevant",
+      "relevanceKind": "translational",
+      "reason": "The record addresses in vivo gene therapy for hemoglobinopathies including sickle cell disease and thalassemia, which overlaps with the student's interest in therapeutic applications, though it does not study oxygen binding mechanisms.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000228
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1378825": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a qualitative health-policy study on thalassemia screening in Pakistan, sharing only the disease area with the student's molecular hemoglobin oxygen-binding research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002313
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1377049": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns actin filament regulation by alpha-actinin and cofilin, not hemoglobin oxygen binding, allostery, or related methods; shared terms like conformational change and molecular dynamics are superficial.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022960000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42702433": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is an anti-doping electrochemical sensor for ITPP, a hemoglobin allosteric effector, which touches the student's interest in allosteric modulators of hemoglobin oxygen affinity but does not study hemoglobin mechanisms, oxygen dissociation, or sickle cell therapy.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002598
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "ITPP is a hemoglobin allosteric effector (2,3-BPG analog), but the paper is an electrochemical sensor for anti-doping detection, not hemoglobin oxygen binding itself.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004856
+    }
+  },
+  "ppr-PPR1371867": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical epidemiology study linking admission hemoglobin concentration and anemia to heart failure after MI, sharing only the term hemoglobin with the student's molecular oxygen-binding and allosteric research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002388
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1374541": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns lipid ratios and diabetic neuropathy, sharing only the word 'HbA1c' (a glycated hemoglobin marker) with the student's hemoglobin oxygen-transport topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00020960000000000003
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1372923": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns urologic stone surgery with ureteral access sheaths; the only overlap with the topic is the word 'hemoglobin' as a routine perioperative lab value, not hemoglobin oxygen transport or biophysics.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023
+    },
+    "sonnet": null
+  },
+  "medrxiv-10.64898_2026.11.23.26368722": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record is an epidemiological study of multisystem comorbidity in sickle cell disease, which touches the student's disease interest but not hemoglobin oxygen-binding mechanisms, so it may be worth a full read only for the therapeutic and clinical angle.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000235
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Epidemiological study of sickle cell disease comorbidity burden; it shares the disease context but has no hemoglobin oxygen-binding, structural or mechanistic content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00445
+    }
+  },
+  "medrxiv-10.64898_2026.11.10.26367799": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The record is about predicting prolonged hospitalisation in sickle cell disease using clinical ML models, which touches the disease and hemoglobin-related anaemia but not hemoglobin oxygen binding mechanisms, though it could be relevant to the student's therapeutic or disease-context interests.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002591
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "A clinical machine-learning study predicting hospital stay in sickle cell patients; it shares the disease name but has no hemoglobin oxygen-binding, structural, or mechanistic content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004842
+    }
+  },
+  "ppr-PPR1374462": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record is a clinical case report on pediatric scurvy that only mentions haemoglobin as a lab value, with no bearing on hemoglobin oxygen binding, allostery, or sickle cell or thalassemia research.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00023110000000000003
+    },
+    "sonnet": null
+  },
+  "ppr-PPR1379379": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "The paper concerns HbS allele prevalence and malaria protection in sickle cell disease epidemiology, which touches the student's sickle cell and hemoglobin variant interest but not oxygen binding mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002302
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Epidemiological study of HbS allele and malaria protection; it concerns a hemoglobin variant and sickle cell disease but not oxygen binding, allostery, or structural mechanisms.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.004504
+    }
+  },
+  "ppr-PPR1367080": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns anemia prevention with iron-folic acid supplementation in adolescent girls, sharing only hemoglobin concentration as a measure and lacking any molecular study of hemoglobin oxygen binding.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.0002179
+    },
+    "sonnet": null
+  },
+  "medrxiv-10.64898_2026.11.25.26368991": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record concerns lactoferrin and iron supplementation for iron deficiency and hair shedding in women, which shares only the iron and blood-related vocabulary with hemoglobin oxygen transport research rather than its mechanisms or methods.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00024010000000000004
+    },
+    "sonnet": null
+  },
+  "medrxiv-10.64898_2026.11.24.26368843": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "unrelated",
+      "reason": "The record concerns cardiometabolic biomarkers and depression risk in South Asian adults, with HbA1c as glycated haemoglobin, which shares only the word 'haemoglobin' with the student's oxygen-transport topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00025739999999999997
+    },
+    "sonnet": null
+  },
+  "pmid-42913762": {
+    "haiku": {
+      "ok": true,
+      "decision": "not_relevant",
+      "relevanceKind": "superficial",
+      "reason": "The record uses haemoglobin only as a nanocarrier coating for photodynamic therapy, with no study of oxygen binding, cooperativity, allostery, or hemoglobin variants relevant to the student's topic.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.00022270000000000002
+    },
+    "sonnet": null
+  },
+  "pmid-42679337": {
+    "haiku": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "translational",
+      "reason": "The record concerns thalidomide dosing for transfusion-dependent thalassemia via fetal hemoglobin induction, which touches the student's thalassemia and therapeutic interests but not hemoglobin oxygen binding mechanisms directly.",
+      "model": "claude-haiku-5-5",
+      "costUsd": 0.000235
+    },
+    "sonnet": {
+      "ok": true,
+      "decision": "uncertain",
+      "relevanceKind": "adjacent",
+      "reason": "Clinical trial of thalidomide (a fetal hemoglobin inducer) in thalassemia matches the disease and therapeutic interest, but it has no oxygen-binding, allosteric or structural content.",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0.00459
+    }
+  }
+}

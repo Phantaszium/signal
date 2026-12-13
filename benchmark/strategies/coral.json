@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "profileHash": "769e67f10cea5308",
+  "angles": [
+    {
+      "id": "coral-thermal-tolerance",
+      "label": "Coral thermal tolerance",
+      "kind": "core",
+      "groups": [
+        [
+          "coral",
+          "corals",
+          "scleractinian"
+        ],
+        [
+          "thermal tolerance",
+          "heat tolerance",
+          "thermotolerance",
+          "heat resistance"
+        ]
+      ]
+    },
+    {
+      "id": "bleaching-and-heatwaves",
+      "label": "Bleaching and heatwaves",
+      "kind": "core",
+      "groups": [
+        [
+          "coral bleaching",
+          "mass bleaching"
+        ],
+        [
+          "marine heatwave",
+          "marine heatwaves",
+          "heat stress",
+          "thermal stress"
+        ]
+      ]
+    },
+    {
+      "id": "symbiont-shuffling",
+      "label": "Symbiont shuffling",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "symbiont shuffling",
+          "symbiont switching",
+          "symbiont community"
+        ],
+        [
+          "coral",
+          "corals",
+          "Symbiodiniaceae",
+          "zooxanthellae"
+        ]
+      ]
+    },
+    {
+      "id": "symbiodiniaceae-heat-tolerance",
+      "label": "Symbiodiniaceae heat tolerance",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "Symbiodiniaceae",
+          "zooxanthellae",
+          "Symbiodinium",
+          "Durusdinium",
+          "Cladocopium"
+        ],
+        [
+          "thermal tolerance",
+          "heat tolerance",
+          "bleaching",
+          "heat stress"
+        ]
+      ]
+    },
+    {
+      "id": "assisted-evolution",
+      "label": "Assisted evolution",
+      "kind": "application",
+      "groups": [
+        [
+          "assisted evolution",
+          "selective breeding",
+          "assisted gene flow",
+          "experimental evolution"
+        ],
+        [
+          "coral",
+          "corals",
+          "Acropora"
+        ]
+      ]
+    },
+    {
+      "id": "reef-restoration-heat-tolerant",
+      "label": "Reef restoration heat-tolerant",
+      "kind": "application",
+      "groups": [
+        [
+          "coral restoration",
+          "reef restoration",
+          "coral gardening",
+          "outplanting"
+        ],
+        [
+          "heat tolerant",
+          "thermal tolerance",
+          "heat tolerance",
+          "bleaching resistance"
+        ]
+      ]
+    },
+    {
+      "id": "its2-symbiont-profiling",
+      "label": "ITS2 symbiont profiling",
+      "kind": "method",
+      "groups": [
+        [
+          "ITS2"
+        ],
+        [
+          "Symbiodiniaceae",
+          "zooxanthellae",
+          "Symbiodinium",
+          "coral"
+        ]
+      ]
+    },
+    {
+      "id": "acropora-heat-stress-assays",
+      "label": "Acropora heat stress assays",
+      "kind": "method",
+      "groups": [
+        [
+          "Acropora"
+        ],
+        [
+          "heat stress",
+          "thermal stress",
+          "CBASS",
+          "bleaching"
+        ]
+      ]
+    },
+    {
+      "id": "coral-adaptation-broadly",
+      "label": "Coral adaptation broadly",
+      "kind": "exploratory",
+      "groups": [
+        [
+          "coral reef",
+          "corals"
+        ],
+        [
+          "climate change adaptation",
+          "acclimatization",
+          "adaptive potential"
+        ]
+      ]
+    }
+  ],
+  "origin": "ai",
+  "model": "claude-opus-5-5",
+  "generatedAt": "2026-11-30T13:43:26.755Z"
+}

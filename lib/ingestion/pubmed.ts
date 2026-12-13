@@ -7,7 +7,15 @@ import "server-only";
  * Every failure path returns null so one slow source never sinks a briefing.
  */
 
-import { fetchWithDeadline, logSourceFailure, type QueryTerms, type SourceResult } from "@/lib/ingestion/http";
+import { pubmedQuery, type SearchAngle } from "@/lib/discovery/angles";
+import { kindFromPubmedTypes } from "@/lib/discovery/kinds";
+import {
+  fetchWithDeadline,
+  logSourceFailure,
+  type AngleSourceResult,
+  type QueryTerms,
+  type SourceResult,
+} from "@/lib/ingestion/http";
 import type { Publication } from "@/lib/types";
 
 const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
@@ -56,6 +64,7 @@ interface ESummaryRecord {
   authors?: { name: string }[];
   articleids?: { idtype: string; value: string }[];
   pubtype?: string[];
+  history?: { pubstatus: string; date: string }[];
 }
 
 function classifyType(pubtypes: string[] = []): Publication["type"] {
@@ -124,7 +133,7 @@ async function fetchAbstracts(
     const url = withKey(
       `${EUTILS}/efetch.fcgi?db=pubmed&id=${ids.join(",")}&rettype=abstract&retmode=text`,
     );
-    const res = await fetchWithDeadline(url, deadline);
+    const res = await ncbi(url, deadline);
     if (!res.ok) return out;
     const text = await res.text();
     // efetch text mode numbers each record: "1. Journal. 2026 ..."
@@ -140,17 +149,89 @@ async function fetchAbstracts(
   return out;
 }
 
+/** Map esummary records (with abstracts) to publications, in id order. */
+function toPublications(ids: string[], sumJson: { result?: Record<string, ESummaryRecord> }, abstracts: Record<string, string>): Publication[] {
+  return ids
+    .map((id) => sumJson?.result?.[id])
+    .filter((r): r is ESummaryRecord => Boolean(r?.title))
+    .map((r) => {
+      const title = r.title!.replace(/\.$/, "");
+      const abstract = stripLeadingTitle(abstracts[r.uid] ?? "", title);
+      const doi = r.articleids?.find((a) => a.idtype === "doi")?.value;
+      const entrez = r.history?.find((h) => h.pubstatus === "entrez")?.date;
+      return {
+        id: `pmid-${r.uid}`,
+        title,
+        source: r.source ?? "PubMed",
+        publishedAt: toIsoDate(r.sortpubdate ?? r.pubdate),
+        // The entry date is when the record became searchable: the best
+        // "first available" date PubMed gives.
+        firstAvailableAt: entrez ? toIsoDate(entrez) : undefined,
+        type: classifyType(r.pubtype),
+        kind: kindFromPubmedTypes(r.pubtype),
+        authors: (r.authors ?? []).map((a) => a.name).slice(0, 12),
+        summary: abstract ? `${abstract.slice(0, 220).trim()}…` : title,
+        abstract,
+        tags: [],
+        organizations: [],
+        origin: "pubmed" as const,
+        url: `https://pubmed.ncbi.nlm.nih.gov/${r.uid}/`,
+        doi,
+      };
+    });
+}
+
+/** esummary + efetch for a list of PMIDs, in chunks. Null if summaries could not be read. */
+async function fetchDetails(ids: string[], deadline: number): Promise<Publication[] | null> {
+  const out: Publication[] = [];
+  for (let i = 0; i < ids.length; i += 200) {
+    const chunk = ids.slice(i, i + 200);
+    const sumRes = await ncbi(
+      withKey(`${EUTILS}/esummary.fcgi?db=pubmed&id=${chunk.join(",")}&retmode=json`),
+      deadline,
+    );
+    if (!sumRes.ok) {
+      logSourceFailure("pubmed", `esummary HTTP ${sumRes.status}`);
+      return out.length ? out : null;
+    }
+    const sumJson = await sumRes.json();
+    const abstracts = await fetchAbstracts(chunk, deadline);
+    out.push(...toPublications(chunk, sumJson, abstracts));
+  }
+  return out;
+}
+
+/**
+ * NCBI allows 3 requests a second per IP without a key and 10 with one.
+ * Every request in this process waits for its own slot, so accounts and
+ * angles searched in parallel still stay under the limit together.
+ */
+let nextNcbiSlot = 0;
+async function ncbiSlot(): Promise<void> {
+  const gap = process.env.NCBI_API_KEY ? 110 : 350;
+  const now = Date.now();
+  const at = Math.max(now, nextNcbiSlot);
+  nextNcbiSlot = at + gap;
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
+/** fetch() for an NCBI E-utilities URL, rate limited. */
+async function ncbi(url: string, deadline: number): Promise<Response> {
+  await ncbiSlot();
+  return fetchWithDeadline(url, deadline);
+}
+
 export async function fetchPubMed(
   profile: QueryTerms,
-  opts: { from: string; to: string; deadline: number; limit?: number },
+  opts: { from: string; to: string; deadline: number; limit?: number; sort?: "date" | "relevance" },
 ): Promise<SourceResult | null> {
-  const { from, to, deadline, limit = 120 } = opts;
+  const { from, to, deadline, limit = 120, sort = "date" } = opts;
   try {
     const query = encodeURIComponent(buildQuery(profile, from, to));
     const searchUrl = withKey(
-      `${EUTILS}/esearch.fcgi?db=pubmed&term=${query}&retmax=${limit}&sort=date&retmode=json`,
+      `${EUTILS}/esearch.fcgi?db=pubmed&term=${query}&retmax=${limit}&sort=${sort}&retmode=json`,
     );
-    const searchRes = await fetchWithDeadline(searchUrl, deadline);
+    const searchRes = await ncbi(searchUrl, deadline);
     if (!searchRes.ok) {
       logSourceFailure("pubmed", `esearch HTTP ${searchRes.status}`);
       return null;
@@ -159,42 +240,8 @@ export async function fetchPubMed(
     const ids: string[] = searchJson?.esearchresult?.idlist ?? [];
     const scanned = Number(searchJson?.esearchresult?.count ?? ids.length);
     if (!ids.length) return { publications: [], scanned };
-
-    const sumRes = await fetchWithDeadline(
-      withKey(`${EUTILS}/esummary.fcgi?db=pubmed&id=${ids.join(",")}&retmode=json`),
-      deadline,
-    );
-    if (!sumRes.ok) {
-      logSourceFailure("pubmed", `esummary HTTP ${sumRes.status}`);
-      return null;
-    }
-    const sumJson = await sumRes.json();
-    const abstracts = await fetchAbstracts(ids, deadline);
-
-    const publications: Publication[] = ids
-      .map((id) => sumJson?.result?.[id] as ESummaryRecord | undefined)
-      .filter((r): r is ESummaryRecord => Boolean(r?.title))
-      .map((r) => {
-        const title = r.title!.replace(/\.$/, "");
-        const abstract = stripLeadingTitle(abstracts[r.uid] ?? "", title);
-        const doi = r.articleids?.find((a) => a.idtype === "doi")?.value;
-        return {
-          id: `pmid-${r.uid}`,
-          title,
-          source: r.source ?? "PubMed",
-          publishedAt: toIsoDate(r.sortpubdate ?? r.pubdate),
-          type: classifyType(r.pubtype),
-          authors: (r.authors ?? []).map((a) => a.name).slice(0, 12),
-          summary: abstract ? `${abstract.slice(0, 220).trim()}…` : title,
-          abstract,
-          tags: [],
-          organizations: [],
-          origin: "pubmed" as const,
-          url: `https://pubmed.ncbi.nlm.nih.gov/${r.uid}/`,
-          doi,
-        };
-      });
-
+    const publications = await fetchDetails(ids, deadline);
+    if (!publications) return null;
     const complete = scanned <= ids.length;
     return {
       publications,
@@ -202,6 +249,150 @@ export async function fetchPubMed(
       complete,
       note: complete ? undefined : `Read the newest ${ids.length} of ${scanned} matching records.`,
     };
+  } catch (error) {
+    logSourceFailure("pubmed", error);
+    return null;
+  }
+}
+
+/**
+ * Search PubMed once per angle, then read the union of the results. Angles
+ * run one after another to stay inside NCBI's rate limit. An angle that
+ * fails is reported; the others still count.
+ */
+export async function searchPubMedAngles(
+  angles: SearchAngle[],
+  opts: {
+    from: string;
+    to: string;
+    deadline: number;
+    perAngle: number;
+    exploratoryLimit: number;
+    max: number;
+    /** "date" reads the newest matches (default); "relevance" PubMed's best match. */
+    sort?: "date" | "relevance";
+  },
+): Promise<AngleSourceResult | null> {
+  const perAngle: AngleSourceResult["perAngle"] = {};
+  const order: string[] = [];
+  const byId = new Map<string, Set<string>>();
+  let anyOk = false;
+  let complete = true;
+  for (const angle of angles) {
+    const limit = angle.kind === "exploratory" ? opts.exploratoryLimit : opts.perAngle;
+    try {
+      const term = encodeURIComponent(pubmedQuery(angle, opts.from, opts.to));
+      const res = await ncbi(
+        withKey(`${EUTILS}/esearch.fcgi?db=pubmed&term=${term}&retmax=${limit}&sort=${opts.sort ?? "date"}&retmode=json`),
+        opts.deadline,
+      );
+      if (!res.ok) throw new Error(`esearch HTTP ${res.status}`);
+      const json = await res.json();
+      const ids: string[] = json?.esearchresult?.idlist ?? [];
+      const count = Number(json?.esearchresult?.count ?? ids.length);
+      perAngle[angle.id] = { count, read: ids.length, failed: false };
+      if (count > ids.length) complete = false;
+      anyOk = true;
+      for (const id of ids) {
+        if (!byId.has(id)) {
+          byId.set(id, new Set());
+          order.push(id);
+        }
+        byId.get(id)!.add(angle.id);
+      }
+    } catch (error) {
+      logSourceFailure(`pubmed:${angle.id}`, error);
+      perAngle[angle.id] = { count: 0, read: 0, failed: true };
+      complete = false;
+    }
+  }
+  if (!anyOk) return null;
+  const ids = order.slice(0, opts.max);
+  if (ids.length < order.length) complete = false;
+  try {
+    const publications = ids.length ? await fetchDetails(ids, opts.deadline) : [];
+    if (!publications) return null;
+    const scanned = Object.values(perAngle).reduce((n, a) => n + a.count, 0);
+    return {
+      publications,
+      scanned,
+      complete,
+      angleIds: new Map(publications.map((p) => [p.id, [...(byId.get(p.id.slice(5)) ?? [])]])),
+      perAngle,
+      note: complete ? undefined : "Some angles matched more records than were read; the newest were read.",
+    };
+  } catch (error) {
+    logSourceFailure("pubmed", error);
+    return null;
+  }
+}
+
+/** Discover-page filters the PubMed fallback can honour (preprint-only cannot be). */
+export interface PubMedSearchFilters {
+  from?: string;
+  openAccessOnly?: boolean;
+  journal?: string;
+  sort?: "relevance" | "date";
+}
+
+/**
+ * Free-text search of PubMed alone, used by the Discover page only when
+ * Europe PMC is unavailable. `offset` pages through results. Null when
+ * PubMed cannot be reached either.
+ */
+export async function searchPubMedText(
+  text: string,
+  f: PubMedSearchFilters,
+  opts: { offset?: number; pageSize?: number } = {},
+): Promise<{ publications: Publication[]; total: number; nextOffset: number | null } | null> {
+  const q = text.trim();
+  if (!q) return { publications: [], total: 0, nextOffset: null };
+  const parts = [`(${q})`];
+  if (f.openAccessOnly) parts.push("pubmed pmc open access[filter]");
+  const journal = f.journal?.replace(/["\\[\]]/g, " ").replace(/\s+/g, " ").trim();
+  if (journal) parts.push(`"${journal}"[ta]`);
+  const offset = opts.offset ?? 0;
+  const size = opts.pageSize ?? 20;
+  const params = new URLSearchParams({
+    db: "pubmed",
+    term: parts.join(" AND "),
+    retstart: String(offset),
+    retmax: String(size),
+    sort: f.sort === "date" ? "pub_date" : "relevance",
+    retmode: "json",
+  });
+  if (f.from && /^\d{4}-\d{2}-\d{2}$/.test(f.from)) {
+    params.set("datetype", "pdat");
+    params.set("mindate", f.from.replaceAll("-", "/"));
+    params.set("maxdate", "3000");
+  }
+  const deadline = Date.now() + 20_000;
+  try {
+    const res = await ncbi(withKey(`${EUTILS}/esearch.fcgi?${params}`), deadline);
+    if (!res.ok) {
+      logSourceFailure("pubmed-search", `esearch HTTP ${res.status}`);
+      return null;
+    }
+    const json = await res.json();
+    const ids: string[] = json?.esearchresult?.idlist ?? [];
+    const total = Number(json?.esearchresult?.count ?? ids.length);
+    if (!ids.length) return { publications: [], total, nextOffset: null };
+    const publications = await fetchDetails(ids, deadline);
+    if (!publications) return null;
+    const next = offset + ids.length;
+    return { publications, total, nextOffset: next < total ? next : null };
+  } catch (error) {
+    logSourceFailure("pubmed-search", error);
+    return null;
+  }
+}
+
+/** One PubMed record by PMID, for opening a fallback search result. */
+export async function fetchPubMedRecord(pmid: string): Promise<Publication | null> {
+  if (!/^\d+$/.test(pmid)) return null;
+  try {
+    const [pub] = (await fetchDetails([pmid], Date.now() + 15_000)) ?? [];
+    return pub ?? null;
   } catch (error) {
     logSourceFailure("pubmed", error);
     return null;

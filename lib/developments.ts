@@ -11,6 +11,8 @@
  * however quiet a period has been.
  */
 
+import { evidenceCaveat, KIND_INFO, kindOf, type DevelopmentKind } from "@/lib/discovery/kinds";
+import { freshness, type Freshness } from "@/lib/discovery/novelty";
 import { rankEvaluated } from "@/lib/ranking/scoring";
 import type {
   AiAssessment,
@@ -121,6 +123,12 @@ export interface Development extends ScoredPublication {
   nextSteps: string[];
   /** Study guides already written for this paper, by explanation level. */
   guides: NonNullable<AiAssessment["guides"]>;
+  /** New, newly updated, or earlier work found later (existing literature). */
+  freshness: Freshness;
+  kind: DevelopmentKind;
+  peerReviewed: boolean;
+  /** A plain evidence caveat from the kind of record (preprint, registry, announcement...). */
+  caveat: string | null;
 }
 
 export function toDevelopment(
@@ -143,8 +151,15 @@ export function toDevelopment(
     implications: a.implications ?? a.signalInterpretation ?? [],
     nextSteps: a.nextSteps ?? [],
     guides: a.guides ?? {},
+    freshness: freshness(item.publication, item.evaluatedAt),
+    kind: kindOf(item.publication),
+    peerReviewed: KIND_INFO[kindOf(item.publication)].peerReviewed,
+    caveat: evidenceCaveat(item.publication),
   };
 }
+
+/** New or newly updated: belongs in briefings. Earlier work belongs in existing literature. */
+export const isFresh = (d: Pick<Development, "freshness">) => d.freshness !== "earlier";
 
 /** High priority first, then the composite score. */
 export function byPriority(a: Development, b: Development): number {

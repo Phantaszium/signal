@@ -1,13 +1,24 @@
 import "server-only";
 
+import { isSchemaMissing } from "@/lib/db/evaluations";
 import { env } from "@/lib/env";
 import { db } from "@/lib/supabase/admin";
 import { NEUTRAL_PREFERENCE_WEIGHTS } from "@/lib/preferences/model";
 import { parseStudentProfile, serializeStudentProfile } from "@/lib/profile/student";
+import { allowedUnderRestriction } from "@/lib/test-restriction";
 import type { DigestFrequency, PreferenceWeights, StudentProfile } from "@/lib/types";
 
 export type { DigestFrequency };
-export const DIGEST_FREQUENCIES: DigestFrequency[] = ["daily", "weekly", "monthly", "important_only", "off"];
+export const DIGEST_FREQUENCIES: DigestFrequency[] = ["smart", "daily", "weekly", "monthly", "important_only", "off"];
+
+/** Per-account feature flags and pilot cohort (profiles.flags, migration 0006). */
+export interface AccountFlags {
+  /** Pilot cohort: A monitoring, B + reading plans, C + research assistant. */
+  cohort?: "A" | "B" | "C";
+  /** Monthly "still watching" note in quiet stretches (smart briefings). Default on. */
+  quiet_updates?: boolean;
+  [flag: string]: unknown;
+}
 
 export interface Account {
   id: string;
@@ -23,6 +34,11 @@ export interface Account {
   createdAt: string;
   /** The student's research profile; empty until they fill it in. */
   student: StudentProfile;
+  /** Last "still watching" note (smart briefings). Null before migration 0006. */
+  lastStatusAt: string | null;
+  /** When the user last chose a briefing mode themselves; null if never. */
+  digestFrequencySetAt: string | null;
+  flags: AccountFlags;
 }
 
 interface ProfileRow {
@@ -37,6 +53,10 @@ interface ProfileRow {
   last_on_demand_at: string | null;
   created_at: string;
   research_profile: unknown;
+  // Migration 0006; absent before it runs.
+  last_status_at?: string | null;
+  digest_frequency_set_at?: string | null;
+  flags?: AccountFlags | null;
 }
 
 function toAccount(row: ProfileRow): Account {
@@ -55,6 +75,9 @@ function toAccount(row: ProfileRow): Account {
     lastOnDemandAt: row.last_on_demand_at,
     createdAt: row.created_at,
     student: parseStudentProfile(row.research_profile),
+    lastStatusAt: row.last_status_at ?? null,
+    digestFrequencySetAt: row.digest_frequency_set_at ?? null,
+    flags: row.flags ?? {},
   };
 }
 
@@ -86,11 +109,14 @@ export async function ensureAccount(id: string, email: string): Promise<Account>
   return created;
 }
 
-/** Approved accounts: the only ones monitoring runs and digests are spent on. */
+/**
+ * Approved accounts: the only ones monitoring runs and digests are spent on.
+ * Under a test restriction (lib/test-restriction.ts) only matching accounts.
+ */
 export async function listApprovedAccounts(): Promise<Account[]> {
   const { data, error } = await db().from("profiles").select("*");
   if (error) throw error;
-  return (data as ProfileRow[]).map(toAccount).filter((a) => a.approved);
+  return (data as ProfileRow[]).map(toAccount).filter((a) => a.approved && allowedUnderRestriction(a.email));
 }
 
 export async function listAllAccounts(): Promise<Account[]> {
@@ -112,6 +138,7 @@ export async function updateAccount(
     alertsEnabled: boolean;
     lastOnDemandAt: string;
     student: StudentProfile;
+    flags: AccountFlags;
   }>,
 ): Promise<void> {
   const row: Record<string, unknown> = {};
@@ -122,8 +149,33 @@ export async function updateAccount(
   if (patch.alertsEnabled !== undefined) row.alerts_enabled = patch.alertsEnabled;
   if (patch.lastOnDemandAt !== undefined) row.last_on_demand_at = patch.lastOnDemandAt;
   if (patch.student !== undefined) row.research_profile = serializeStudentProfile(patch.student);
+  // A mode the user picks is recorded as their choice, so it is never
+  // migrated away from without asking.
+  if (patch.digestFrequency !== undefined) row.digest_frequency_set_at = new Date().toISOString();
+  if (patch.flags !== undefined) row.flags = patch.flags;
   const { error } = await db().from("profiles").update(row).eq("id", id);
-  if (error) throw error;
+  if (!error) return;
+  if (!isSchemaMissing(error)) throw error;
+  // Before migration 0006: save without the newer columns.
+  delete row.digest_frequency_set_at;
+  delete row.flags;
+  const { error: retry } = await db().from("profiles").update(row).eq("id", id);
+  if (retry) throw retry;
+}
+
+/**
+ * Atomically claim a "still watching" note, like claimDigestPeriod: only if
+ * no other run sent one since `previous` was read.
+ */
+export async function claimStatusNote(id: string, previous: string | null, now: string): Promise<boolean> {
+  let query = db().from("profiles").update({ last_status_at: now }).eq("id", id);
+  query = previous ? query.eq("last_status_at", previous) : query.is("last_status_at", null);
+  const { data, error } = await query.select("id");
+  if (error) {
+    if (isSchemaMissing(error)) return false;
+    throw error;
+  }
+  return Boolean(data?.length);
 }
 
 /**

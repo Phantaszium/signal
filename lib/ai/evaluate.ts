@@ -5,6 +5,8 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { env } from "@/lib/env";
 import { assessmentSchema } from "@/lib/ai/schema";
 import { SYSTEM_PROMPT, itemBlock, topicLabel, topicsBlock } from "@/lib/ai/prompt";
+import { classifyAiError, recordUsage, responseUsageRows, type AiErrorKind, type CallMeta } from "@/lib/ai/usage";
+import { usageOf } from "@/lib/monitoring/cost";
 import type { AiAssessment, MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
 
 let client: Anthropic | null = null;
@@ -42,7 +44,7 @@ const clampScore = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
 
 export type EvaluationOutcome =
   | { ok: true; assessment: AiAssessment }
-  | { ok: false; reason: string };
+  | { ok: false; reason: string; kind?: AiErrorKind };
 
 /**
  * Validate a finished model response into an assessment. `topicIds` are the
@@ -54,24 +56,30 @@ export function parseEvaluation(
     stop_reason: string | null;
     model: string;
     content: { type: string; text?: string }[];
+    usage?: Parameters<typeof usageOf>[0];
   },
   topicIds: string[],
+  opts: { batch?: boolean } = {},
 ): EvaluationOutcome {
-  if (message.stop_reason === "refusal") return { ok: false, reason: "declined by model" };
-  if (message.stop_reason === "max_tokens") return { ok: false, reason: "response truncated" };
-  const text = message.content.find((b) => b.type === "text")?.text;
-  if (!text) return { ok: false, reason: "no text in response" };
+  if (message.stop_reason === "refusal") return { ok: false, reason: "declined by model", kind: "declined" };
+  if (message.stop_reason === "max_tokens") return { ok: false, reason: "response truncated", kind: "malformed" };
+  const text = [...message.content].reverse().find((b) => b.type === "text")?.text;
+  if (!text) return { ok: false, reason: "no text in response", kind: "malformed" };
 
   let json: unknown;
   try {
     json = JSON.parse(text);
   } catch {
-    return { ok: false, reason: "response was not JSON" };
+    return { ok: false, reason: "response was not JSON", kind: "malformed" };
   }
   const parsed = assessmentSchema.safeParse(json);
-  if (!parsed.success) return { ok: false, reason: "response did not match schema" };
+  if (!parsed.success) return { ok: false, reason: "response did not match schema", kind: "malformed" };
 
   const { topic, ...a } = parsed.data;
+  // Keep the overall score consistent with the kind of relevance: keyword
+  // overlap alone never clears a threshold, and "adjacent" is background.
+  const cap = a.relevanceKind === "superficial" || a.relevanceKind === "unrelated" ? 39 : a.relevanceKind === "adjacent" ? 59 : 100;
+  a.relevance = { ...a.relevance, score: Math.min(a.relevance.score, cap) };
   const dim = (d: { score: number; reason: string }) => ({
     score: clampScore(d.score),
     reason: d.reason,
@@ -86,42 +94,66 @@ export function parseEvaluation(
       topicId: topicIndex >= 0 ? topicIds[topicIndex] : undefined,
       significance: { level: a.significance.level, reason: a.significance.reason },
       relevance: dim(a.relevance),
+      facets: {
+        question: clampScore(a.facets.question),
+        mechanism: clampScore(a.facets.mechanism),
+        methods: clampScore(a.facets.methods),
+        usefulness: clampScore(a.facets.usefulness),
+      },
       novelty: dim(a.novelty),
       evidence: dim(a.evidence),
       strategic: dim(a.strategic),
       model: message.model,
       evaluatedAt: new Date().toISOString(),
+      usage: usageOf(message.usage, opts.batch),
     },
   };
 }
 
+/** Unreadable answers (invalid JSON, schema mismatch, truncation) are retried this many times on the same model. */
+const MALFORMED_RETRIES = 1;
+
 /**
  * Evaluate one item now. Used for manual checks, where the user is waiting.
- * Server-side fallbacks let a refused request be retried on another model
- * inside the same call instead of failing the item.
+ *
+ * Failures are kept apart:
+ *   - rate limits, overload and network errors: retried by the SDK with
+ *     backoff (maxRetries), then reported as transient so the record is
+ *     tried again in a later check;
+ *   - an unreadable answer: retried once on the same model, then reported;
+ *   - a safety refusal: reported as "declined" and never sent to another
+ *     model or retried;
+ *   - credit, key and spending-limit failures: reported as blocking.
+ * Usage and failures are recorded against `meta`.
  */
 export async function evaluateNow(
   topics: MonitoringTopic[],
   pub: Publication,
   student?: StudentProfile,
+  meta: Omit<CallMeta, "stage" | "publicationId"> = { workflow: "monitoring" },
 ): Promise<EvaluationOutcome> {
-  try {
-    const message = await anthropic().beta.messages.create({
-      ...evaluationParams(topics, pub, student),
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-    });
-    return parseEvaluation(
-      message,
-      topics.map((t) => t.id),
-    );
-  } catch (error) {
-    if (error instanceof Anthropic.RateLimitError) return { ok: false, reason: "rate limited" };
-    if (error instanceof Anthropic.APIError) {
-      return { ok: false, reason: `API error ${error.status}` };
+  const params = evaluationParams(topics, pub, student);
+  let outcome: EvaluationOutcome = { ok: false, reason: "not attempted", kind: "malformed" };
+  for (let attempt = 0; attempt <= MALFORMED_RETRIES; attempt++) {
+    const started = Date.now();
+    try {
+      const message = await anthropic().messages.create(params, { maxRetries: 3 });
+      outcome = parseEvaluation(message, topics.map((t) => t.id));
+      await recordUsage(
+        responseUsageRows({ ...meta, stage: "assessment", publicationId: pub.id }, message, params.model, {
+          ok: outcome.ok,
+          errorKind: outcome.ok ? undefined : outcome.kind,
+          latencyMs: Date.now() - started,
+        }),
+      );
+    } catch (error) {
+      const kind = classifyAiError(error);
+      await recordUsage([{ ...meta, stage: "assessment", publicationId: pub.id, model: params.model, ok: false, errorKind: kind, latencyMs: Date.now() - started }]);
+      return { ok: false, reason: error instanceof Error ? error.message.slice(0, 200) : "network error", kind };
     }
-    return { ok: false, reason: "network error" };
+    if (outcome.ok || outcome.kind !== "malformed") return outcome;
   }
+  return outcome;
 }
 
 /** Run `task` over `items` with at most `limit` in flight. */

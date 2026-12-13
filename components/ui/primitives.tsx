@@ -4,6 +4,7 @@ import {
   SIGNIFICANCE_LABEL,
   type RelevanceClass,
 } from "@/lib/developments";
+import { KIND_INFO, type DevelopmentKind } from "@/lib/discovery/kinds";
 import type { Publication, PublicationType, Significance, Tier } from "@/lib/types";
 
 export function cx(...parts: (string | false | null | undefined)[]) {
@@ -45,6 +46,9 @@ const ORIGIN_LABEL: Record<Publication["origin"], string> = {
   medrxiv: "medRxiv",
   clinicaltrials: "ClinicalTrials.gov",
   europepmc: "Europe PMC",
+  zenodo: "Zenodo",
+  fda: "FDA",
+  ema: "EMA",
 };
 export { ORIGIN_LABEL };
 
@@ -54,6 +58,10 @@ const TYPE_LABEL: Record<PublicationType, string> = {
   trial: "Trial",
   regulatory: "Regulatory",
 };
+
+export function KindChip({ kind }: { kind: DevelopmentKind }) {
+  return <Chip tone={KIND_INFO[kind].peerReviewed ? "neutral" : "quiet"}>{KIND_INFO[kind].label}</Chip>;
+}
 
 export function TypeChip({ type }: { type: PublicationType }) {
   return <Chip tone={type === "preprint" ? "quiet" : "neutral"}>{TYPE_LABEL[type]}</Chip>;

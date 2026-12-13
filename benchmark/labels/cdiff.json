@@ -1,0 +1,1392 @@
+{
+  "pmid-43097800": {
+    "grade": 1,
+    "reason": "This review covers gut microbiota and its metabolites (including secondary bile acids) in lung cancer via the gut-lung axis, which shares the broad microbiome area but not the student's question of C. difficile colonization resistance.",
+    "title": "Gut microbiota and its metabolites: Key modulators in lung cancer tumorigenesis and development"
+  },
+  "pmid-43101064": {
+    "grade": 1,
+    "reason": "This human post-stroke cognition cohort only incidentally notes C. difficile enrichment and conjugated bile acid changes, with no work on colonization resistance or mechanism, so it is background at most.",
+    "title": "Gut dysbiosis and bile acid metabolic perturbations in post-stroke cognitive impairment: a multi-omics study"
+  },
+  "pmid-43094977": {
+    "grade": 1,
+    "reason": "This review covers exercise effects on the gut microbiota and mentions colonization resistance only in passing, with no focus on C. difficile, antibiotics, bile acids or nutrient competition, so it is broad background at most.",
+    "title": "Exercise-induced gut microbiome modulation, mucosal immunity, and potential implications for infection resistance"
+  },
+  "nct-NCT05389904": {
+    "grade": 1,
+    "reason": "This is a clinical infection-control trial on screening asymptomatic C. difficile carriers and applying a prevention bundle, so it shares the topic of C. difficile colonization but offers nothing on the student's mouse work on commensal microbiota mechanisms, bile acids or nutrient competition.",
+    "title": "Pre-emptive Prevention for Patients at High Risk for Hospital-onset Clostridioides Difficile"
+  },
+  "nct-NCT07282665": {
+    "grade": 1,
+    "reason": "This is a human Phase 3 trial of a C. difficile vaccine (Pfizer's toxin-based approach) focused on clinical efficacy and safety, so it shares the pathogen but does not touch microbiota-mediated colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "A Study to Learn About a Clostridioides Difficile Vaccine in People 65 Years of Age and Older"
+  },
+  "nct-NCT06306014": {
+    "grade": 2,
+    "reason": "A clinical trial of a single commensal anaerobe (F. prausnitzii) live biotherapeutic for preventing CDI recurrence, with a proposed bile-acid hydrolysis mechanism, is a clear translational link to the student's mouse colonization-resistance work, though it is a human clinical trial rather than mechanistic research.",
+    "title": "Evaluation of EXL01, a New Live Biotherapeutic Product to Prevent Recurrence of Clostridioides Difficile Infection in High-risk Patients"
+  },
+  "pmid-43105356": {
+    "grade": 1,
+    "reason": "It concerns C. difficile epidemiology and antibiotic resistance in humans, providing general background but nothing about commensal colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Molecular epidemiology and antibiotic resistance of Clostridioides difficile : a systematic review and meta-analysis"
+  },
+  "pmid-43095985": {
+    "grade": 2,
+    "reason": "It directly concerns antibiotic-driven microbiota disruption and resistance to C. difficile colonization in mice (with sequencing-based microbiota analysis), though its focus on antibacterial chemistry/PBP targeting rather than bile acids or nutrient competition makes it supporting rather than core to the student's question.",
+    "title": "Narrow-Spectrum Oxadiazole Antibacterials that Target Cell-Wall Septation in Clostridioides difficile and Spare the Gut Microbiota"
+  },
+  "pmid-43105096": {
+    "grade": 0,
+    "reason": "A clinical case report of PCSK9-antibody-associated diarrhea in which C. difficile was not even tested, with no bearing on commensal microbiota, colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Acute diarrhea following the first subcutaneous dose of tafolecimab: a case report of a probable adverse drug reaction"
+  },
+  "pmid-43100607": {
+    "grade": 1,
+    "reason": "The preprint does test C. difficile, but it is about antibiotic susceptibility testing and host protection in a C. elegans model, not about commensal microbiota, bile acids or colonization resistance in mice, so it is background at most.",
+    "title": "How good a predictor the in vitro antibiogram is, of in vivo antibiotic efficacy? An in vitro - in vivo integrated approach"
+  },
+  "pmid-43105630": {
+    "grade": 0,
+    "reason": "This is a health-economics budget model of procalcitonin-guided stewardship that mentions C. difficile cases only as a modelled cost outcome, with no bearing on microbiota-mediated colonization resistance, bile acids or nutrient competition.",
+    "title": "Budget Impact Analysis of Procalcitonin-Guided Antimicrobial Stewardship for Sepsis and Lower Respiratory Tract Infection in the United Arab Emirates"
+  },
+  "pmid-43093061": {
+    "grade": 1,
+    "reason": "It covers colonization resistance mechanisms and microbiome restoration, but for CRE rather than C. difficile, with no bile acid or nutrient-competition specifics, so it serves only as background.",
+    "title": "Gut Microbiome and Intestinal Colonization by Carbapenem-Resistant Enterobacterales: Mechanisms, Clinical Implications, and Microbiome-Based Interventions"
+  },
+  "pmid-43102500": {
+    "grade": 1,
+    "reason": "It concerns C. difficile epidemiology and environmental reservoirs rather than commensal colonization resistance, bile acids, or nutrient competition, so it's only background in the same broad area.",
+    "title": "Hospital soil as a potential reservoir of toxigenic Clostridioides difficile: genomic comparison with clinical isolates from a Chinese hospital"
+  },
+  "pmid-43100729": {
+    "grade": 1,
+    "reason": "It concerns C. difficile cell envelope biology rather than commensal-mediated colonization resistance, bile acids, or nutrient competition, so it is only background in the same organism area.",
+    "title": "Identification of two novel lipoteichoic acid synthases essential for viability in Clostridioides difficile"
+  },
+  "pmid-43104912": {
+    "grade": 0,
+    "reason": "This is a clinical study linking gut microbiota to hemoglobin response in aplastic anemia, and it has no bearing on C. difficile colonization resistance, bile acids or nutrient competition beyond shared use of 16S sequencing.",
+    "title": "Gut microbiota and metabolomic features associated with hemoglobin improvement in patients with aplastic anemia: an exploratory clinical multi-omics study"
+  },
+  "pmid-43094757": {
+    "grade": 1,
+    "reason": "This is a DSS colitis study of an herbal medicine that uses 16S sequencing and gut microbiota analysis, but it does not involve C. difficile, colonization resistance, antibiotics, bile acids or nutrient competition, so it is only broad background.",
+    "title": "Pithecellobium clypearia ameliorates ulcerative colitis through regulation of purine metabolism and gut microbiota"
+  },
+  "pmid-43101833": {
+    "grade": 1,
+    "reason": "The review covers gut microbiota and mentions 16S sequencing, SCFAs and FMT, but its focus on the gut-brain axis in neurological disorders has no bearing on C. difficile colonization resistance, bile acids or nutrient competition, so it is background at most.",
+    "title": "The Microbiota-Gut-Brain Axis in Neurological and Neuropsychiatric Disorders: A Literature Review"
+  },
+  "pmid-43092454": {
+    "grade": 1,
+    "reason": "Uses antibiotic-induced gut microbiota depletion and 16S sequencing in rodents, but it studies hypoxic pulmonary hypertension rather than C. difficile colonization resistance, so it offers only broad methodological background.",
+    "title": "Gut Microbiota Alterations and Hypoxic Pulmonary Hypertension in Rats Under Antibiotics Intervention"
+  },
+  "pmid-43103585": {
+    "grade": 1,
+    "reason": "It shares gut microbiota, bile acid and 16S themes, but its focus on exercise, hypertension and hypothalamic TGR5 signalling has no bearing on C. difficile colonization resistance.",
+    "title": "Hypothalamic bile acid-TGR5 signalling mediates the antihypertensive effects of exercise training"
+  },
+  "pmid-43099776": {
+    "grade": 1,
+    "reason": "This canine review covers microbial bile salt hydrolases, 7α-dehydroxylation (P. hiranonis, a close relative of C. scindens, and baiCD genes) and the shift toward primary bile acids during dysbiosis, which is mechanistically related background, but it does not address C. difficile colonization resistance or the mouse model.",
+    "title": "The bile acid-microbiome-immunity axis in dogs: bile salt hydrolases at the interface of microbial metabolism and intestinal homeostasis"
+  },
+  "pmid-43103570": {
+    "grade": 0,
+    "reason": "This paper studies a probiotic's effect on bone via propionate signaling in osteoporotic rats, with no connection to C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Bifidobacterium longum improves trabecular microarchitecture and enhances osteoblast activity in osteoporotic rats via the propionate/miR-124-3p/LRP6 axis"
+  },
+  "pmid-43105176": {
+    "grade": 1,
+    "reason": "This herbal-formula study of diabetic retinopathy shares only general methods (16S sequencing of mouse stool, fecal SCFAs) and has nothing on C. difficile, colonization resistance, bile acids or nutrient competition, so it is at most broad gut-microbiota background.",
+    "title": "Multitarget protection of Qiju Dihuang Formula in early-stage diabetic retinopathy is associated with modulation of gut microbiota-derived SCFAs/GPR43/GLP-1/GLP-1R signaling"
+  },
+  "pmid-43105279": {
+    "grade": 1,
+    "reason": "This is a piglet weaning study of gut barrier and microbiota changes; it shares broad gut microbiota and 16S/SCFA methods but has no bearing on C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Developmental changes in the intestinal barrier, intestinal stem cells, enteric glial cells, intestinal microbiota and intestinal metabolites of weaned piglets"
+  },
+  "pmid-43105086": {
+    "grade": 0,
+    "reason": "This is a TCM study of a rat model of ovarian metabolic syndrome; its only overlap with the project is the use of 16S sequencing, and it has no link to C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Gut microbiota-insulin signaling axis mediates the therapeutic effects of TJZY decoction against PMOS"
+  },
+  "pmid-43102245": {
+    "grade": 0,
+    "reason": "Although it mentions gut microbiota and bile acids, this review addresses coronary atherosclerosis and CT imaging, not C. difficile colonization resistance.",
+    "title": "Gut Microbiota-Driven Chronic Inflammation in Coronary Atherosclerosis: Mechanisms and Coronary Computed Tomography Angiography Phenotypes"
+  },
+  "pmid-43100959": {
+    "grade": 0,
+    "reason": "This is a fish aquaculture study of high-fat diet tolerance. Its only overlap with a mouse C. difficile colonization resistance project is the generic use of 16S rRNA sequencing of gut microbiota.",
+    "title": "Analysis of high-fat diet tolerance in hybrid culter based on digestive enzymes, gut microbiota, and liver transcriptome"
+  },
+  "pmid-43099334": {
+    "grade": 1,
+    "reason": "This is a human juvenile idiopathic arthritis microbiome biomarker study with no link to C. difficile, colonization resistance or bile acids, though its methodological point about absolute versus relative 16S quantification is loosely applicable background.",
+    "title": "Integrated absolute-quantitative gut microbiota profiling and targeted metabolomics reveal microbial and metabolic alterations in children with juvenile idiopathic arthritis"
+  },
+  "pmid-43098238": {
+    "grade": 1,
+    "reason": "This in vitro study of how alternative protein blends shape gut microbiota shares only the broad gut-microbiome area and the 16S method, with no bearing on C. difficile colonization resistance, bile acids, or antibiotic perturbation.",
+    "title": "Soybean-insect protein blends as future foods: dynamic gastrointestinal digestion shapes gut microbiota and metabolism"
+  },
+  "pmid-43098372": {
+    "grade": 1,
+    "reason": "This mouse study links microbiota to bile acid changes, but it concerns fasting and fatty liver disease rather than C. difficile colonization resistance, so it offers only general background on gut microbiota–bile acid interactions.",
+    "title": "Every-Other-Day Fasting Ameliorates Diet-Induced Fatty Liver Disease with Associated Changes in Gut Microbiota and Bile Acid Profiles"
+  },
+  "pmid-43098104": {
+    "grade": 1,
+    "reason": "This is a poultry growth-performance probiotic study that uses 16S sequencing and touches on antibiotic-driven microbiota disruption, but it has no C. difficile, colonization resistance, bile acid or mouse component, so it is background at most.",
+    "title": "Effects of two doses of a compound probiotic on growth performance and intestinal microbiota in yellow-feathered broilers"
+  },
+  "pmid-43096115": {
+    "grade": 1,
+    "reason": "It shares mouse 16S sequencing and FMT methods in gut microbiota research, but it concerns the gut-brain axis in Parkinson's depression, not colonization resistance, C. difficile, bile acids or nutrient competition.",
+    "title": "Social Isolation Aggravates Depression-like Behavior in Rotenone-Induced Parkinson's Disease Mice by Disrupting the Gut-Microbiota-Brain Axis"
+  },
+  "pmid-43100368": {
+    "grade": 1,
+    "reason": "It concerns colonization resistance by the gut microbiota, including microbiota-derived inhibitory metabolites, but in a gram-negative Citrobacter/EPEC model with O-antigen and complement rather than C. difficile, bile acids, or anaerobe-mediated protection.",
+    "title": "O-antigen promotes age-dependent pathogen competition with the gut microbiota and complement evasion during natural systemic dissemination"
+  },
+  "pmid-43098970": {
+    "grade": 1,
+    "reason": "It shares gut microbiota, 16S sequencing, and SCFA metabolite themes in mice but addresses cancer metastasis rather than C. difficile colonization resistance or bile acid/nutrient competition.",
+    "title": "Gut Microbiota Dysbiosis and Butyrate Deficiency Promote Hepatic Pre-Metastatic Niche Formation and Liver Metastasis in Pancreatic Cancer"
+  },
+  "pmid-43095465": {
+    "grade": 1,
+    "reason": "Shares gut microbiota modulation, 16S/SCFA methodology and mouse models, but concerns chemotherapy-induced myelosuppression rather than C. difficile colonization resistance or bile acid/nutrient competition.",
+    "title": "Akkermansia muciniphila alleviates cytarabine-induced myelosuppression by remodeling gut microbiota and restoring butyrate-mediated hematopoietic recovery"
+  },
+  "pmid-43095225": {
+    "grade": 1,
+    "reason": "Human diet-microbiome trial for cardiovascular risk in HIV shares only 16S sequencing and general gut microbiome themes, with no bearing on C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Effects of a Microbiome-Targeted Diet on Cardiometabolic Risk in People Living With HIV: A Randomized Controlled Trial With Mediation Analysis"
+  },
+  "pmid-43094607": {
+    "grade": 1,
+    "reason": "This shares gut microbiota profiling and metabolomics methods, but it concerns dietary polysaccharides in rat arthritis rather than C. difficile colonization resistance, bile acids or nutrient competition, so it is background at most.",
+    "title": "Coix seed polysaccharides modulate gut microbiota and metabolite profiles to ameliorate adjuvant-induced arthritis in rats"
+  },
+  "pmid-43094021": {
+    "grade": 1,
+    "reason": "This is a yak probiotic and feeding study that uses 16S sequencing and metabolomics, but it has no C. difficile, colonization resistance, antibiotic or bile acid focus, so it is broad gut-microbiome background at most.",
+    "title": "Lactobacillus fermentum Exerts Region-Dependent Effects on Gut Health in Yaks Under High-Concentrate Feeding: A Multi-Omics Analysis"
+  },
+  "pmid-43093318": {
+    "grade": 1,
+    "reason": "This herbal-medicine study uses 16S sequencing, FMT and antibiotic depletion of the gut microbiota, but it addresses spleen deficiency syndrome, not C. difficile colonization resistance, bile acids or nutrient competition, so it is background at most.",
+    "title": "Self-Assembled Particles from Raw and Bran-Fried Atractylodes lancea Exert Spleen-Strengthening Effects via TFF1/NF-κB Pathway and Gut Microbiota Remodeling"
+  },
+  "pmid-43092877": {
+    "grade": 1,
+    "reason": "This is a mouse gut microbiota study using 16S sequencing, but it addresses diet-induced fatty liver disease and plant extracts rather than C. difficile colonization resistance, bile acids or nutrient competition, so it is background at most.",
+    "title": "Protective Effects of Ziziphus jujuba Mill. Leaves Against Metabolic Dysfunction-Associated Steatotic Liver Disease Are Associated with Gut Microbiota and Hepatic Metabolic Remodeling"
+  },
+  "pmid-43092536": {
+    "grade": 1,
+    "reason": "This is a DSS colitis study of a fungal fermentation broth that uses mouse 16S sequencing, but it does not address C. difficile colonization resistance, antibiotics, bile acids or nutrient competition, so it is only broad gut-microbiome background.",
+    "title": "Natural Fungal Fermentation Broth of Scleroderma bovista Ameliorates Ulcerative Colitis by Suppressing the NF-κB Pathway and Gut Microbial Dysbiosis"
+  },
+  "pmid-43092856": {
+    "grade": 0,
+    "reason": "This study of solanesol in diabetic cognitive dysfunction only touches gut microbiota and faecal metabolomics incidentally, and has nothing on C. difficile, colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Solanesol Improves Diabetes-Associated Cognitive Dysfunction in Mice Alongside Metabolic, Hippocampal and Gut-Related Changes"
+  },
+  "nct-NCT07517757": {
+    "grade": 0,
+    "reason": "This is a fibromyalgia diet and probiotic trial whose gut microbiota analysis is a secondary outcome, with no bearing on C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Dietary Strategies for the Treatment of Fibromyalgia in Overweight and Obese Patients"
+  },
+  "nct-NCT07847515": {
+    "grade": 1,
+    "reason": "This observational human trial uses 16S sequencing of gut microbiota, but it studies tirzepatide in obesity, with no link to C. difficile colonization resistance, antibiotics, bile acids or nutrient competition, so it is broad-area background at most.",
+    "title": "Effects of Tirzepatide on Gut Microbiota and Gastrointestinal Function After Drug Withdrawal in Obese Patients"
+  },
+  "nct-NCT07463391": {
+    "grade": 0,
+    "reason": "This is a behavioral cognitive-training trial in subjective cognitive decline whose gut microbiota analysis is incidental, so it has no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Chinese Classics Recitation Training in Subjective Cognitive Decline"
+  },
+  "pmid-43105953": {
+    "grade": 0,
+    "reason": "This is a bibliometric review of ultraprocessed foods and cancer, and it mentions gut dysbiosis only in passing, with no bearing on C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Mapping the scientific landscape of ultraprocessed foods and cancer: A bibliometric analysis"
+  },
+  "pmid-43105711": {
+    "grade": 0,
+    "reason": "This study profiles the gut microbiome of children with autism of differing severity, so it shares only the 16S sequencing technique and has nothing to say about C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Comparative analysis of gut microbiota structure in the Xinjiang (China) population of children with mild-to-moderate and severe autism spectrum disorder"
+  },
+  "pmid-43105830": {
+    "grade": 0,
+    "reason": "This is a study of anticoccidial drug efficacy and Eimeria-induced dysbiosis in broiler chickens, and shares only generic 16S gut-microbiome methods with the student's work on mouse colonization resistance to C. difficile, bile acids and nutrient competition.",
+    "title": "Limited efficacy of salinomycin against a Thai field isolate of Eimeria spp. in broiler chickens: Effects on performance, lesions, oocyst shedding, and the gut microbiome"
+  },
+  "pmid-43105565": {
+    "grade": 1,
+    "reason": "This review of gut microbiome composition predicting anti-diabetic drug response in humans shares only the general gut-microbiome and sequencing theme, with no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Can individual gastrointestinal microbiome composition and diversity predict individual clinical response to anti-diabetic medication in human adults? A systematic review and narrative synthesis"
+  },
+  "pmid-43105533": {
+    "grade": 1,
+    "reason": "This is a general review of how traditional Chinese medicine modulates the gut microbiome, immunity and barrier function, and it does not address C. difficile colonization resistance, bile acid metabolism or nutrient competition, so it is background at most.",
+    "title": "Traditional Chinese medicine and gastroenterology: exploring the interplay of the microbiome, immune system, and barrier function"
+  },
+  "pmid-43105500": {
+    "grade": 1,
+    "reason": "It shares microbial bile acid and SCFA metabolites, but focuses on HCC tumor immunology and anti-PD-1 therapy rather than C. difficile colonization resistance, so it is background at most.",
+    "title": "Immunometabolic reprogramming of the HCC tumor microenvironment via nutritional metabolites: how bile acids, SCFAs, and sphingolipids reshape macrophage polarization, T-cell exhaustion, and the response to anti-PD-1 therapy"
+  },
+  "pmid-43105479": {
+    "grade": 0,
+    "reason": "This review covers T cell exhaustion and Traditional Chinese Medicine in liver cancer, and its brief gut microbiota-immune mention has no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Reversing CD8⁺ T Cell Exhaustion with Traditional Chinese Medicine in Hepatocellular Carcinoma: From Reshaping the Tumor Microenvironment to Reprogramming Systemic Immunity"
+  },
+  "pmid-43105280": {
+    "grade": 0,
+    "reason": "This review on climate change, gut microbiome diversity and antibiotic resistance genes shares only keywords with the project and does not address C. difficile colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Tripartite Interconnections: Climate Change, Gut Microbiome, and Antibiotic Resistance"
+  },
+  "pmid-43105239": {
+    "grade": 0,
+    "reason": "The review covers bacterial extracellular vesicles in gut-bone signaling and osteoporosis, and has no substantive link to C. difficile colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Bacterial Extracellular Vesicles in the Gut-Bone Axis: Mechanisms, Methodological Challenges, and Therapeutic Engineering for Osteoporosis"
+  },
+  "pmid-43105398": {
+    "grade": 1,
+    "reason": "This review covers saponin treatment of ulcerative colitis, and its gut-microbiota and SCFA content is only broad background; it does not address C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Molecular mechanisms of plant-derived saponins against ulcerative colitis: a narrative review"
+  },
+  "pmid-43105183": {
+    "grade": 1,
+    "reason": "This review covers gut microbiota and bile acids, but in the context of TCM and diabetic kidney disease, so it offers only broad background with no bearing on C. difficile colonization resistance.",
+    "title": "Traditional Chinese medicine interventions targeting the gut-kidney axis in diabetic kidney disease: pharmacological evidence and translational challenges"
+  },
+  "pmid-43105089": {
+    "grade": 0,
+    "reason": "A clinical trial of vitamin B6 for IBS symptoms has no substantive connection to commensal-mediated colonization resistance against C. difficile, bile acid metabolism, or nutrient competition in mice.",
+    "title": "Effect of Vitamin B6 (Pyridoxine) on Symptoms and Quality of Life in Patients With Irritable Bowel Syndrome (IBS): A Randomized, Double-Blinded Clinical Trial"
+  },
+  "pmid-43104966": {
+    "grade": 0,
+    "reason": "This review grades evidence linking gut microbial metabolites to diabetic retinopathy; it has no bearing on C. difficile colonization resistance, beyond a passing mention of bile acids like TUDCA/UDCA in an unrelated disease context.",
+    "title": "Development and application of a graded evidence framework for the association between gut microbiota-derived metabolites and diabetic retinopathy"
+  },
+  "pmid-43104727": {
+    "grade": 0,
+    "reason": "This is a skin photoaging drug-delivery study whose only overlap is a passing mention of gut microbiota changes, with no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Spatially Organized Core-Shell Microcapsules Harness Epidermal-Dermal Coupling for Anti-Photoaging Therapy"
+  },
+  "pmid-43104717": {
+    "grade": 1,
+    "reason": "This broad review of dietary polysaccharide fermentation and gut health gives general background on microbial carbohydrate metabolism, but it does not address C. difficile, colonization resistance, bile acids or antibiotic perturbation.",
+    "title": "Dietary Polysaccharides in Gut and Bowel Health: A Comprehensive Review on Absorption, Metabolism and Impact on Gut and Bowel Health"
+  },
+  "pmid-43104274": {
+    "grade": 1,
+    "reason": "This is a probiotic and gut-microbiota study, but it concerns NOD2-mediated immunomodulation for checkpoint therapy in colorectal cancer, with no link to C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "NOD2-guided discovery of Lacticaseibacillus rhamnosus CALM 607 as a functional probiotic with immunomodulatory potential"
+  },
+  "nct-NCT06642610": {
+    "grade": 0,
+    "reason": "This record is a continuous glucose monitoring trial predicting diabetes in cystic fibrosis, with no connection to gut microbiota, C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "CGM Dynamic Index for Predicting Prediabetes in Cystic Fibrosis"
+  },
+  "pmid-43102357": {
+    "grade": 0,
+    "reason": "This record is an earthworm GM-maize biosafety study that shares only 16S sequencing of gut microbiota, with no link to C. difficile colonization resistance, bile acids, or mammalian commensals.",
+    "title": "Safety assessment of herbicide-resistant genetically modified maize: long-term effects on gut microbiota and detection of GM maize-derived target sequences in Eisenia fetida"
+  },
+  "nct-NCT07799428": {
+    "grade": 1,
+    "reason": "A human IBD trial of Bacillus spore probiotics shares the broad gut microbiome/probiotic theme but does not address C. difficile colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Bacillus Probiotic Spores in Supporting the Treatment of Chronic Inflammatory Bowel Disease"
+  },
+  "pmid-43092326": {
+    "grade": 0,
+    "reason": "This is an in silico vaccine/drug-target design study on E. faecalis in colorectal cancer, with no bearing on commensal-mediated colonization resistance, bile acid metabolism, or nutrient competition against C. difficile.",
+    "title": "Integrative Genomics and Immunoinformatic Reveal Putative Drug Targets and Vaccine Candidates Against Enterococcus faecalis Isolated from Patient with Colorectal Cancer"
+  },
+  "pmid-43094889": {
+    "grade": 0,
+    "reason": "A bibliometric analysis linking the gut microbiota to intervertebral disc degeneration shares only the 'gut microbiota' term and has no bearing on C. difficile colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Global research landscape and emerging trends in intervertebral disc degeneration and the gut microbiota: a multi-database bibliometric and knowledge mapping analysis"
+  },
+  "pmid-43099850": {
+    "grade": 1,
+    "reason": "This review covers gut microbiota metabolites (including bile acids in cholestasis) in pregnancy disorders, so it shares only the broad microbiota-metabolite area and has no link to C. difficile colonization resistance.",
+    "title": "Gut microbiota and metabolic regulation in pregnancy-related disorders"
+  },
+  "pmid-43101162": {
+    "grade": 0,
+    "reason": "This record studies dietary arginine, crab growth and gut microbiota modulation against Vibrio in a crustacean, so it shares only generic gut microbiota and pathogen-resistance terms and has no substantive link to C. difficile colonization resistance, bile acids or nutrient competition in antibiotic-treated mice.",
+    "title": "Dietary optimal arginine content of juvenile mud crab Scylla paramamosain and its roles in growth promotion and immune defense"
+  },
+  "pmid-43102032": {
+    "grade": 1,
+    "reason": "This review covers gut microbial ethanol production in liver disease, which shares only the broad gut-microbiota field and does not address C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Targeting gut microbiota-derived endogenous ethanol production: a novel therapeutic strategy for chronic liver disease"
+  },
+  "pmid-43094272": {
+    "grade": 0,
+    "reason": "A Mendelian randomisation study linking gut microbiota to glaucoma risk in humans shares only the gut-microbiota keyword and has no bearing on C. difficile colonization resistance, bile acid metabolism, or nutrient competition in mice.",
+    "title": "Gut microbiota and primary open-angle glaucoma risk in Asian populations: a two-sample Mendelian randomisation study"
+  },
+  "nct-NCT06382480": {
+    "grade": 0,
+    "reason": "This is a dietary glucose-control trial in people with prediabetes and diabetes, with no connection to gut microbiota, C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "PROTeIn-rich Meals to Control Glucose"
+  },
+  "nct-NCT04462978": {
+    "grade": 0,
+    "reason": "An observational clinical study of pediatric non-IgE food allergies has no substantive link to commensal-mediated colonization resistance against C. difficile, bile acid metabolism, or nutrient competition in mice.",
+    "title": "Non-Immunoglobulin E-mediated Food Allergies in Children"
+  },
+  "pmid-43092456": {
+    "grade": 1,
+    "reason": "This is an IBD diagnostic machine-learning study using stool culture and inflammatory markers; it shares the gut microbiology area but does not address C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Systemic Inflammatory Markers and Quantitative Stool Culture in Machine Learning Classification of Inflammatory Bowel Disease: An Exploratory Case-Control Study"
+  },
+  "pmid-43103459": {
+    "grade": 1,
+    "reason": "The review covers gut microbiota-derived SCFAs in type 2 diabetes, which is only general gut-metabolite background and does not address C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Dietary Fiber-Derived Short-Chain Fatty Acids as Critical Intermediates of the Gut Microbiome in Metabolic Health and Type 2 Diabetes"
+  },
+  "pmid-43103722": {
+    "grade": 1,
+    "reason": "This is a biomaterials paper on delivering probiotics and metabolites for ulcerative colitis; it touches gut microbiota modulation but has no link to C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Photo- and ionically crosslinked thiolated hyaluronic acid/alginate microspheres for mucoadhesive, dual-responsive co-delivery of probiotics and metabolites"
+  },
+  "pmid-43093572": {
+    "grade": 1,
+    "reason": "This is a human 16S rRNA survey of the gut microbiome in liver disease, with no C. difficile, colonization resistance, bile acid or nutrient-competition content; it shares only the general sequencing method and broad gut-microbiome area.",
+    "title": "Characterization of Gut Microbiome in Metabolic Dysfunction-Associated Steatotic Liver Disease (MASLD)"
+  },
+  "pmid-43094373": {
+    "grade": 1,
+    "reason": "This is a human colorectal cancer study of spatial microbiota niches using 16S sequencing; its point that fecal samples only partly capture mucosa-adherent communities is general methodological background for a mouse stool-based C. difficile colonization resistance project, but it does not address C. difficile, bile acids, or nutrient competition.",
+    "title": "Strictly-adherent gut microbiota form a distinct ecological niche in the colorectal compartment of human gastrointestinal tract"
+  },
+  "pmid-43092090": {
+    "grade": 0,
+    "reason": "This is a computational multi-omics study of gut microbiota, butyrate and AP-1 in esophageal cancer, and it has no substantive link to C. difficile colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Integrative Multi-Omics Analysis Suggests a Candidate Gut Microbiota-Butyrate-AP-1 Regulatory Axis in Esophageal Squamous Cell Carcinoma"
+  },
+  "nct-NCT07373444": {
+    "grade": 0,
+    "reason": "This human aging and cognition cohort measures the gut microbiome only as a general outcome, with no connection to C. difficile colonization resistance, bile acids or nutrient competition in mice.",
+    "title": "Westlake Aging Cohort (WeAC)"
+  },
+  "nct-NCT07062224": {
+    "grade": 1,
+    "reason": "This trial shares the gut microbiota and probiotic theme, but it concerns glycemic control in type 1 diabetes and does not address C. difficile colonization resistance, bile acids, or nutrient competition, so it is background at most.",
+    "title": "Effect of a Probiotic Supplement on Gut Microbiota and Glycemic Control in Patients With Type 1 Diabetes (PRODIAB)"
+  },
+  "pmid-43103162": {
+    "grade": 0,
+    "reason": "This review covers microbial polyphenol metabolism in osteoarthritis and has no substantive bearing on colonization resistance to C. difficile, bile acid metabolism, or nutrient competition.",
+    "title": "A gut-joint axis perspective on polyphenol biotransformation by gut microbiota as an indirect pharmacological mechanism in osteoarthritis"
+  },
+  "pmid-43096025": {
+    "grade": 0,
+    "reason": "This review covers a traditional Chinese medicine formula for colorectal cancer, and its gut microbiota content is speculative, so it does not bear on C. difficile colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Jiedu Sangen Decoction for Colorectal Cancer: Pharmacological Mechanisms, Network Pharmacology Perspective and the Interaction With Gut Microbiota"
+  },
+  "pmid-43103349": {
+    "grade": 0,
+    "reason": "This is a human probiotic trial on blood microplastic burden and inflammation, with no connection to C. difficile colonization resistance, bile acid metabolism, or nutrient competition in mice.",
+    "title": "Effects of Lactiplantibacillus plantarum P-8 on internal microplastic and nanoplastic burden in young adults with frequent takeaway food consumption: A randomized, double-blind, placebo-controlled crossover trial"
+  },
+  "pmid-43098369": {
+    "grade": 0,
+    "reason": "This is a study of caffeine's effects on autism-like behavior in mice, and its incidental gut microbiota and FMT findings have no bearing on C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Low doses of caffeine improved autistic behaviors in BTBR (T+Itpr3tf/J) mice"
+  },
+  "pmid-43101479": {
+    "grade": 1,
+    "reason": "This review covers oral-gut immune crosstalk and gut dysbiosis in IBD and related diseases, but it does not address C. difficile colonization resistance, bile acids or nutrient competition, so it is only broad gut-microbiota background.",
+    "title": "The oral-gut immune axis: a bidirectional hypothesis of the oral cavity as an immune programming hub for systemic and gut mucosal immunity"
+  },
+  "pmid-43095796": {
+    "grade": 0,
+    "reason": "This review covers flavonoids in liver disease and mentions gut microbiota and the gut-liver axis only in passing, with no bearing on C. difficile colonization resistance, bile acid-mediated protection or nutrient competition.",
+    "title": "Flavonoids in the Prevention and Treatment of Liver Diseases: Research Progress and Future Perspectives"
+  },
+  "pmid-43095638": {
+    "grade": 1,
+    "reason": "Shares gut microbiota, dysbiosis, and bile acid metabolite themes but focuses on cancer immunotherapy rather than colonization resistance to C. difficile, so it is only broad background.",
+    "title": "From microbial dysbiosis to immune evasion: evidence and emerging mechanisms of gut microbiota-mediated modulation of PD-1/PD-L1 efficacy in genitourinary malignancies"
+  },
+  "nct-NCT06946017": {
+    "grade": 0,
+    "reason": "A human trial of a prebiotic dairy supplement for exercise-related GI symptoms and lactose malabsorption in athletes, with no connection to C. difficile colonization resistance, bile acids or mouse microbiota work.",
+    "title": "Effect of a Fermented Dairy Protein With Prebiotic Fiber on GI Complaints"
+  },
+  "pmid-43101628": {
+    "grade": 0,
+    "reason": "This is a neuroprotection and aging study whose only overlap is incidental 16S fecal microbiota profiling; it has no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Nitraria tangutorum Bobr. Kernel Oil Ameliorates D-Galactose-Induced Cognitive Impairment and Neuronal Injury in Mice by Inhibiting the JNK/p38 MAPK Pathway and Restoring Mitochondrial Homeostasis"
+  },
+  "pmid-43094537": {
+    "grade": 1,
+    "reason": "Shares the 16S gut microbiota sequencing methodology and touches on antibiotic-associated dysbiosis, but it studies consciousness recovery in neurosurgical ICU patients and has no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Gut microbiota features associated with clinical consciousness trajectories in neurosurgical ICU patients"
+  },
+  "pmid-43092458": {
+    "grade": 1,
+    "reason": "Shares the theme of microbiota–bile acid interactions (secondary bile acids, DCA/LCA) but focuses on hepatobiliary/IBD immunopathology rather than colonization resistance to C. difficile, so it is only background.",
+    "title": "Microbiota-Driven Gut-Liver Axis Dysregulation in Primary Sclerosing Cholangitis-Ulcerative Colitis Comorbidity: A Narrative Review"
+  },
+  "pmid-42996652": {
+    "grade": 2,
+    "reason": "A review directly on microbiota-driven secondary bile acid metabolism and C. difficile susceptibility, which is the student's core mechanism, though framed in human pediatric IBD rather than their mouse colonization-resistance model.",
+    "title": "Bile acid dysmetabolism and microbial dysbiosis coincide with Clostridioides difficile infection in pediatric inflammatory bowel disease"
+  },
+  "pmid-43039887": {
+    "grade": 3,
+    "reason": "Directly addresses commensal-mediated colonization resistance to C. difficile via nutrient competition (Stickland precursors, fructooligosaccharides) using synthetic communities and metabolomics, matching the student's core question and interests.",
+    "title": "Bacteroides-Escherichia interactions contribute to colonization resistance against Clostridioides difficile"
+  },
+  "pmid-43059660": {
+    "grade": 3,
+    "reason": "Directly addresses bile acid metabolism (BSH-derived conjugated bile acids) and its effects on C. difficile growth, sporulation, and colonization resistance—core to the student's project.",
+    "title": "Microbially conjugated bile acids differentially affect the lifecycle and pathogenesis of Clostridioides difficile"
+  },
+  "pmid-42949032": {
+    "grade": 1,
+    "reason": "A clinical review of CDI prevention strategies that mentions colonization resistance and bile acid modulation only in passing, so it serves as translational background rather than mechanistic insight relevant to the student's mouse commensal work.",
+    "title": "Preventing Clostridioides difficile Infection and Recurrence: Practical Strategies for Clinical Practice"
+  },
+  "pmid-43080044": {
+    "grade": 3,
+    "reason": "A review directly on bile acid and SCFA mechanisms of microbiota-mediated colonization resistance to C. difficile, squarely matching the student's focus.",
+    "title": "[Progress in research of effects of short-chain fatty acids and bile acids on Clostridioides difficile infection]"
+  },
+  "biorxiv-10.64898_2026.10.27.762127": {
+    "grade": 3,
+    "reason": "A defined-microbiota mouse model of sustained C. difficile colonization directly addresses the student's question of how commensal communities modulate colonization resistance and offers a tractable system for their work.",
+    "title": "Gnotobiotic OMM 12 mice support sustained Clostridioides difficile colonization without antibiotic pretreatment"
+  },
+  "nct-NCT07250724": {
+    "grade": 1,
+    "reason": "This is a human clinical observational study of toxin levels and CDI recurrence after antibiotics, with no microbiota, bile acid, or colonization-resistance mechanism component, so it is only broad clinical background for a mouse commensal-protection project.",
+    "title": "C. Difficile Toxin Levels in Stool From Healthy Individuals Following Standard of Care Antibiotic Treatment for CDI."
+  },
+  "pmid-42979977": {
+    "grade": 2,
+    "reason": "It addresses commensal-mediated colonization resistance to C. difficile in mice (niche/adhesion competition, microbiota restoration, 16S-type community analysis), though its engineered probiotic delivery focus and lack of bile acid metabolism make it adjacent to the student's mechanistic questions.",
+    "title": "Surface-functionalized Bifidobacterium bifidum alleviates Clostridioides difficile infection by coordinating host immune modulation and gut microbiota restoration(☆)"
+  },
+  "biorxiv-10.64898_2026.10.02.756234": {
+    "grade": 3,
+    "reason": "Directly addresses nutrient competition (amino acid overlap) governing colonization resistance against C. difficile in mice, central to the student's focus on competition for nutrients and protection after antibiotics.",
+    "title": "Resource-access breadth marks protective strains against toxigenic Clostridioides difficile"
+  },
+  "pmid-43054080": {
+    "grade": 2,
+    "reason": "This human clinical study shows that FMT restores commensal diversity and butyrogenic taxa in recurrent C. difficile infection, a clear translational link to the student's colonization-resistance work, but it does not address mouse models, bile acid metabolism or nutrient competition mechanisms.",
+    "title": "Fecal microbiota transplantation restores gut microbiota diversity and butyrogenic taxa more effectively than fidaxomicin in recurrent Clostridioides difficile infection"
+  },
+  "pmid-43070240": {
+    "grade": 2,
+    "reason": "It directly addresses antibiotic-driven microbiota disruption enabling C. difficile germination and colonization resistance using culture and sequencing profiling, though it is an in vitro human gut model focused on drug safety rather than mechanisms of bile acid or nutrient competition.",
+    "title": "Effects of afabicin desphosphono (Debio 1452) on gut microbiota and subsequent risk of simulated Clostridium difficile infection in an in vitro human gut model"
+  },
+  "pmid-42712936": {
+    "grade": 3,
+    "reason": "The review directly covers antibiotic-induced disruption of microbial bile acid metabolism and its link to loss of colonization resistance against C. difficile, matching the student's core mechanism of interest.",
+    "title": "Antibiotic-induced gut microbiota dysbiosis and bile acid metabolism: implications for intestinal health, immune regulation, and disease susceptibility"
+  },
+  "pmid-43081006": {
+    "grade": 2,
+    "reason": "This human 16S study of antibiotic-associated diarrhea identifies commensal taxa depleted in C. difficile-positive patients (e.g., SCFA producers), which links clearly to the student's colonization-resistance question and sequencing methods, but it is correlational and does not address bile acid or nutrient-competition mechanisms in mice.",
+    "title": "Gut microbiome profiles in Clostridioides difficile-positive and C. difficile-negative antibiotic-associated diarrhea"
+  },
+  "ppr-PPR1370300": {
+    "grade": 2,
+    "reason": "It's a mouse model of antibiotic-induced C. difficile colonization with stool CFU kinetics and host-driven differences in clearance, directly adjacent to the student's colonization-resistance work though focused on CFTR rather than commensals or bile acids.",
+    "title": "Natural history of Clostridioides difficile infection in cystic fibrosis knockout mice"
+  },
+  "pmid-43069127": {
+    "grade": 1,
+    "reason": "Same pathogen and mouse CDI model but focuses on brain neuroinflammation rather than microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Clostridioides difficile colitis promotes neuroinflammatory responses in the prefrontal cortex: a preclinical study in mice"
+  },
+  "ppr-PPR1364312": {
+    "grade": 1,
+    "reason": "Clinical epidemiology of C. difficile colonization in elderly patients shares the organism and antibiotic-exposure theme but offers no insight into commensal-mediated colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Colonization, Molecular Epidemiological Characteristics, Antimicrobial Resistance, and Related Risk Factors of Clostridioides difficile in Elderly Hospitalized Patients"
+  },
+  "biorxiv-10.64898_2026.09.25.754266": {
+    "grade": 2,
+    "reason": "Uses murine C. difficile recurrence models and bile acid (taurocholate) germination biology central to the student's interest, though it focuses on host-cell spore persistence and drug delivery rather than commensal colonization resistance.",
+    "title": "Repurposing nystatin and taurocholate to target intracellular spore persistence during antibiotic treatment to prevent recurrent Clostridioides difficile infection"
+  },
+  "pmid-43065108": {
+    "grade": 1,
+    "reason": "This is a clinical study of anti-IL-23 immunotherapies in C. difficile infection patients, so it concerns host immune modulation rather than commensal microbiota, bile acids or nutrient competition in colonization resistance, and is background at most.",
+    "title": "Propensity-matched case control study of anti-interleukin-23 therapies in Clostridioides difficile Infection"
+  },
+  "pmid-43059914": {
+    "grade": 1,
+    "reason": "Same pathogen and mouse CDI models, but focuses on antibody therapeutics against TcdB rather than commensal colonization resistance, bile acids, or nutrient competition.",
+    "title": "Multi-specific nanobody-Fc fusions against TcdB protect in vivo from diverse Clostridioides difficile strains"
+  },
+  "pmid-42859560": {
+    "grade": 1,
+    "reason": "A broad dysbiosis/phage-therapy review touching colonization resistance and C. difficile, but it offers background rather than direct insight into commensal-mediated protection, bile acid metabolism, or nutrient competition in mice.",
+    "title": "Gut microbiota dysbiosis: Pathogenic drivers and emerging phage-based therapeutics"
+  },
+  "pmid-43056142": {
+    "grade": 1,
+    "reason": "It concerns C. difficile antibiotic resistance testing in clinical isolates, not commensal colonization resistance, bile acids, or nutrient competition, so it is only background in the same organism area.",
+    "title": "Detection of heme-dependent metronidazole resistance in Clostridioides difficile is associated with the nimB genotype and the testing medium"
+  },
+  "biorxiv-10.64898_2026.10.09.758137": {
+    "grade": 2,
+    "reason": "A computational framework modeling bile-acid-mediated colonization resistance to C. difficile and FMT engraftment directly addresses the student's mechanism of interest, though it is modeling rather than the wet-lab anaerobe culture/16S methods they use.",
+    "title": "Mechanistic prediction of fecal microbiota transplant engraftment and Clostridioides difficile colonization resistance with μODE"
+  },
+  "biorxiv-10.64898_2026.10.07.757339": {
+    "grade": 2,
+    "reason": "It addresses protection against C. difficile colonization in mouse models with defined/dysbiotic microbiota, a clear translational link, though it uses an engineered endolysin probiotic rather than commensal bile acid or nutrient-competition mechanisms.",
+    "title": "An endolysin-expressing probiotic attenuates Clostridioides difficile infection in germ-free and dysbiotic microbiota-associated mice"
+  },
+  "pmid-43037540": {
+    "grade": 1,
+    "reason": "This clinical retrospective cohort study of FMT outcomes in patients shows that restoring the microbiota prevents C. difficile recurrence, but it has no mechanistic data on commensal colonization resistance, bile acids, nutrient competition or mouse models, so it serves only as translational background.",
+    "title": "Efficacy and safety of faecal microbiota transplantation for recurrent Clostridioides difficile infection: a 4-year retrospective study in a Swiss cohort"
+  },
+  "biorxiv-10.64898_2026.09.06.749186": {
+    "grade": 1,
+    "reason": "Same pathogen (C. difficile) but focuses on host neurogenic inflammation and toxin-driven disease severity rather than microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Substance P receptor blockade is associated with increased survival of patients with C. difficile infection"
+  },
+  "pmid-43023597": {
+    "grade": 1,
+    "reason": "A small retrospective clinical case series of FMT outcomes in severe refractory CDI is translationally adjacent to microbiota-mediated colonization resistance, but it has no mechanistic, bile-acid, sequencing or mouse-model content relevant to the student's lab work.",
+    "title": "Faecal microbiota transplantation for severe, refractory Clostridioides difficile infection: a multicentre real-world experience"
+  },
+  "nct-NCT04940468": {
+    "grade": 1,
+    "reason": "This is a tiny clinical diet trial (8 participants) on recurrent C. difficile infection in oncology patients, with no mechanistic microbiota, bile acid or mouse colonization-resistance data, so it is only background to the student's lab work.",
+    "title": "High- Fiber/ Low-fat Diet for Prevention of Recurrent Clostridioides Difficile Infection in Oncology"
+  },
+  "ppr-PPR1368180": {
+    "grade": 1,
+    "reason": "This is a clinical pharmacoepidemiology study comparing CDI risk between acid-suppressant classes in humans. It shares the C. difficile topic but does not address commensal microbiota mechanisms, bile acids, nutrient competition, or the mouse and culture methods the student uses.",
+    "title": "Laboratory-confirmed Clostridioides difficile infection after potassium-competitive acid blocker versus proton pump inhibitor initiation in a new-user cohort"
+  },
+  "pmid-43088886": {
+    "grade": 1,
+    "reason": "This is a clinical diagnostic scoring study for discordant C. difficile tests in hospitalized patients, so it shares only the pathogen and has no bearing on microbiota-mediated colonization resistance, bile acids, or the student's mouse and anaerobe methods.",
+    "title": "Development and Internal Validation of a Predictive Score for Nucleic-Acid Amplification Test (NAAT) Positivity in Suspected Clostridioides difficile Infection (CDI) with Glutamate Dehydrogenase (GDH)-Positive and Toxin A/B Enzyme Immunoassay (EIA)-Negative Tests"
+  },
+  "pmid-43037257": {
+    "grade": 1,
+    "reason": "This clinical review of pediatric FMT efficacy and access sits in the same broad area of microbiota-based protection against C. difficile, but it offers little on the student's mechanistic mouse work (colonization resistance, bile acids, nutrient competition) beyond background.",
+    "title": "Fecal microbiota transplantation for pediatric Clostridioides difficile infection: efficacy, challenges, and the path to next-generation microbiome therapies"
+  },
+  "pmid-43036402": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology review of CDI risk with acid blockers, so it shares the pathogen but offers no mechanistic insight into commensal colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Risk of Clostridioides difficile infection with potassium-competitive acid blockers: A systematic review with restricted quantitative synthesis"
+  },
+  "nct-NCT05622721": {
+    "grade": 2,
+    "reason": "This observational human study tracks gut microbiota recovery and C. difficile colonization after antibiotics, which maps onto the student's question about commensal colonization resistance. It is a clear translational link, but it is a human/pet epidemiology study rather than mouse mechanistic work on bile acids or nutrient competition.",
+    "title": "REMBRANDT: REcovery of the MicroBiome fRom Antibiotics for Dental implanTs"
+  },
+  "nct-NCT03595553": {
+    "grade": 1,
+    "reason": "This is a clinical phase 3 trial comparing CDI treatments in humans. Ridinilazole's microbiota-sparing rationale ties loosely to colonization resistance, but the trial doesn't address the student's mouse commensal, bile acid or nutrient-competition mechanisms, so it is background at most.",
+    "title": "Comparison of Ridinilazole Versus Vancomycin Treatment for Clostridium Difficile Infection"
+  },
+  "ppr-PPR1316404": {
+    "grade": 1,
+    "reason": "This clinical trial secondary analysis reports patient quality of life after FMT for recurrent CDI, with no mechanistic, microbiome, bile acid or mouse colonization-resistance content, so it is only same-area background.",
+    "title": "Quality of Life assessment among participants with recurrent Clostridioides difficile infection treated with fecal microbiota transplantation versus placebo in a randomized clinical trial"
+  },
+  "pmid-43046804": {
+    "grade": 1,
+    "reason": "This is a clinical retrospective study of IBD outcomes after C. difficile infection in children; it shares the pathogen but has no bearing on the student's mouse work on commensal-mediated colonization resistance, bile acids or nutrient competition.",
+    "title": "Short- and median-term disease outcome after Clostridioides difficile infection in paediatric inflammatory bowel disease patients"
+  },
+  "pmid-43073967": {
+    "grade": 1,
+    "reason": "The record is a clinical study of host fecal inflammation biomarkers for CDI severity, and it does not address commensal microbiota, colonization resistance, bile acids or nutrient competition, so it is only same-pathogen background.",
+    "title": "Fecal S100 calcium-binding protein B as a marker for disease severity in patients with Clostridioides difficile infection"
+  },
+  "biorxiv-10.64898_2026.09.24.753972": {
+    "grade": 1,
+    "reason": "Same pathogen and recurrence context, but focuses on host complement–spore interactions rather than commensal-mediated colonization resistance, bile acids, or nutrient competition, so it's only background.",
+    "title": "Gut complement C1q and C3 interact with Clostridioides difficile spores via CdeM and contribute to pathogenesis"
+  },
+  "medrxiv-10.64898_2026.09.30.26364395": {
+    "grade": 1,
+    "reason": "This is a human epidemiological study of CDI recurrence risk factors, so it shares the pathogen but has no bearing on microbiota-mediated colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Increasing risks of recurrence following community-associated Clostridioides difficile infection in Oxfordshire 2000-2025"
+  },
+  "ppr-PPR1376323": {
+    "grade": 1,
+    "reason": "Same pathogen and mouse infection model, but the work is a toxin-directed oral vaccine with no bearing on commensal-mediated colonization resistance, bile acid metabolism, or nutrient competition—only the noted failure to clear colonization is tangentially related.",
+    "title": "An oral pH-stable and protease-responsive polypeptide nanogel vaccine against Clostridioides difficile"
+  },
+  "pmid-43079992": {
+    "grade": 1,
+    "reason": "This is a clinical diagnostic-stewardship study on C. difficile testing in children; it shares the pathogen but has nothing on microbiota-mediated colonization resistance, bile acids, or nutrient competition, so it is background at most.",
+    "title": "Two-step testing for Clostridioides difficile in hospitalized children"
+  },
+  "ppr-PPR1316525": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology study linking PPI dose to C. difficile infection risk in humans, so it shares the pathogen and a host risk factor. It does not address commensal microbiota, bile acids, nutrient competition or mouse colonization resistance, which makes it background only.",
+    "title": "Association between omeprazole-equivalent proton pump inhibitor dose intensity and short-term risk of Clostridioides difficile infection: a retrospective cohort study"
+  },
+  "pmid-43057645": {
+    "grade": 1,
+    "reason": "This is a clinical claims-database study of how prior CDI relates to infections after shoulder surgery, so it shares the pathogen but offers nothing on commensal colonization resistance, bile acids, nutrient competition, or mouse microbiota methods.",
+    "title": "Prior Clostridioides difficile Infection Is Associated with Infectious Complications Following Total Shoulder Arthroplasty"
+  },
+  "pmid-43068301": {
+    "grade": 0,
+    "reason": "This is a clinical letter on CRP as a predictor of surgery in Crohn's disease patients with C. difficile infection, and it does not address microbiota-mediated colonization resistance, bile acids or nutrient competition.",
+    "title": "Does C-Reactive Protein Predict Future Intestinal Resection or Reflect an Existing Surgical Indication in Crohn's Disease with Clostridioides Difficile Infection [Letter]"
+  },
+  "pmid-43065749": {
+    "grade": 1,
+    "reason": "This is a clinical retrospective study of microbiota-based therapies for recurrent C. difficile in cancer patients, so it shares the theme of microbiota-mediated protection but offers no mechanistic insight (bile acids, nutrient competition) or methods relevant to the student's mouse colonization-resistance work.",
+    "title": "Efficacy of fecal microbiota-based therapies for prevention of recurrent Clostridioides difficile infection in patients with cancer"
+  },
+  "biorxiv-10.64898_2026.09.17.752434": {
+    "grade": 2,
+    "reason": "It directly concerns microbiota-mediated clearance of C. difficile in mice and host factors governing engraftment of protective commensals, though it emphasizes immune mechanisms rather than the student's bile acid/nutrient-competition focus.",
+    "title": "Immunotherapy restores therapeutic efficacy of fecal microbiome transplants to treat Clostridioides difficile"
+  },
+  "pmid-42755161": {
+    "grade": 1,
+    "reason": "This review covers antibiotic-induced dysbiosis and nutritional recovery strategies in general, with no specific focus on C. difficile colonization resistance, bile acids or nutrient competition, so it serves as background only.",
+    "title": "Dietary and nutritional strategies for reducing disease risk associated with antibiotic-induced dysbiosis"
+  },
+  "pmid-43089779": {
+    "grade": 1,
+    "reason": "The record uses mouse gut microbiota 16S sequencing and metabolomics, but it studies prebiotic effects on diabetes and does not address C. difficile colonization resistance, bile acids, or nutrient competition, so it is background at most.",
+    "title": "Tea Stem Polysaccharide Improves Diabetic Metabolic Disorders in Mice by Modulating Gut Microbiota and Amino Acid-Carbon Metabolism"
+  },
+  "pmid-43089880": {
+    "grade": 1,
+    "reason": "This is a DSS colitis probiotic study that uses 16S sequencing and touches on microbiota-driven bile acid remodeling, but it does not address C. difficile colonization resistance, so it is background at most.",
+    "title": "Limosilactobacillus reuteri YLR001 Attenuates DSS-Induced Colitis in Association with Notch-Related Macrophage Polarization and the Gut Microbiota-Bile Acid Remodeling"
+  },
+  "pmid-42921018": {
+    "grade": 1,
+    "reason": "It covers microbiota-driven bile acid transformation, which is background for the student's bile acid interest, but focuses on host receptor signaling and immunometabolism rather than C. difficile colonization resistance.",
+    "title": "Gut microbiota-bile acid-immune axis: receptor signaling, metabolic regulation, and therapeutic translation"
+  },
+  "ppr-PPR1331282": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology study of C. difficile infection outcomes in IBD inpatients, and it does not address the microbiota, bile acids or nutrient competition behind colonization resistance in mice, so it is background at most.",
+    "title": "Inpatient Outcomes of Clostridioides difficile Infection in Patients with Underlying Inflammatory Bowel Disease"
+  },
+  "ppr-PPR1361668": {
+    "grade": 1,
+    "reason": "It reports national epidemiological trends in CDI hospitalizations, which gives disease-burden context only and says nothing about microbiota, colonization resistance, bile acids or nutrient competition in mice.",
+    "title": "National Trends in Oral Cavity and Pharyngeal Cancer Incidence, Sepsis Hospitalizations, and Clostridioides difficile Infection in the United States, 2011- 2020"
+  },
+  "pmid-43021409": {
+    "grade": 0,
+    "reason": "The record is about how surface wetting affects chlorine dioxide disinfectants killing C. difficile spores on environmental surfaces, which has nothing to do with commensal gut microbiota, bile acids or colonization resistance in mice beyond the shared pathogen name.",
+    "title": "The significance of the surface wetting capacity of disinfectant formulations on the sporicidal activity against Clostridioides difficile"
+  },
+  "ppr-PPR1355094": {
+    "grade": 1,
+    "reason": "This is an ecological epidemiology analysis of US CDI hospitalization trends with nothing on microbiota, colonization resistance, bile acids or mouse models, so at most it offers general background on why C. difficile matters clinically.",
+    "title": "National Trends in Oral Cavity and Pharyngeal Cancer Incidence, Sepsis Hospitalizations, and Clostridioides difficile Infection in the United States, 2011- 2020"
+  },
+  "ppr-PPR1316206": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology review of C. difficile infection in Romania, so it shares the same pathogen. It does not address microbiota-mediated colonization resistance, bile acid metabolism or nutrient competition, so it is background at most.",
+    "title": "From Emergence to Endemicity: The Evolving Epidemiology of Clostridioides difficile Infection in Romania in the European Context"
+  },
+  "ppr-PPR1314081": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology study of CDI mortality predictors in hospitalized patients, with no microbiota, bile acid or colonization-resistance mechanism, so it offers only broad disease background for this mouse microbiology project.",
+    "title": "Epidemiology and Predictors of 90-Day Mortality in Patients with Clostridioides difficile Infection: A Retrospective Single-Center Study from Romania"
+  },
+  "ppr-PPR1372490": {
+    "grade": 0,
+    "reason": "This review covers how gut microbiota influence muscle quality and flavor in farmed fish, which has no substantive bearing on colonization resistance to C. difficile in mice beyond sharing generic microbiome and 16S terminology.",
+    "title": "A Review of the Gut Microbiota as a Regulator of Muscle Quality and Flavor in Farmed Fish"
+  },
+  "pmid-43060817": {
+    "grade": 1,
+    "reason": "This is a clinical ultrasound diagnostic case report on C. difficile colitis, so it shares only the pathogen and has no bearing on microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Distinguishing infectious from ischemic colitis at the bedside: the role of ultrasound in a case of Clostridium difficile colitis"
+  },
+  "ppr-PPR1370431": {
+    "grade": 0,
+    "reason": "The record studies strontium's effect on bone loss in ovariectomized rats, and it shares only the use of 16S fecal profiling, with no bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Oral strontium chloride alleviates ovariectomy- induced bone loss in rats by remodeling the gut microbiota"
+  },
+  "pmid-43000102": {
+    "grade": 1,
+    "reason": "Shares mouse gut microbiota/antibiotic dysbiosis and FMT methodology but addresses lupus autoimmunity, not C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Auxiliary role of gut microbiota alterations in the pathogenesis of resiquimod-induced autoimmune disease"
+  },
+  "pmid-42964076": {
+    "grade": 1,
+    "reason": "This review covers diet-driven gut microbiome changes in people at risk of colorectal cancer, touching on secondary bile acids only incidentally, so it is general microbiome background with no bearing on C. difficile colonization resistance.",
+    "title": "A systematic review of the effects of diet on the gut microbiota in individuals at elevated risk for colorectal cancer"
+  },
+  "pmid-43054065": {
+    "grade": 1,
+    "reason": "A bibliometric review of FMT for IBD that mentions C. difficile only as historical context, with no mechanistic or methodological content on colonization resistance, bile acids, or nutrient competition.",
+    "title": "Microbiome science in fecal microbiota transplantation for inflammatory bowel disease: a WoSCC-centered, three-database bibliometric and knowledge-mapping analysis, 2000-2025"
+  },
+  "biorxiv-10.64898_2026.09.25.754384": {
+    "grade": 2,
+    "reason": "It addresses microbiota-derived metabolites restoring gut barrier function after antibiotic dysbiosis in mice using 16S and anaerobe isolation—methodologically and mechanistically adjacent-to-relevant for colonization resistance, though it doesn't test C. difficile or bile acids/nutrient competition directly.",
+    "title": "Microbiota-derived pantothenic acid rapidly restores colonic mucus barrier after antibiotic-induced dysbiosis"
+  },
+  "ppr-PPR1374570": {
+    "grade": 1,
+    "reason": "This is a clinical surgical feasibility study that only records C. difficile diarrhea as an outcome; it has no microbiota, bile acid, or colonization-resistance mechanism and nothing applicable to the student's mouse work.",
+    "title": "Preclosure Distal-Limb Nutritive Stimulation Before Ileostomy Closure: A Single-Center Feasibility Study of Short-Term Gastrointestinal Outcomes"
+  },
+  "ppr-PPR1374491": {
+    "grade": 0,
+    "reason": "This is a clinical case report on portal venous gas after stem cell transplant, and its passing mention of gut microbiota translocation has no bearing on colonization resistance to C. difficile, bile acids or nutrient competition.",
+    "title": "Hepatic Portal Venous Gas After Hematopoietic Stem Cell Transplantation：A Case Report"
+  },
+  "pmid-43011569": {
+    "grade": 1,
+    "reason": "This review covers microbial bile acid and SCFA metabolism and FMT, but it focuses on host metabolic signaling in diabetes and GI disorders rather than C. difficile colonization resistance, so it is background at most.",
+    "title": "The Microbiota-Metabolism Axis: Mechanistic Insights and Translational Targets Across Diabetes and Gastrointestinal Disorders"
+  },
+  "nct-NCT07739602": {
+    "grade": 0,
+    "reason": "A human trial of Cornelian cherry supplementation in metabolic syndrome with cardiometabolic and ophthalmic outcomes has no bearing on gut microbiota, bile acids or C. difficile colonization resistance.",
+    "title": "Effects of Cornelian Cherry Supplementation in Patients With Metabolic Syndrome"
+  },
+  "pmid-43081077": {
+    "grade": 0,
+    "reason": "This is a clinical retrospective study of antibiotic treatment for bacteriuria in kidney transplant patients, where C. difficile infection appears only as a secondary outcome, with no bearing on gut microbiota, colonization resistance, bile acids or mouse models.",
+    "title": "Chasing Shadows? Antibiotic Treatment for Asymptomatic Bacteriuria in the First 30 Days Post Kidney Transplant"
+  },
+  "ppr-PPR1376040": {
+    "grade": 1,
+    "reason": "This is a human longitudinal study of gut microbiota in fatty liver disease using 16S sequencing, so it shares only the broad microbiome field and method with the student's project, with no link to C. difficile colonization resistance, antibiotics, or bile acid metabolism.",
+    "title": "A 6-year longitudinal study investigating factors associated with the onset and progression of metabolic dysfunction-associated steatotic liver disease and gut microbiota in the general population"
+  },
+  "pmid-43025334": {
+    "grade": 3,
+    "reason": "OMM12 is a defined mouse community model originally developed to study colonization resistance (including against enteric pathogens), directly relevant to the student's mouse commensal-protection work and offering culturing, 16S/metabolomics tools they could adopt.",
+    "title": "The OMM(12) model after ten years: what did we learn about the gut microbiome from a defined microbial community?"
+  },
+  "ppr-PPR1379025": {
+    "grade": 0,
+    "reason": "This preprint is about ketogenic diet effects on migraine via the gut-brain axis; its only overlap with the student's C. difficile colonization-resistance work is generic mouse 16S rRNA sequencing, with no bearing on pathogen resistance, bile acids or nutrient competition.",
+    "title": "The Ketogenic Diet Ameliorates Nitroglycerin-Induced Chronic Migraine in Mice via Modulation of the Gut-Brain Axis"
+  },
+  "biorxiv-10.64898_2026.11.17.767315": {
+    "grade": 1,
+    "reason": "This is a large human metagenomic survey of industrialization and microbial diversity in obesity, glucose intolerance and IBD, so it shares the broad gut-microbiome field but does not address C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Persistence of Non-industrial Gut Microbiota Discriminates Health and Disease States in Industrial Populations"
+  },
+  "ppr-PPR1369491": {
+    "grade": 1,
+    "reason": "It concerns drug-induced gut microbiome disruption and microbial metabolite output, broadly adjacent to microbiota perturbation, but does not address C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Psychotropic medications selectively reshape the human gut microbiota and alter neuroactive metabolite production"
+  },
+  "pmid-43075284": {
+    "grade": 0,
+    "reason": "This is a theoretical biomechanics model of ventilator-induced lung injury and has no connection to gut microbiota, C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Fatigue-aware alveolar stress and strain tracking: a theoretical biomechanics framework for regional mechanical dose accumulation in ventilator-induced lung injury"
+  },
+  "pmid-42935951": {
+    "grade": 1,
+    "reason": "This review covers microbial metabolites, including secondary bile acids and SCFAs, but in the context of cancer and immunotherapy rather than C. difficile colonization resistance, so it is background at most.",
+    "title": "Microbial-derived metabolites in cancer: evidence boundaries, immune mechanisms and translational pathways"
+  },
+  "pmid-43027332": {
+    "grade": 1,
+    "reason": "The review covers gut microbiota and metabolites such as secondary bile acids and antibiotic dysbiosis, but in the context of cancer chemoresistance rather than C. difficile colonization resistance, so it is background at most.",
+    "title": "Gut Microbiota and Microbial Metabolites in the Regulation of Chemotherapeutic Resistance"
+  },
+  "pmid-43091783": {
+    "grade": 1,
+    "reason": "This is a human IBD microbiome profiling study that uses 16S sequencing but does not address C. difficile colonization resistance, bile acids or nutrient competition, so it is only broad gut-microbiota background.",
+    "title": "Increased Relative Abundance of Lactobacilli Species in the Gut Microbiota of Patients with Crohn's Disease and Ulcerative Colitis"
+  },
+  "pmid-28613708": {
+    "grade": 1,
+    "reason": "This is a general clinical and epidemiological overview of C. difficile infection; it mentions antibiotic disruption of gut flora only in passing and does not address commensal-mediated colonization resistance, bile acid metabolism or nutrient competition, so it serves as background only.",
+    "title": "Clostridioides difficile infection"
+  },
+  "pmid-42691190": {
+    "grade": 1,
+    "reason": "The title alone suggests a commentary on a colonizing organism (plausibly C. difficile or another commensal-turned-pathogen), but with no abstract or content, any link to colonization resistance, bile acids or nutrient competition is too uncertain to rate above adjacent background.",
+    "title": "Not such a benign colonizer"
+  },
+  "pmid-42754484": {
+    "grade": 1,
+    "reason": "The review covers microbiota-mediated infection susceptibility and microbial competition in general, but it focuses on infant micronutrients rather than C. difficile, antibiotic-disrupted colonization resistance, or bile acids, so it is background at most.",
+    "title": "Micronutrients, the gut microbiota, and infection susceptibility in infants"
+  },
+  "pmid-42871751": {
+    "grade": 0,
+    "reason": "This record is an LLM-assisted thematic analysis of patient testimonials about the C. difficile experience, with no bearing on commensal microbiota, bile acid metabolism or nutrient competition in mouse colonization resistance.",
+    "title": "The Patients' Voice in Clostridioides difficile Infection: Large Language Model-Assisted Thematic Analysis of Patient Testimonials"
+  },
+  "pmid-42707963": {
+    "grade": 1,
+    "reason": "A broad review of microbiota-immune interactions that touches on secondary bile acids and C. difficile dysbiosis, but offers general background rather than specific mechanisms of colonization resistance or nutrient competition the student studies.",
+    "title": "Gut-microbiota-mediated host immune modulation: mechanisms, pathological dysbiosis, and therapeutic frontiers"
+  },
+  "pmid-42691172": {
+    "grade": 2,
+    "reason": "Directly concerns C. difficile gut colonization and its interaction with the developing microbiota, which is adjacent-to-core for the student's colonization-resistance work, though focused on early-life development rather than antibiotic-induced susceptibility, bile acids, or nutrient competition.",
+    "title": "Early-life colonization with Clostridioides difficile remodels the developing gut"
+  },
+  "pmid-42839976": {
+    "grade": 1,
+    "reason": "This review concerns microbiome effects on the cancer epigenome. It shares gut-microbiota and secondary bile acid themes, but it does not address C. difficile colonization resistance, so it is background at most.",
+    "title": "The microbiome and its impact on the epigenome in cancer"
+  },
+  "pmid-42778087": {
+    "grade": 2,
+    "reason": "A review of commensal anaerobe (Bifidobacteria) antagonism of C. difficile covers mechanisms of microbiota-mediated colonization resistance relevant to the student's project, though it emphasizes probiotics/clinical use rather than their specific bile acid and nutrient-competition focus in mice.",
+    "title": "Bifidobacteria and Clostridioides difficile infection: review of emerging therapeutic perspectives"
+  },
+  "pmid-42826873": {
+    "grade": 1,
+    "reason": "This review covers gut microbiota dysbiosis and microbial therapies in systemic sclerosis, an autoimmune fibrotic disease, so it shares only the broad gut microbiome field and does not address C. difficile colonization resistance, bile acids, or nutrient competition.",
+    "title": "Gut microbiota and systemic sclerosis: Mechanistic insights and microbial therapies"
+  },
+  "pmid-42881491": {
+    "grade": 1,
+    "reason": "This clinical FMT cohort tracks patient-reported GI symptoms in people with recurrent CDI, with no microbiota sequencing, bile acid or nutrient-competition mechanisms, or mouse colonization resistance data, so it is only broad background for the student's project.",
+    "title": "The Trajectory of Gastrointestinal Symptom Experience Following Fecal Microbiota Transplant for Recurrent Clostridioides Difficile Infection"
+  },
+  "pmid-42721035": {
+    "grade": 2,
+    "reason": "This review covers C. difficile metabolic adaptation for nutrient utilization and colonization biology, which provides directly useful pathogen-side context for the student's work on nutrient competition and colonization resistance, though it focuses on genomic evolution rather than commensal protection or bile acids.",
+    "title": "From colonization to infection: Genomic evolution of Clostridioides difficile pathogenesis"
+  },
+  "pmid-43002359": {
+    "grade": 1,
+    "reason": "The review covers the epidemiology and environmental reservoirs of community-associated C. difficile infection rather than microbiota-mediated colonization resistance, bile acids or nutrient competition, so it is background only.",
+    "title": "Community-associated clostridioides difficile infection from the One Health Approach perspective"
+  },
+  "pmid-42678171": {
+    "grade": 0,
+    "reason": "A wastewater-reuse risk commentary on spore-forming Clostridia shares the taxon name but addresses environmental engineering, not gut colonization resistance, bile acid metabolism, or nutrient competition.",
+    "title": "Spore-forming Clostridia as overlooked determinants of microbial risk in wastewater reuse systems"
+  },
+  "pmid-43080523": {
+    "grade": 1,
+    "reason": "Same pathogen but focused on foodborne transmission/epidemiology, not colonization resistance, microbiota, or bile acid metabolism—background at most.",
+    "title": "Clostridioides difficile as a potential foodborne pathogen laboratory and clinical perspectives"
+  },
+  "pmid-43014288": {
+    "grade": 1,
+    "reason": "It concerns C. difficile toxin effects on early-life gut development, same broad area but not about commensal-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Baby's first toxin"
+  },
+  "pmid-42790155": {
+    "grade": 0,
+    "reason": "This is a registry study of physiotherapy and disability improvement in multiple sclerosis, and it has no connection to gut microbiota, C. difficile colonization resistance, bile acids, or anaerobe culture.",
+    "title": "Physiotherapy and confirmed disability improvement in people with multiple sclerosis"
+  },
+  "pmid-42809217": {
+    "grade": 1,
+    "reason": "This clinical review of antibiotic duration in sepsis mentions microbiome disruption and C. difficile colitis only in passing, offering background but nothing on commensal colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Duration of antibiotic therapy in sepsis and severe infections in critically ill patients"
+  },
+  "pmid-42777108": {
+    "grade": 1,
+    "reason": "This clinical commentary on C. difficile diagnostic testing and therapy decisions in IBD patients shares the pathogen but not the student's focus on microbiota-mediated colonization resistance, bile acids, or nutrient competition in mice, so it is background at most.",
+    "title": "Interpreting therapy escalation after discordant Clostridioides difficile testing in IBD"
+  },
+  "pmid-42786805": {
+    "grade": 1,
+    "reason": "This is a clinical phenotype study of C. difficile infection outcomes (dysmotility, mortality) rather than microbiota-mediated colonization resistance, bile acids, or nutrient competition, so it is only background for the student.",
+    "title": "Atypical Clostridioides difficile Infection: Defining a Mortality-Associated Dysmotility Phenotype"
+  },
+  "pmid-43078440": {
+    "grade": 1,
+    "reason": "This is C. difficile epidemiology/ribotyping across environmental and host reservoirs, which shares the pathogen but not the colonization-resistance mechanisms, microbiota, or bile acid metabolism the student studies.",
+    "title": "Diversity of Clostridioides difficile PCR ribotypes among environmental isolates and their overlap with human and animal isolates in Slovenia"
+  },
+  "pmid-42681373": {
+    "grade": 0,
+    "reason": "A PET radiotracer chemistry method for imaging cell death has no substantive connection to gut microbiota, C. difficile colonization resistance, anaerobe culture, 16S sequencing or bile acid metabolism.",
+    "title": "Preparation of a Dithiol-Reactive Probe for PET Imaging of Cell Death"
+  },
+  "pmid-42921032": {
+    "grade": 1,
+    "reason": "Although it discusses gut microbiota metabolites such as secondary bile acids, the review focuses on bone and immune outcomes in osteoporosis, not colonization resistance against C. difficile, so it is background at most.",
+    "title": "Gut microbiota-immune-bone axis in osteoporosis: mechanisms and intervention strategies"
+  },
+  "pmid-42826533": {
+    "grade": 1,
+    "reason": "Clinical molecular epidemiology of C. difficile ribotypes and antimicrobial resistance in Germany, which is the same pathogen but does not address microbiota-mediated colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Tracking Clostridioides difficile in Germany: Active prospective surveillance progress and molecular epidemiological trends"
+  },
+  "pmid-42783209": {
+    "grade": 1,
+    "reason": "A general review of probiotic safety and effectiveness falls in the broad area of microbiota-based interventions, but it is unlikely to address mechanisms of C. difficile colonization resistance such as bile acid metabolism or nutrient competition.",
+    "title": "Safety and Effectiveness of Probiotic Preparations: A Contemporary Review"
+  },
+  "pmid-42943476": {
+    "grade": 1,
+    "reason": "This is a generic editorial about diet and animal gut microbiota, with no specific content on C. difficile colonization resistance, bile acids, or nutrient competition, so it is broad background at most.",
+    "title": "Editorial for Special Issue \"Dietary and Animal Gut Microbiota\""
+  },
+  "pmid-43016615": {
+    "grade": 1,
+    "reason": "This small retrospective clinical study of CDI risk factors in tuberculosis patients shares the pathogen and the antibiotic-disruption context, but has no microbiota, bile acid or nutrient-competition data relevant to mouse colonization resistance.",
+    "title": "Clostridioides difficile infection in rifampin-sensitive pulmonary tuberculosis: a retrospective comparative study"
+  },
+  "pmid-42732860": {
+    "grade": 0,
+    "reason": "This is a clinical study of amoxicillin prophylaxis for erysipelas that mentions C. difficile infection only as an absent side effect, with no bearing on microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Low-dose amoxicillin as prophylaxis for recurrent erysipelas: Is it the answer?"
+  },
+  "pmid-42939494": {
+    "grade": 1,
+    "reason": "The review concerns the gut microbiota–brain axis in Alzheimer's disease, sharing only the broad gut-microbiota/dysbiosis theme with the student's work and not addressing C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Research Advances and Perspectives on Gut Microbiota Regulating Alzheimer's Disease"
+  },
+  "pmid-42801214": {
+    "grade": 1,
+    "reason": "This is a review of gut dysbiosis in liver cancer. It mentions secondary bile acids, antibiotics and microbiota sequencing, but it does not address C. difficile colonization resistance, so it is only broad background.",
+    "title": "Gut Microbiota in Hepatocellular Carcinoma: Etiology-Specific Evidence, Mechanisms, and Translational Challenges"
+  },
+  "pmid-42936305": {
+    "grade": 1,
+    "reason": "The review covers microbiota-derived metabolites such as secondary bile acids and bacteriocins, which overlap with the student's mechanisms, but it focuses on metabolic disorders rather than C. difficile colonization resistance, so it is background at most.",
+    "title": "Gut microbiota- and probiotic-derived bioactive metabolites: mechanisms, evidence, and therapeutic potential in metabolic disorders"
+  },
+  "pmid-42734620": {
+    "grade": 2,
+    "reason": "Nutrient/metabolic regulation of C. difficile toxin production is closely connected to the student's interest in nutrient competition and metabolic suppression of C. difficile, though the focus is on toxin regulation rather than colonization resistance by commensals.",
+    "title": "An integrated view of metabolic and physiological regulation of toxin production in Clostridioides difficile"
+  },
+  "pmid-42765583": {
+    "grade": 1,
+    "reason": "This is a clinical comparative-effectiveness study of antibiotic prophylaxis in pediatric AML in which C. difficile infection is only a secondary epidemiological outcome, so it offers background at most and has no microbiota, bile acid or nutrient-competition mechanism relevant to the mouse colonization-resistance work.",
+    "title": "Comparative Effectiveness of Antibiotic Prophylaxis Regimens in Pediatric Acute Myeloid Leukemia"
+  },
+  "pmid-42744534": {
+    "grade": 0,
+    "reason": "A pediatric pituitary MRI diagnostic study has no connection to gut microbiota, C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Hypothalamic-pituitary axis MRI findings in pediatric endocrine disorders: A retrospective study"
+  },
+  "pmid-42783785": {
+    "grade": 1,
+    "reason": "This review is about gut microbiota and metabolites such as secondary bile acids in acute kidney injury, which shares the broad microbiome-metabolite area with the student's project but does not address C. difficile colonization resistance.",
+    "title": "Gut Microbiota and Their Metabolites in Acute Kidney Injury: Classification, Mechanisms, and Therapeutic Potential"
+  },
+  "pmid-42966534": {
+    "grade": 0,
+    "reason": "This record covers hospital environmental-cleaning education using fluorescent spore visualization and has no bearing on gut microbiota, colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Visualizing Clostridioides difficile: Seeing Spores in a Different Light"
+  },
+  "pmid-42916982": {
+    "grade": 1,
+    "reason": "The study concerns gut microbiota and Bifidobacterium acetate production in pollutant-induced obesity, not C. difficile colonization resistance, bile acids or nutrient competition, so it offers only broad gut-microbiome background.",
+    "title": "Restoration of Gut Microbiota Vertical Transmission by Bifidobacterium Mitigates Pollutant-Induced Intergenerational Obesity"
+  },
+  "pmid-42947005": {
+    "grade": 1,
+    "reason": "Clinical C. difficile strain typing and antibiotic resistance shares the organism but not the colonization-resistance, microbiota, or bile acid mechanisms the student studies.",
+    "title": "Antibiotic resistance profiles and molecular characteristics of Clostridioides difficile PCR ribotypes in patients with colorectal polyps"
+  },
+  "pmid-42725673": {
+    "grade": 1,
+    "reason": "This record shares only the broad gut-microbiota theme; it concerns a plant polysaccharide and allergic asthma, with no link to C. difficile colonization resistance, bile acid metabolism or nutrient competition.",
+    "title": "Gut Microbiota Mediates the Protective Effect of Saposhnikovia divaricata Polysaccharides against Ovalbumin-induced Allergic Asthma"
+  },
+  "pmid-42935761": {
+    "grade": 2,
+    "reason": "Directly addresses mechanisms of microbiota-mediated protection against C. difficile (metabolic/nutrient pathways vs. engraftment) in humans, which informs the student's nutrient-competition hypothesis, though it uses multi-omics rather than their mouse/anaerobe/bile acid approach.",
+    "title": "Metabolic network restoration, not donor microbial engraftment, associates with resolution of recurrent Clostridioides difficile infection"
+  },
+  "pmid-42813343": {
+    "grade": 1,
+    "reason": "Shares the microbiota–bile acid axis theme and 16S/LC-MS methods but addresses hepatic encephalopathy in cirrhosis rather than C. difficile colonization resistance, so it is only background.",
+    "title": "Gut Microbiota-Bile Acid Axis Correlates With Colonic Inflammation and Behavioral Deficits in Cirrhosis"
+  },
+  "pmid-42749855": {
+    "grade": 2,
+    "reason": "Directly about C. difficile interaction with the gut microbial community (infant gut colonization/metabolic rewiring), which bears on colonization resistance and nutrient competition, though not the antibiotic-treated mouse/bile acid model specifically.",
+    "title": "Clostridioides difficile rewires the infant gut"
+  },
+  "pmid-42773683": {
+    "grade": 3,
+    "reason": "A review of a gnotobiotic defined-consortium mouse model explicitly used to dissect colonization resistance mechanisms, directly applicable to the student's mouse C. difficile colonization-resistance work.",
+    "title": "The OMM(12) mice: a decade of dissecting host-microbiome interactions"
+  },
+  "pmid-42689363": {
+    "grade": 1,
+    "reason": "This review on dietary catechins and the gut microbiome is mainly about cancer prevention; its mention of inhibiting C. difficile is incidental and does not address commensal-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Catechins and Their Effect on the Gut Microbiome in Health and Cancer"
+  },
+  "pmid-42687710": {
+    "grade": 2,
+    "reason": "Different pathogen, but directly addresses how antibiotic pretreatment disrupts microbiota-mediated colonization resistance in mice with 16S and metabolite analyses, a methodological consideration highly analogous to the student's C. difficile model.",
+    "title": "Antibiotic pretreatment with ampicillin or streptomycin differentially shapes Salmonella infection kinetics and associated intestinal inflammation in mice"
+  },
+  "pmid-42713342": {
+    "grade": 1,
+    "reason": "This case report describes antibiotic-induced gut dysbiosis leading to fungal/bacterial fermentation in a human, which is broadly related background but does not address C. difficile, colonization resistance, bile acids, or mouse microbiota methods.",
+    "title": "Co-amoxicillin-induced reactivation of auto-brewery syndrome in a patient treated for community acquired pneumonia: a clinical case report"
+  },
+  "pmid-42855044": {
+    "grade": 1,
+    "reason": "This concerns host-gene-driven dysbiosis and IBD-like inflammation in zebrafish, with no link to C. difficile colonization resistance, bile acids or nutrient competition, so it is broad gut-microbiota background at most.",
+    "title": "The zc3h6 deficiency causes gut microbiota dysbiosis and inflammatory bowel disease-like symptoms in zebrafish"
+  },
+  "pmid-42817775": {
+    "grade": 1,
+    "reason": "This epidemiological study of which outpatient antibiotics drive community C. difficile infection shares the antibiotic–C. difficile theme but does not address the student's focus on microbiota-mediated colonization resistance, bile acids or nutrient competition, so it is background at most.",
+    "title": "Trends in population attributable risk of Clostridioides difficile infection associated with common outpatient antibiotics in Ontario, Canada, 2017-2024"
+  },
+  "pmid-42922714": {
+    "grade": 2,
+    "reason": "Nutrient (fiber/raffinose) utilization determining commensal persistence and colonization resistance in gnotobiotic mice is mechanistically and methodologically adjacent-to-direct for the student's nutrient-competition focus, though it doesn't involve C. difficile or bile acids.",
+    "title": "Dietary fiber selectively regulates intestinal persistence of probiotic bifidobacteria"
+  },
+  "pmid-42694492": {
+    "grade": 1,
+    "reason": "This review covers gut microbial metabolites, including secondary bile acids, acting on epithelial mitochondria and driving multiorgan injury in critical illness, which is the same broad gut microbiota area but does not address C. difficile colonization resistance, nutrient competition, or bile acid effects on the pathogen.",
+    "title": "Gut microbiota-mitochondria-barrier-multiorgan axis: a network-based hypothesis for systemic injury"
+  },
+  "pmid-42746112": {
+    "grade": 1,
+    "reason": "Clinical PICU review of antibiotic-induced dysbiosis that mentions C. difficile infection risk but does not address the mechanistic colonization resistance, bile acid metabolism, or nutrient competition in mice that the student studies, so it is background only.",
+    "title": "Antibiotic-induced gut microbiota dysbiosis in the PICU: mechanisms, clinical outcomes, and management strategies - a narrative review"
+  },
+  "pmid-43034624": {
+    "grade": 1,
+    "reason": "This broad clinical review of probiotics and prebiotics for dysbiosis mentions C. difficile recurrence and colonization inhibition only in passing, without focusing on the student's bile acid or nutrient-competition mechanisms in mice, so it is background at most.",
+    "title": "Probiotics and Prebiotics in Restoring Gastrointestinal Microbiota Dysbiosis: Emerging Alternatives to Antibiotic Therapy"
+  },
+  "pmid-42793123": {
+    "grade": 3,
+    "reason": "This review directly covers commensal-mediated colonization resistance against C. difficile, including secondary bile acids and other microbial metabolites, which is the core mechanism of the student's project.",
+    "title": "The Nexus of Gut Microbiome, Microbial Metabolites, and Colonization Resistance Against Enteric Pathogens"
+  },
+  "pmid-42739043": {
+    "grade": 3,
+    "reason": "This review directly covers bile acid–mediated colonization resistance to C. difficile, the student's core mechanism of interest.",
+    "title": "The Bile Acid-Diet-Microbiome Axis in Clostridioides difficile Infection"
+  },
+  "nct-NCT07374094": {
+    "grade": 2,
+    "reason": "This human observational CDI trial tracks how gut microbiota and microbial and metabolic factors change during antibiotic versus FMT treatment, which is a clear translational link to the student's mouse work on commensal-mediated colonization resistance, though it is clinical rather than mechanistic.",
+    "title": "Clostridioides Difficile: Understanding Responses and Treatment Effects"
+  },
+  "pmid-42781477": {
+    "grade": 1,
+    "reason": "This is a clinical FMT donor-screening workflow that only touches the student's mechanistic mouse work on commensal protection against C. difficile through the shared indication and the use of 16S sequencing, so it serves as background at most.",
+    "title": "A multi-step screening algorithm for fecal microbiota transplantation donors: integrating metagenomic and metabolomic profiling for improved safety and donor quality assessment"
+  },
+  "pmid-42753987": {
+    "grade": 3,
+    "reason": "Directly addresses commensal-mediated colonization resistance to C. difficile in an antibiotic-disrupted mouse model with bile acid metabolism as the mechanism, matching the student's core question and approaches.",
+    "title": "Faecalibacterium prausnitzii EXL01 Strain for the Prevention of Multiple-Recurrent Clostridioides difficile Infection"
+  },
+  "pmid-42856383": {
+    "grade": 2,
+    "reason": "It concerns C. difficile colonization/recurrence in mice and bile-acid (taurocholate) germination biology, which links to their bile acid interest, but it focuses on host-cell spore persistence and drug repurposing rather than commensal-mediated colonization resistance.",
+    "title": "Repurposing nystatin and taurocholate to target intracellular spore persistence during antibiotic treatment to prevent recurrent Clostridioides difficile infection"
+  },
+  "pmid-42975792": {
+    "grade": 1,
+    "reason": "It touches colonization resistance and C. difficile but focuses on engineered probiotic therapeutics rather than commensal bile acid metabolism or nutrient competition in mice, so it is background context at most.",
+    "title": "Engineered probiotics for the control of antibiotic-resistant and difficult-to-treat pathogens"
+  },
+  "pmid-42951218": {
+    "grade": 2,
+    "reason": "Though focused on a drug candidate, it directly involves mouse C. difficile models, gut microbiota composition, and bile acid metabolite effects on spore germination, which connects mechanistically to the student's colonization-resistance and bile acid interests.",
+    "title": "CCD052, a novel small-molecule agent targeting Clostridioides difficile"
+  },
+  "pmid-43035616": {
+    "grade": 3,
+    "reason": "Directly addresses C. difficile–commensal metabolic competition and nutrient niche under diet conditions, central to the student's interest in nutrient competition and colonization resistance.",
+    "title": "Clostridioides difficile-commensal interactions are impacted by diet more than differences between strains"
+  },
+  "pmid-42999039": {
+    "grade": 1,
+    "reason": "Shares the C. difficile colonization topic and anaerobic culture techniques, but it is a clinical screening-method study in IBD patients with no bearing on commensal colonization resistance, bile acid metabolism, or nutrient competition in mice.",
+    "title": "Colonoscopy-based Clostridioides difficile screening for inflammatory bowel disease patients"
+  },
+  "pmid-42937838": {
+    "grade": 1,
+    "reason": "It concerns C. difficile therapeutics via synthetic antibacterial/antitoxin compounds, which is background interest but not about commensal colonization resistance, bile acids, or nutrient competition.",
+    "title": "Scalable Total Syntheses of Nonthmicin and Ecteinamycin Reveal a Dual Antibacterial and Antitoxin Profile against Clostridioides difficile"
+  },
+  "pmid-42787553": {
+    "grade": 1,
+    "reason": "This is a human metagenomic machine-learning classifier of general gut health; C. difficile infection appears only as one external validation case, so it offers no mechanistic insight into colonization resistance, bile acids, or nutrient competition in mice, and serves as background at most.",
+    "title": "A data-driven universal gut microbiome health assessment: a machine learning framework trained on large metagenomic data"
+  },
+  "pmid-42818504": {
+    "grade": 1,
+    "reason": "Same pathogen but focuses on host neurogenic inflammation and toxin-driven pathology/therapeutics, not microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Substance P receptor blockade is associated with increased survival of patients with C. difficile infection"
+  },
+  "pmid-42929540": {
+    "grade": 1,
+    "reason": "It concerns C. difficile metabolism and colonization in antibiotic-treated mice, but focuses on sRNA/sigma-B regulation rather than commensal-mediated colonization resistance, bile acids, or nutrient competition by the microbiota, so it is background at most.",
+    "title": "A σ(B)-dependent sRNA provides a repressor function to the general stress response in Clostridioides difficile"
+  },
+  "pmid-42843354": {
+    "grade": 1,
+    "reason": "This review centers on FMT for indications other than CDI, so it mentions C. difficile and microbiota restoration only as context and does not address the student's colonization-resistance mechanisms (bile acids, nutrient competition) in mice.",
+    "title": "Fecal Microbiota Transplantation Beyond Clostridioides difficile Infection: Expanding Indications, Mechanisms, and Future Directions"
+  },
+  "nct-NCT06884748": {
+    "grade": 2,
+    "reason": "This is a clinical translation of bile acid-mediated resistance to C. difficile (UDCA as an inhibitor), which links mechanistically to the student's interest in bile acid metabolism. It is a human trial rather than mouse microbiota or colonization-resistance work, so it is relevant but not core.",
+    "title": "Prevention of Recurrence of Clostridioides Difficile Colitis With Ursodeoxycholic Acid (UCDA) as a Supplement to Standard Therapy"
+  },
+  "nct-NCT03712722": {
+    "grade": 1,
+    "reason": "This is a clinical observational FMT registry for human CDI with clinical resolution outcomes, so it is translational background to microbiota-mediated colonization resistance but offers no mechanistic, bile acid, nutrient competition or mouse-model content for the student's lab work.",
+    "title": "Fecal Microbiota Transplantation (FMT) for Clostridium Difficile"
+  },
+  "pmid-42856694": {
+    "grade": 1,
+    "reason": "It concerns FMT donor screening and resistome profiling for rCDI therapy, sharing the broad C. difficile/microbiota area but not addressing colonization resistance mechanisms, bile acids, or nutrient competition in mice.",
+    "title": "Identification of antibiotic resistance genes in fecal microbiota selected donors during the establishment of a biobank in the south of Brazil"
+  },
+  "pmid-42940285": {
+    "grade": 1,
+    "reason": "This is an in vitro probiotic characterization: the strain reduced C. difficile adhesion to cell lines and has bile salt hydrolase activity, but there is no mouse model, antibiotic-perturbed microbiota, or community-level analysis of colonization resistance, so it is background only.",
+    "title": "A Human-Derived Putative Probiotic, Ligilactobacillus salivarius MCC0226 with Adhesion, Antipathogenic, and Epithelial Gene-Modulatory Properties"
+  },
+  "nct-NCT06970262": {
+    "grade": 1,
+    "reason": "This is a withdrawn clinical FMT trial in ventilated ICU patients with MDRO lung infection, so it shares only the broad colonization-resistance and dysbiosis theme with the student's mouse C. difficile work and offers no mechanistic or methodological link to bile acids, nutrient competition or 16S work.",
+    "title": "FMT for Lung and Associated-organ Rescue Efficacy in MDRO-infected Ventilated Patients"
+  },
+  "pmid-42974254": {
+    "grade": 2,
+    "reason": "Though centered on epidemiology, resistance and diagnostics rather than colonization resistance mechanisms, the review's coverage of polymicrobial pathogenesis (enterococcal cross-feeding and amino acid competition) and live biotherapeutics directly touches the student's nutrient-competition and commensal-protection focus.",
+    "title": "Clostridioides difficile infections and beyond: molecular epidemiology, One Health transmission chains, under-surveilled regions, and the next generation of diagnostics, therapeutics, and vaccines"
+  },
+  "nct-NCT04885946": {
+    "grade": 1,
+    "reason": "This clinical FMT trial for early human CDI is translational context for microbiota-mediated colonization resistance, but it does not address the student's mouse mechanisms (bile acids, nutrient competition) or their culture and 16S methods.",
+    "title": "Fecal Microbiota Transplantation for Early Clostridioides Difficile Infection"
+  },
+  "pmid-42938745": {
+    "grade": 1,
+    "reason": "This clinical review of CDI diagnosis, treatment and access barriers only touches microbiota-based recurrence prevention (FMT, VOS, RBL) at the outcome level, so it is background rather than mechanistic insight into commensal colonization resistance, bile acids or nutrient competition in mice.",
+    "title": "Barriers to Diagnosis and Treatment of Clostridioides difficile Infection: A Narrative Review"
+  },
+  "pmid-42944155": {
+    "grade": 1,
+    "reason": "It concerns C. difficile detection in foal feces epidemiology, sharing the organism but not addressing colonization resistance, commensal protection, bile acids, or murine models.",
+    "title": "Occurrence of Clostridium perfringens and Molecular Detection of Clostridioides difficile Toxin-Gene Targets in Foal Fecal Samples: A Multiregional Study in Türkiye"
+  },
+  "pmid-42922647": {
+    "grade": 1,
+    "reason": "Same pathogen but focused on toxin-based vaccine immunology rather than microbiota-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Receptor-binding domain 2 of Clostridioides difficile binary toxin as a promising vaccine component against C. difficile infection"
+  },
+  "nct-NCT05330182": {
+    "grade": 1,
+    "reason": "LMN-201 is a spirulina-expressed antibody/lysin cocktail that targets C. difficile and its toxin directly rather than through commensal colonization resistance, bile acids or nutrient competition, so this human trial is only translational background for the student's mouse microbiota work.",
+    "title": "LMN-201 for Prevention of C. Difficile Infection Recurrence"
+  },
+  "pmid-42887564": {
+    "grade": 1,
+    "reason": "Clinical retrospective FMT outcome study in humans with no mechanistic, microbiome sequencing, bile acid, or nutrient competition data, so it is only background context for a mouse colonization-resistance project.",
+    "title": "Fecal Microbiota Transfer for Recurrent Clostridioides difficile Infection: A Retrospective Single-Center Analysis"
+  },
+  "pmid-42758800": {
+    "grade": 1,
+    "reason": "Same pathogen and mouse models, but toxin structural vaccinology is unrelated to the student's focus on commensal-mediated colonization resistance, bile acid metabolism, and nutrient competition.",
+    "title": "The impact of TcdB conformational dynamics on vaccination against Clostridioides difficile"
+  },
+  "pmid-42752796": {
+    "grade": 3,
+    "reason": "Directly addresses bile acid (deoxycholate) effects and nutrient cross-feeding between commensal E. coli and C. difficile in mouse infection models, exactly the mechanisms (bile acid metabolism, nutrient competition/provision) the student studies.",
+    "title": "Deoxycholate induces proline provision from Escherichia coli to enhance Clostridioides difficile virulence"
+  },
+  "pmid-42813038": {
+    "grade": 1,
+    "reason": "A clinical case report of FMT for refractory CDI in a lupus patient shares the broad theme of microbiota restoring protection against C. difficile but offers no mechanistic, bile acid, nutrient-competition or mouse-model insight relevant to the student's work.",
+    "title": "Fecal Microbiota Transplantation as a Rescue Therapy for Refractory Clostridioides difficile Infection in a Patient With Lupus"
+  },
+  "nct-NCT07920627": {
+    "grade": 1,
+    "reason": "This is an observational epidemiology and care-practice study of C. difficile infection in nursing homes, with no microbiota, bile acid or colonization-resistance mechanism work, so it offers only clinical background for this mouse microbiology project.",
+    "title": "Epidemiology of Clostridioides Difficile Infection (CDI) in Long-term Care Facilities, Assessment of Professional Practices Related to CDI Risk Prevention, and Strategies for Improving Care."
+  },
+  "pmid-42962934": {
+    "grade": 1,
+    "reason": "It concerns C. difficile recurrence but focuses on clinical strain genomics/proteotyping of toxins, not commensal colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Strain-level proteotyping and expression of specific toxins in patients with recurrent Clostridioides difficile infection"
+  },
+  "nct-NCT07842198": {
+    "grade": 1,
+    "reason": "This clinical trial tests microbiome-sparing antibiotic strategies in CAR-T patients, measuring gut diversity and stool metabolomics, but it does not address C. difficile colonization resistance, bile acids or nutrient competition in mice, so it is background only.",
+    "title": "Restrictive Versus Standard Antibiotic Treatment During CAR-T Therapy"
+  },
+  "pmid-42815504": {
+    "grade": 1,
+    "reason": "The record covers host anti-toxin B antibody immunity and recurrence risk in human CDI patients, not microbiota-mediated colonization resistance, bile acids or nutrient competition, so it is only same-pathogen background.",
+    "title": "A competitive BB-ELISA for anti-toxin B neutralising antibodies in assessing risk of recurrent Clostridioides difficile infection: a retrospective cohort study from the MODIFY I and II trials"
+  },
+  "nct-NCT05852587": {
+    "grade": 2,
+    "reason": "A clinical trial of xylitol for C. difficile decolonization with microbiome assessment offers a translational link to colonization resistance, likely tied to nutrient/metabolic competition, but it is a human IBD trial rather than mechanistic mouse work.",
+    "title": "Xylitol Use for Decolonization of C. Difficile in Patients With IBD"
+  },
+  "nct-NCT04935684": {
+    "grade": 1,
+    "reason": "This is an FMT trial in allo-HSCT patients with GvHD and relapse-free survival as its endpoints, so it shares only the broad theme of restoring the microbiota after antibiotic-type disruption, with no direct bearing on C. difficile colonization resistance, bile acids or nutrient competition.",
+    "title": "Faecal Microbiota Transplantation After Allogeneic Stem Cell Transplantation"
+  },
+  "pmid-43066545": {
+    "grade": 2,
+    "reason": "Antibiotic-driven loss of SCFA-producing anaerobes and fermentation capacity is a key colonization-resistance mechanism closely parallel to the bile acid/nutrient competition axis the student studies, though it is human data and not directly about C. difficile challenge.",
+    "title": "Antibiotic effects on gut-derived short chain fatty acid pools in healthy volunteers"
+  },
+  "pmid-42836844": {
+    "grade": 2,
+    "reason": "It concerns C. difficile physiology directly modulated by butyrate, a key microbiota-derived metabolite, linking commensal metabolism to pathogen behavior, though the student's focus is colonization resistance via bile acids/nutrient competition rather than toxin release.",
+    "title": "EndD mediates butyrate-dependent toxin release and sporulation in Clostridioides difficile"
+  },
+  "pmid-42712690": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology study of CDI in HSCT patients with no microbiome, bile acid or mouse colonization-resistance mechanism; its brief FMT success note is only background to the student's project.",
+    "title": "Clostridioides (Clostridium) Difficile Infection in the First Year after Hematopoietic Stem Cell Transplantation: A Single Center Experience from a Tertiary Care Center in India"
+  },
+  "nct-NCT06026371": {
+    "grade": 1,
+    "reason": "An FMT trial for preventing GVHD in antibiotic-exposed HCT patients shares the theme of restoring a disrupted gut microbiota, but it does not address C. difficile colonization resistance, bile acids, or nutrient competition, so it is background at most.",
+    "title": "Fecal Microbiota Transplantation for the Prevention of Acute Graft Versus Host Disease in Adults Undergoing Allogeneic Hematopoietic Cell Transplantation"
+  },
+  "nct-NCT07649096": {
+    "grade": 1,
+    "reason": "This is a Phase 1 safety trial of an engineered yeast that neutralizes C. difficile toxins in humans, so it shares the disease area but does not address commensal-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "A Safety Trial to Evaluate an Orally Ingested Yeast Modified to Express a Tetra-specific Anti-toxin for Clostridioides Difficile"
+  },
+  "nct-NCT06370208": {
+    "grade": 1,
+    "reason": "Shares the general concept of commensal competitive exclusion of a pathogen, but concerns oral streptococci in children rather than gut microbiota, bile acids, or C. difficile colonization resistance in mice.",
+    "title": "Prophylactic Effect of Probiotic Streptococcus Salivarius eK12 Against Recurrent Streptococcus Pyogenes Pharyngotonsillitis Infection in Pediatrics"
+  },
+  "nct-NCT06370884": {
+    "grade": 1,
+    "reason": "This is a clinical safety and feasibility trial of microbiota transplantation after colon surgery and antibiotics, with C. difficile listed as a condition, so it is translational background to colonization resistance. It does not address the student's mouse mechanisms, bile acids or nutrient competition.",
+    "title": "Intestinal Microbiota Transplantation in Patients Undergoing Colon Resection"
+  },
+  "nct-NCT07490054": {
+    "grade": 1,
+    "reason": "This is a microbiota transplant trial after antibiotic depletion, but in heart failure patients with safety outcomes only, so it shares the broad microbiome-restoration theme without bearing on C. difficile colonization resistance mechanisms.",
+    "title": "Intestinal Microbiota Transplantation in Patients With Chronic Heart Failure"
+  },
+  "pmid-42814760": {
+    "grade": 1,
+    "reason": "This is a qualitative health-services study on a clinical care pathway for recurrent C. difficile infection; it shares the pathogen and mentions FMT but has nothing on microbiota mechanisms, bile acids, nutrient competition or mouse models, so it is background at most.",
+    "title": "Codeveloping a Clinical Pathway for Recurrent Clostridioides difficile Infection With Primary Care Providers: User-Centered Design Study"
+  },
+  "pmid-42818114": {
+    "grade": 2,
+    "reason": "Directly concerns microbiota-mediated clearance of C. difficile in mice and FMT engraftment, which is adjacent-to-core for their colonization resistance work, though the focus is host immune signaling rather than bile acids or nutrient competition.",
+    "title": "Immunotherapy restores therapeutic efficacy of fecal microbiome transplants to treat Clostridioides difficile"
+  },
+  "nct-NCT07791849": {
+    "grade": 1,
+    "reason": "This trial examines how PPIs versus teprenone affect gut microbiome diversity and aGVHD in transplant patients, but it does not address C. difficile colonization resistance, bile acids or nutrient competition, so it is at most broad background on drug-induced microbiota disruption.",
+    "title": "GMPA Versus PPI for Gastric Protection and aGVHD Risk"
+  },
+  "nct-NCT07851857": {
+    "grade": 0,
+    "reason": "This is a clinical trial of antibiotic prophylaxis duration for surgical wound infection; it does not measure the microbiota, C. difficile, or bile acids, so it has no substantive link to colonization-resistance mechanisms in mice.",
+    "title": "Prophylactic Antibiotic Duration in Head and Neck Cancer Surgery (PROTECT-HN Trial)"
+  },
+  "pmid-42846861": {
+    "grade": 1,
+    "reason": "This is a broad translational microbiome review that mentions microbiota-based therapies for recurrent C. difficile, but it does not address mechanisms of colonization resistance such as bile acid metabolism or nutrient competition, so it offers background only.",
+    "title": "Translational approaches in microbiome research: from functional mechanisms to next-generation therapeutics"
+  },
+  "pmid-42824476": {
+    "grade": 1,
+    "reason": "This is a food-science synbiotic study that tests C. difficile only in direct in vitro antimicrobial assays and measures microbiota shifts in fecal fermentation, but it does not address commensal-mediated colonization resistance, bile acid metabolism or nutrient competition in antibiotic-treated mice, so it is background at most.",
+    "title": "Lactiplantibacillus plantarum peptides and probiotics from peanut butter enhance antimicrobial activity and gut microbiota modulation"
+  },
+  "pmid-43018394": {
+    "grade": 1,
+    "reason": "This is an epidemiological commentary critiquing causal inference about infant formula and C. difficile disease; it touches on the microbiome and colonization versus disease only peripherally and offers no mechanistic or methodological insight into commensal colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Amino acid-based formula and Clostridioides difficile-associated disease in infants: concerns regarding causal interpretation"
+  },
+  "pmid-42842473": {
+    "grade": 1,
+    "reason": "It concerns C. difficile biology (biofilm/stress transcriptomics) but not commensal-mediated colonization resistance, bile acids, or nutrient competition, so only background relevance.",
+    "title": "Disruption of dnaK results in transcriptional reprogramming of biofilm-associated pathways in Clostridioides difficile"
+  },
+  "nct-NCT06799039": {
+    "grade": 2,
+    "reason": "A human trial of a dietary sugar alcohol for C. difficile decolonization has a translational link to nutrient-based colonization resistance, but it is a clinical IBD trial rather than mechanistic mouse microbiota work.",
+    "title": "Pilot Trial of Xylitol for C. Difficile De-Colonization in Patients With Inflammatory Bowel Disease"
+  },
+  "nct-NCT02269150": {
+    "grade": 2,
+    "reason": "This human trial tests whether restoring the commensal microbiota by auto-FMT after antibiotic disruption prevents C. difficile infection, giving clear translational context for the student's mouse colonization-resistance work, though it does not address the mechanisms they study (bile acids, nutrient competition).",
+    "title": "Autologous Fecal Microbiota Transplantation (Auto-FMT) for Prophylaxis of Clostridium Difficile Infection in Recipients of Allogeneic Hematopoietic Stem Cell Transplantation"
+  },
+  "pmid-42925522": {
+    "grade": 1,
+    "reason": "This is a clinical review of FMT focused on IBD, and it mentions CDI only as a comparison model, so it offers at most background for a mouse study of the mechanisms of commensal colonization resistance.",
+    "title": "Fecal microbiota transplant in the treatment of inflammatory bowel diseases: new perspectives on delivery, mechanism, and clinical positioning"
+  },
+  "pmid-42755036": {
+    "grade": 1,
+    "reason": "A clinical practice survey on CDI management in pediatric IBD that shares the pathogen but has no bearing on microbiota-mediated colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "Current practices and unmet needs in the management of Clostridioides difficile infection in pediatric inflammatory bowel disease: A national survey"
+  },
+  "pmid-42683728": {
+    "grade": 1,
+    "reason": "Computational metabolic modeling of microbiome complementarity for transplantation therapies is broadly related to microbiota-based therapy, which includes C. difficile, but the title suggests no direct focus on C. difficile colonization resistance, bile acids, or the student's culture and 16S methods.",
+    "title": "Metagenome-scale modeling to assess microbiome metabolic complementarity for precision microbiota transplantation therapies"
+  },
+  "pmid-42818282": {
+    "grade": 1,
+    "reason": "Same pathogen and touches recurrence/persistence after antibiotics, but focuses on host complement–spore interactions rather than commensal-mediated colonization resistance, bile acids, or nutrient competition.",
+    "title": "Gut complement C1q and C3 interact with Clostridioides difficile spores via CdeM and contribute to pathogenesis"
+  },
+  "pmid-42967930": {
+    "grade": 1,
+    "reason": "It concerns C. difficile sporulation regulation (relevant to persistence/transmission) but not commensal-mediated colonization resistance, bile acids, or nutrient competition, so it's only background.",
+    "title": "A family of small proteins links c-di-GMP riboswitch signaling with sporulation in Clostridioides difficile"
+  },
+  "nct-NCT06836427": {
+    "grade": 1,
+    "reason": "This is a small early-phase clinical safety trial of an undefined biological for human CDI, likely a microbial therapeutic, so it shares the disease context but offers no mechanistic insight into commensal colonization resistance, bile acids, or nutrient competition in mice.",
+    "title": "CMTS0929 for Clostridioides Difficile Infection"
+  },
+  "pmid-42938762": {
+    "grade": 1,
+    "reason": "This is a clinical epidemiology and mortality study of human C. difficile infection, so it shares the pathogen but offers only general background for a mouse project on microbiota-mediated colonization resistance, bile acids and nutrient competition.",
+    "title": "Clostridioides difficile Infection in a Romanian Tertiary Care Hospital: Epidemiology, Comorbidity Burden, Treatment Patterns, and Mortality Outcomes (2023-2025)"
+  }
+}

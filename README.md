@@ -143,9 +143,11 @@ with a 15-minute cooldown.
 1. Create a project at [supabase.com](https://supabase.com).
 2. **SQL Editor:** run `supabase/migrations/0001_init.sql`, then
    `0002_monitoring.sql`, `0003_keep_assessments_on_topic_delete.sql` and
-   `0004_paperpuffin_library.sql`. Each runs once. 0004 is additive (reading
-   status, notes, reading history). Until it runs, the app still works and
-   says those features are unavailable.
+   `0004_paperpuffin_library.sql` and `0005_hybrid_discovery.sql`. Each runs
+   once. 0004 and 0005 are additive (0004: reading status, notes, reading
+   history; 0005: cached search angles, shared embeddings, the candidate pool
+   and development dates). Until they run, the app still works without those
+   features. See `docs/discovery-pipeline.md` for how discovery works.
 3. **Authentication → URL Configuration:**
    - Set Site URL to your app URL.
    - Add `https://<your-domain>/auth/confirm` and

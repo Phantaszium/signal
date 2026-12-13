@@ -27,7 +27,7 @@ export function topicStatus(topicId: string, runsNewestFirst: RunRecord[]): Topi
         check,
         diagnosis: {
           state: "failed",
-          headline: "Last check failed",
+          headline: run.diagnostics.aiFailure ? "Papers found but not read yet" : "Last check failed",
           detail: run.error ?? "The check stopped before it finished. This is not the same as finding nothing.",
           failedSources: [],
           partialSources: [],

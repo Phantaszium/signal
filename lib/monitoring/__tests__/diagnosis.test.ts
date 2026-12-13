@@ -165,3 +165,50 @@ describe("topicStatus", () => {
     expect(topicStatus("t1", []).diagnosis).toBeNull();
   });
 });
+
+describe("diagnoseTopic: hybrid discovery", () => {
+  it("never calls a topic judged while promising candidates wait for the next check", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 300, matched: 160, queued: 25, assessed: 25, deferred: 40, bestDeferredScore: 71 }),
+      "complete",
+    );
+    expect(d.detail).toContain("not fully judged yet");
+    expect(d.fix).toBeNull();
+  });
+
+  it("says what kind of irrelevance the AI found", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 30, matched: 12, queued: 12, assessed: 12, rejected: { superficial: 8, adjacent: 4 } }),
+      "complete",
+    );
+    expect(d.detail).toContain("8 shared terms but not substance, 4 only background");
+  });
+
+  it("does not blame the terms when the rejections were mostly near misses", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 300, matched: 150, queued: 25, assessed: 25, rejected: { adjacent: 20, superficial: 5 } }),
+      "complete",
+    );
+    expect(d.fix).toBeNull();
+  });
+
+  it("explains candidates ruled out by the quick first read, without calling them already assessed", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 40, matched: 10, queued: 0, triaged: 10, screenedOut: 10, screenedKinds: { superficial: 7, unrelated: 3 } }),
+      "complete",
+    );
+    expect(d.state).toBe("quiet");
+    expect(d.detail).toContain("10 candidates got a quick first read");
+    expect(d.detail).toContain("7 shared terms but not substance, 3 unrelated");
+    expect(d.detail).not.toContain("already assessed");
+  });
+
+  it("reports screened-out candidates alongside full assessments", () => {
+    const d = diagnoseTopic(
+      check({ fetched: 60, matched: 30, queued: 5, assessed: 5, triaged: 20, screenedOut: 15 }),
+      "complete",
+    );
+    expect(d.detail).toContain("5 candidates assessed");
+    expect(d.detail).toContain("15 other candidates were ruled out by a quick first read");
+  });
+});

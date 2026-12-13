@@ -1,11 +1,18 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { suggestSearchTerms, type SuggestedTerms } from "@/lib/ai/student";
+import { SPENDING_LIMIT_MESSAGE, withinOnDemandBudget } from "@/lib/ai/usage";
+import { ESTIMATE } from "@/lib/monitoring/cost";
+import { track } from "@/lib/analytics";
 import { requireAccount } from "@/lib/auth/session";
-import { updateAccount } from "@/lib/db/accounts";
+import { getAccount, updateAccount } from "@/lib/db/accounts";
 import { createTopic, listTopics } from "@/lib/db/topics";
+import { looksClinical } from "@/lib/discovery/angles";
+import { runInitialCheck } from "@/lib/monitoring/run";
+import type { SourceKey } from "@/lib/types";
 import { lookupPaper } from "@/lib/ingestion/europepmc";
 import { parsePaperIdentifier } from "@/lib/profile/student";
 import type { FoundationalPaper, StudentProfile } from "@/lib/types";
@@ -46,7 +53,7 @@ const onboardingSchema = z.object({
     diseases: terms,
     techniques: terms,
   }),
-  digestFrequency: z.enum(["daily", "weekly", "off"]),
+  digestFrequency: z.enum(["smart", "daily", "weekly", "off"]),
 });
 
 type Result<T = undefined> = { ok: true; value: T } | { ok: false; error: string };
@@ -67,14 +74,33 @@ export async function completeOnboardingAction(input: unknown): Promise<Result> 
     digestFrequency,
   });
   if (!(await listTopics(account.id)).length) {
-    await createTopic(account.id, {
-      profile: { ...topic, organizations: [], exclusions: [] },
-      sensitivity: "balanced",
-      // Clinical-trial registrations are opt-in: most student projects are
-      // better served by papers and preprints.
-      sources: ["pubmed", "biorxiv", "medrxiv", "europepmc"],
-      active: true,
+    const profile = { ...topic, organizations: [], exclusions: [] };
+    // Papers, preprints, datasets and tools for everyone; trial registries
+    // and regulatory news only when the research is clinical or therapeutic.
+    const sources: SourceKey[] = [
+      "pubmed",
+      "biorxiv",
+      "medrxiv",
+      "europepmc",
+      "zenodo",
+      ...(looksClinical(profile) ? (["clinicaltrials", "regulatory"] as const) : []),
+    ];
+    const topicId = await createTopic(account.id, { profile, sensitivity: "balanced", sources, active: true });
+    await track(account.id, "onboarding_completed", {
+      academicLevel: student.academicLevel ?? null,
+      foundationalPapers: student.foundationalPapers.length,
+      hasProjectDescription: Boolean(student.projectDescription.trim()),
+      frequency: digestFrequency,
+      clinical: sources.includes("clinicaltrials"),
     });
+    // The first 90-day look-back runs after the response, so onboarding is
+    // not kept waiting. Approved accounts only: unapproved ones cost nothing.
+    if (account.approved) {
+      after(async () => {
+        const fresh = await getAccount(account.id);
+        if (fresh) await runInitialCheck(fresh, topicId);
+      });
+    }
   }
   revalidatePath("/", "layout");
   return { ok: true, value: undefined };
@@ -110,7 +136,10 @@ export async function suggestTermsAction(input: {
     })
     .safeParse(input);
   if (!parsed.success) return { ok: false, error: "That description is too long." };
-  const result = await suggestSearchTerms(parsed.data);
+  const result = await withinOnDemandBudget({ workflow: "terms", userId: account.id }, ESTIMATE.terms, account.isAdmin, () =>
+    suggestSearchTerms(parsed.data, account.id),
+  );
+  if (!result) return { ok: false, error: SPENDING_LIMIT_MESSAGE };
   return result.ok ? { ok: true, value: result.value } : { ok: false, error: result.reason };
 }
 

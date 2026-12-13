@@ -9,7 +9,7 @@ import {
   ORIGIN_LABEL,
   ProvenanceTag,
   RelevanceBadge,
-  TypeChip,
+  KindChip,
   authorLine,
   cx,
   formatDate,
@@ -101,7 +101,10 @@ export function PaperCard({
     >
       <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-ink-faint">
         {item.highPriority && <Chip tone="warn">Worth reading first</Chip>}
-        <TypeChip type={pub.type} />
+        <KindChip kind={item.kind} />
+        {!item.peerReviewed && <Chip tone="quiet">Not peer reviewed</Chip>}
+        {item.freshness === "earlier" && <Chip tone="quiet">Earlier work</Chip>}
+        {item.freshness === "updated" && <Chip tone="accent">Updated</Chip>}
         <span className="font-medium text-ink-muted">{pub.source}</span>
         <span aria-hidden>·</span>
         <time dateTime={pub.publishedAt}>{formatDate(pub.publishedAt)}</time>
@@ -131,6 +134,7 @@ export function PaperCard({
         </p>
         <p className="mt-1 text-[13.5px] leading-relaxed text-ink">{item.whyThisMatters}</p>
       </div>
+      {item.caveat && <p className="mt-2 text-[12px] text-ink-faint">Evidence note: {item.caveat}</p>}
 
       {showAbstract && (
         <div className="mt-3">

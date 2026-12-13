@@ -45,7 +45,7 @@ function TopicRow({ check, run }: { check: TopicCheck; run: RunRecord }) {
         <span className="text-[13px] font-medium text-ink">{check.name}</span>
         <span className="text-[11px] text-ink-faint">
           {check.window.from} → {check.window.to}
-          {check.backfill ? " · first 30-day look-back" : ""}
+          {check.backfill ? " · first 90-day look-back" : ""}
         </span>
       </div>
       <p className="mt-0.5 text-[12px] text-ink">{d.headline}</p>
@@ -106,7 +106,8 @@ export function RunHistory({ runs }: { runs: RunRecord[] }) {
           <li key={run.id} className="rounded-2xl border border-line bg-surface">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-4 py-2.5">
               <span className="text-[13px] font-medium text-ink">
-                {run.mode === "scheduled" ? "Scheduled check" : "Manual check"} · <LocalTime iso={run.createdAt} />
+                {run.mode === "scheduled" ? "Scheduled check" : run.mode === "onboarding" ? "First look-back" : "Manual check"} ·{" "}
+                <LocalTime iso={run.createdAt} />
               </span>
               <span
                 className={cx(

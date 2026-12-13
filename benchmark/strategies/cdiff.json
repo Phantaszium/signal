@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "profileHash": "bb0d4c1a52fa09d1",
+  "angles": [
+    {
+      "id": "colonization-resistance-to-c-dif",
+      "label": "Colonization resistance to C. difficile",
+      "kind": "core",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile",
+          "CDI"
+        ],
+        [
+          "colonization resistance",
+          "colonisation resistance",
+          "protection against colonization",
+          "decolonization"
+        ]
+      ]
+    },
+    {
+      "id": "bile-acid-metabolism",
+      "label": "Bile acid metabolism",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ],
+        [
+          "secondary bile acids",
+          "bile acid metabolism",
+          "deoxycholate",
+          "taurocholate",
+          "bile salt hydrolase",
+          "7alpha-dehydroxylation"
+        ]
+      ]
+    },
+    {
+      "id": "nutrient-competition",
+      "label": "Nutrient competition",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ],
+        [
+          "nutrient competition",
+          "nutritional competition",
+          "amino acid fermentation",
+          "Stickland",
+          "succinate",
+          "sialic acid"
+        ]
+      ]
+    },
+    {
+      "id": "antibiotic-induced-dysbiosis",
+      "label": "Antibiotic-induced dysbiosis",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "gut microbiota",
+          "gut microbiome",
+          "intestinal microbiota",
+          "cecal microbiota"
+        ],
+        [
+          "antibiotic-induced dysbiosis",
+          "antibiotic treatment",
+          "antibiotic perturbation",
+          "dysbiosis"
+        ],
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ]
+      ]
+    },
+    {
+      "id": "commensal-strains-and-consortia",
+      "label": "Commensal strains and consortia",
+      "kind": "application",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ],
+        [
+          "Clostridium scindens",
+          "commensal bacteria",
+          "defined consortium",
+          "bacteriotherapy",
+          "fecal microbiota transplantation",
+          "probiotic"
+        ]
+      ]
+    },
+    {
+      "id": "mouse-and-gnotobiotic-models",
+      "label": "Mouse and gnotobiotic models",
+      "kind": "method",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ],
+        [
+          "gnotobiotic mice",
+          "germ-free mice",
+          "mouse model",
+          "murine model",
+          "conventionalized mice"
+        ]
+      ]
+    },
+    {
+      "id": "sequencing-and-metabolomics",
+      "label": "Sequencing and metabolomics",
+      "kind": "method",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ],
+        [
+          "16S rRNA sequencing",
+          "metagenomics",
+          "metabolomics",
+          "anaerobic culture",
+          "culturomics"
+        ]
+      ]
+    },
+    {
+      "id": "toxin-and-virulence-regulation",
+      "label": "Toxin and virulence regulation",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "Clostridioides difficile",
+          "Clostridium difficile",
+          "C. difficile"
+        ],
+        [
+          "tcdA",
+          "tcdB",
+          "toxin production",
+          "sporulation",
+          "germination"
+        ]
+      ]
+    },
+    {
+      "id": "broad-gut-microbiome-and-pathoge",
+      "label": "Broad gut microbiome and pathogen exclusion",
+      "kind": "exploratory",
+      "groups": [
+        [
+          "gut microbiota",
+          "gut microbiome",
+          "intestinal microbiome"
+        ],
+        [
+          "pathogen colonization",
+          "enteric pathogen",
+          "competitive exclusion",
+          "colonization resistance"
+        ]
+      ]
+    }
+  ],
+  "origin": "ai",
+  "model": "claude-opus-5",
+  "generatedAt": "2026-11-30T13:46:02.845Z"
+}

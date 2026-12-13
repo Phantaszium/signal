@@ -13,12 +13,16 @@ import "server-only";
  * Failures never throw; they return null.
  */
 
+import { trialsQuery, type SearchAngle } from "@/lib/discovery/angles";
+import type { DevelopmentKind } from "@/lib/discovery/kinds";
 import type { Publication } from "@/lib/types";
 import {
   collapseWhitespace,
   fetchWithDeadline,
   logSourceFailure,
+  runAngles,
   teaser,
+  type AngleSourceResult,
   type QueryTerms,
   type SourceResult,
 } from "./http";
@@ -37,6 +41,7 @@ export interface CtStudy {
       overallStatus?: string;
       studyFirstPostDateStruct?: { date?: string };
       lastUpdatePostDateStruct?: { date?: string };
+      resultsFirstPostDateStruct?: { date?: string };
     };
     sponsorCollaboratorsModule?: {
       leadSponsor?: { name?: string };
@@ -97,8 +102,21 @@ function humanize(value: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+/**
+ * What changed in the window: a newly registered trial, newly posted
+ * results, or another registry update (status, enrolment, dates).
+ */
+export function trialKind(study: CtStudy, windowFrom?: string): DevelopmentKind {
+  const s = study.protocolSection?.statusModule;
+  const first = s?.studyFirstPostDateStruct?.date;
+  const results = s?.resultsFirstPostDateStruct?.date;
+  if (windowFrom && first && first >= windowFrom) return "trial_registered";
+  if (study.hasResults && (!windowFrom || (results && results >= windowFrom))) return "trial_results";
+  return "trial_update";
+}
+
 /** Map one v2 study to a Publication. Returns null if it has no NCT ID. */
-export function mapTrial(study: CtStudy): Publication | null {
+export function mapTrial(study: CtStudy, windowFrom?: string): Publication | null {
   const p = study.protocolSection;
   const nctId = p?.identificationModule?.nctId;
   if (!p || !nctId) return null;
@@ -158,6 +176,9 @@ export function mapTrial(study: CtStudy): Publication | null {
       p.statusModule?.studyFirstPostDateStruct?.date ??
       new Date().toISOString().slice(0, 10),
     type: "trial",
+    kind: trialKind(study, windowFrom),
+    firstAvailableAt: p.statusModule?.studyFirstPostDateStruct?.date,
+    updatedAt: p.statusModule?.lastUpdatePostDateStruct?.date,
     authors: [],
     summary: teaser(briefSummary, title),
     abstract: lines.join("\n"),
@@ -166,6 +187,30 @@ export function mapTrial(study: CtStudy): Publication | null {
     origin: "clinicaltrials",
     url: `https://clinicaltrials.gov/study/${nctId}`,
   };
+}
+
+/** Search trials updated in the window once per angle, merged. */
+export async function searchTrialsAngles(
+  angles: SearchAngle[],
+  opts: { from: string; to: string; deadline: number; perAngle: number; exploratoryLimit: number },
+): Promise<AngleSourceResult | null> {
+  return runAngles("clinicaltrials", angles, async (angle) => {
+    const params = new URLSearchParams({
+      "query.term": trialsQuery(angle),
+      "filter.advanced": `AREA[LastUpdatePostDate]RANGE[${opts.from},${opts.to}]`,
+      pageSize: String(angle.kind === "exploratory" ? opts.exploratoryLimit : opts.perAngle),
+      countTotal: "true",
+      format: "json",
+    });
+    const res = await fetchWithDeadline(`${API}?${params}`, opts.deadline);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = (await res.json()) as CtResponse;
+    const studies = json.studies ?? [];
+    return {
+      publications: studies.map((s) => mapTrial(s, opts.from)).filter((p): p is Publication => p !== null),
+      count: json.totalCount ?? studies.length,
+    };
+  }, 4);
 }
 
 /** Fetch trials matching the profile whose record was updated between `from` and `to`. */
@@ -191,7 +236,7 @@ export async function fetchTrials(
     const json = (await res.json()) as CtResponse;
     const studies = json.studies ?? [];
     const publications = studies
-      .map(mapTrial)
+      .map((s) => mapTrial(s, opts.from))
       .filter((p): p is Publication => p !== null);
     const scanned = json.totalCount ?? studies.length;
     const complete = scanned <= studies.length;

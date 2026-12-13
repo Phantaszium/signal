@@ -1,0 +1,188 @@
+{
+  "costUsd": 1.3099,
+  "stopped": null,
+  "note": "Costs calculated from reported token usage at list rates.",
+  "results": [
+    {
+      "profile": "hemoglobin",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 257,
+        "passRate": 0.471,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0581
+      },
+      "sonnet": null,
+      "policy": {
+        "records": 257,
+        "passRate": 0.393,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.3408,
+        "escalationRate": 0.261
+      },
+      "escalationEffect": {
+        "escalated": 67,
+        "ruledOut": 20,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.2827,
+        "avoidedAssessmentsUsd": 0.4
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "cdiff",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 238,
+        "passRate": 0.609,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0513
+      },
+      "sonnet": null,
+      "policy": {
+        "records": 238,
+        "passRate": 0.542,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.4051,
+        "escalationRate": 0.353
+      },
+      "escalationEffect": {
+        "escalated": 84,
+        "ruledOut": 16,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.3538,
+        "avoidedAssessmentsUsd": 0.32
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "spectinomycin",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 185,
+        "passRate": 0.146,
+        "recallGrade3": null,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0391
+      },
+      "sonnet": null,
+      "policy": {
+        "records": 185,
+        "passRate": 0.114,
+        "recallGrade3": null,
+        "recallGrade2plus": 0.833,
+        "missedGrade3": 0,
+        "costUsd": 0.1379,
+        "escalationRate": 0.141
+      },
+      "escalationEffect": {
+        "escalated": 26,
+        "ruledOut": 6,
+        "ruledOutRelevant": 1,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.0988,
+        "avoidedAssessmentsUsd": 0.12
+      },
+      "missedByPolicy": [
+        {
+          "grade": 2,
+          "title": "Intra-DNA k-mer conservation patterns encode evolutionary selection of variants",
+          "haiku": "The record has only a title about intra-DNA k-mer conservation with no abstract, so it cannot be confirmed to relate to antibiotic resistance evolution or V. natriegens, though it mentions evolutionary selection of variants."
+        }
+      ],
+      "complete": true
+    },
+    {
+      "profile": "ripples",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 170,
+        "passRate": 0.582,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.034
+      },
+      "sonnet": null,
+      "policy": {
+        "records": 170,
+        "passRate": 0.553,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.2675,
+        "escalationRate": 0.347
+      },
+      "escalationEffect": {
+        "escalated": 59,
+        "ruledOut": 5,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.2336,
+        "avoidedAssessmentsUsd": 0.1
+      },
+      "missedByPolicy": [],
+      "complete": true
+    },
+    {
+      "profile": "coral",
+      "models": {
+        "triage": "claude-haiku-5-5",
+        "escalation": "claude-sonnet-5-5"
+      },
+      "haiku": {
+        "records": 167,
+        "passRate": 0.563,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.0325
+      },
+      "sonnet": null,
+      "policy": {
+        "records": 167,
+        "passRate": 0.539,
+        "recallGrade3": 1,
+        "recallGrade2plus": 1,
+        "missedGrade3": 0,
+        "costUsd": 0.1586,
+        "escalationRate": 0.198
+      },
+      "escalationEffect": {
+        "escalated": 33,
+        "ruledOut": 4,
+        "ruledOutRelevant": 0,
+        "ruledOutHighlyRelevant": 0,
+        "costUsd": 0.1261,
+        "avoidedAssessmentsUsd": 0.08
+      },
+      "missedByPolicy": [],
+      "complete": true
+    }
+  ]
+}

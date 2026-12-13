@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "profileHash": "99a712ffa2009e08",
+  "angles": [
+    {
+      "id": "ripples-and-consolidation",
+      "label": "Ripples and consolidation",
+      "kind": "core",
+      "groups": [
+        [
+          "sharp-wave ripples",
+          "sharp wave ripples",
+          "SWR",
+          "SPW-R",
+          "hippocampal ripples"
+        ],
+        [
+          "memory consolidation",
+          "consolidation"
+        ]
+      ]
+    },
+    {
+      "id": "replay-of-place-cells",
+      "label": "Replay of place cells",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "hippocampal replay",
+          "replay",
+          "reactivation",
+          "preplay"
+        ],
+        [
+          "place cells",
+          "place cell sequences",
+          "CA1"
+        ]
+      ]
+    },
+    {
+      "id": "ripple-spindle-coupling",
+      "label": "Ripple-spindle coupling",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "sharp-wave ripples",
+          "ripples",
+          "SWR"
+        ],
+        [
+          "sleep spindles",
+          "spindles",
+          "slow oscillations",
+          "delta waves"
+        ]
+      ]
+    },
+    {
+      "id": "hippocampal-cortical-dialogue",
+      "label": "Hippocampal-cortical dialogue",
+      "kind": "mechanism",
+      "groups": [
+        [
+          "hippocampal-cortical",
+          "hippocampal-neocortical",
+          "hippocampus-prefrontal",
+          "systems consolidation"
+        ],
+        [
+          "sleep",
+          "NREM",
+          "non-REM"
+        ]
+      ]
+    },
+    {
+      "id": "closed-loop-ripple-disruption",
+      "label": "Closed-loop ripple disruption",
+      "kind": "method",
+      "groups": [
+        [
+          "closed-loop",
+          "ripple disruption",
+          "ripple suppression",
+          "ripple prolongation"
+        ],
+        [
+          "ripples",
+          "sharp-wave ripples",
+          "SWR"
+        ]
+      ]
+    },
+    {
+      "id": "optogenetic-ripple-manipulation",
+      "label": "Optogenetic ripple manipulation",
+      "kind": "method",
+      "groups": [
+        [
+          "optogenetics",
+          "optogenetic"
+        ],
+        [
+          "sharp-wave ripples",
+          "ripples",
+          "hippocampal replay"
+        ]
+      ]
+    },
+    {
+      "id": "silicon-probe-lfp",
+      "label": "Silicon probe LFP",
+      "kind": "method",
+      "groups": [
+        [
+          "silicon probe",
+          "high-density recording",
+          "Neuropixels",
+          "local field potential"
+        ],
+        [
+          "hippocampus",
+          "hippocampal",
+          "CA1"
+        ],
+        [
+          "sleep",
+          "ripples"
+        ]
+      ]
+    },
+    {
+      "id": "sleep-hippocampal-memory",
+      "label": "Sleep hippocampal memory",
+      "kind": "exploratory",
+      "groups": [
+        [
+          "hippocampal ripples",
+          "sharp-wave ripples",
+          "hippocampal replay"
+        ]
+      ]
+    }
+  ],
+  "origin": "ai",
+  "model": "claude-opus-5-5",
+  "generatedAt": "2026-11-30T13:41:33.216Z"
+}

@@ -16,7 +16,7 @@ import {
   RelevanceBadge,
   ScoreBar,
   SignificanceBadge,
-  TypeChip,
+  KindChip,
   formatDate,
 } from "@/components/ui/primitives";
 import { LocalTime } from "@/components/ui/LocalTime";
@@ -25,13 +25,15 @@ import { explainPaperAction, markViewedAction } from "@/lib/papers/actions";
 import { defaultExplanationLevel } from "@/lib/profile/student";
 import { buildRankingRationale } from "@/lib/ranking/explain";
 import { useSignal } from "@/lib/store/SignalProvider";
+import { KIND_INFO, kindOf } from "@/lib/discovery/kinds";
 import type { EvaluatedItem, Publication, ReadingStatus } from "@/lib/types";
 
 function Meta({ pub }: { pub: Publication }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-ink-faint">
-        <TypeChip type={pub.type} />
+        <KindChip kind={kindOf(pub)} />
+        {!KIND_INFO[kindOf(pub)].peerReviewed && <Chip tone="quiet">Not peer reviewed</Chip>}
         <span className="font-medium text-ink-muted">{pub.source}</span>
         <span aria-hidden>·</span>
         <time dateTime={pub.publishedAt}>{formatDate(pub.publishedAt)}</time>

@@ -12,7 +12,7 @@ const WEEK = 7 * 86_400_000;
 
 export function Sidebar({ pathname }: { pathname: string }) {
   const { account, savedIds, developments, topics, now, library } = useSignal();
-  const newThisWeek = developments.filter((d) => now - Date.parse(d.evaluatedAt) < WEEK).length;
+  const newThisWeek = developments.filter((d) => d.freshness !== "earlier" && now - Date.parse(d.evaluatedAt) < WEEK).length;
   const toRead = savedIds.filter((id) => library.get(id)?.readingStatus !== "read").length;
 
   const count = (href: string): number | null => {

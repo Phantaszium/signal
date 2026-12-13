@@ -1,9 +1,19 @@
 import "server-only";
 
+import type { SearchStrategy } from "@/lib/discovery/angles";
+import { isSchemaMissing } from "@/lib/db/evaluations";
 import { db } from "@/lib/supabase/admin";
 import type { MonitoringTopic, Sensitivity, SourceKey, TopicProfile } from "@/lib/types";
 
-export const ALL_SOURCES: SourceKey[] = ["pubmed", "clinicaltrials", "biorxiv", "medrxiv", "europepmc"];
+export const ALL_SOURCES: SourceKey[] = [
+  "pubmed",
+  "clinicaltrials",
+  "biorxiv",
+  "medrxiv",
+  "europepmc",
+  "zenodo",
+  "regulatory",
+];
 
 interface TopicRow {
   id: string;
@@ -15,6 +25,8 @@ interface TopicRow {
   backfilled_at: string | null;
   last_checked_at: string | null;
   created_at: string;
+  strategy?: SearchStrategy | null;
+  initial_check_claimed_at?: string | null;
 }
 
 const list = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x) => typeof x === "string") : []);
@@ -46,6 +58,8 @@ function toTopic(r: TopicRow): MonitoringTopic & { userId: string } {
     backfilledAt: r.backfilled_at,
     lastCheckedAt: r.last_checked_at,
     createdAt: r.created_at,
+    strategy: r.strategy ?? null,
+    initialCheckClaimedAt: r.initial_check_claimed_at ?? null,
   };
 }
 
@@ -150,4 +164,31 @@ export async function markTopicsChecked(
       .is("backfilled_at", null);
     if (error) throw error;
   }
+}
+
+/**
+ * Claim a topic's first look-back for onboarding, once: only if it has never
+ * been claimed or backfilled. Retries, double submits and later edits all
+ * get false, so the expensive check runs at most once per topic. Before
+ * migration 0006 this always returns false (the scheduled check backfills).
+ */
+export async function claimInitialCheck(topicId: string): Promise<boolean> {
+  const { data, error } = await db()
+    .from("topics")
+    .update({ initial_check_claimed_at: new Date().toISOString() })
+    .eq("id", topicId)
+    .is("initial_check_claimed_at", null)
+    .is("backfilled_at", null)
+    .select("id");
+  if (error) {
+    if (isSchemaMissing(error)) return false;
+    throw error;
+  }
+  return Boolean(data?.length);
+}
+
+/** Cache a topic's search strategy. A no-op before migration 0005. */
+export async function saveTopicStrategy(id: string, strategy: SearchStrategy): Promise<void> {
+  const { error } = await db().from("topics").update({ strategy }).eq("id", id);
+  if (error && !isSchemaMissing(error)) throw error;
 }

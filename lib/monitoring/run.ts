@@ -1202,7 +1202,13 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
       const ordered = run.diagnostics.topicOrder
         .map((id) => active.find((t) => t.id === id))
         .filter((t): t is MonitoringTopic => Boolean(t));
-      const retry = (await publicationsByIds(declined)).slice(0, MAX_DECLINED_RETRIES);
+      const candidates = (await publicationsByIds(declined)).slice(0, MAX_DECLINED_RETRIES);
+      // Retries are full price, so they are held to the spending limit too.
+      const retryEstimate = candidates.length * (await averageCost("assessment", false, ESTIMATE.assessmentDirect));
+      const retryAllowed =
+        candidates.length > 0 && (await checkBudget(retryEstimate, account?.isAdmin ? undefined : run.userId)).ok;
+      if (candidates.length && !retryAllowed) log("declined-retry-over-budget", { run: run.id, declined: candidates.length });
+      const retry = retryAllowed ? candidates : [];
       await mapWithConcurrency(retry, 6, async (pub) => {
         await saveEvaluation(
           run.userId,

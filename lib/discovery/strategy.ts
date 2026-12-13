@@ -4,7 +4,8 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
 import { deriveStrategy, normalizeAngles, profileHash, type SearchStrategy } from "@/lib/discovery/angles";
-import { classifyAiError, recordUsage, responseUsageRows } from "@/lib/ai/usage";
+import { allowOnDemand, classifyAiError, recordUsage, responseUsageRows } from "@/lib/ai/usage";
+import { ESTIMATE } from "@/lib/monitoring/cost";
 import { env } from "@/lib/env";
 import type { TopicProfile } from "@/lib/types";
 
@@ -67,6 +68,9 @@ export async function generateStrategy(
   if (!process.env.ANTHROPIC_API_KEY) return fallback;
   const started = Date.now();
   const meta = { workflow: "strategy" as const, stage: "generation" as const, userId: opts.userId, topicId: opts.topicId };
+  // Over the spending limit, the angles derived from the terms are used and
+  // the AI strategy is written on a later run.
+  if (!(await allowOnDemand(meta, ESTIMATE.strategy))) return fallback;
   const fellBack = (reason: string) => {
     console.warn(`[paperpuffin:strategy] falling back to derived angles: ${reason}`);
     return fallback;

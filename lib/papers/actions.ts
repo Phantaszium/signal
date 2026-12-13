@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { evaluateNow } from "@/lib/ai/evaluate";
 import { generateGuide } from "@/lib/ai/student";
+import { allowOnDemand, averageCost, SPENDING_LIMIT_MESSAGE } from "@/lib/ai/usage";
+import { ESTIMATE } from "@/lib/monitoring/cost";
 import { track } from "@/lib/analytics";
 import { requireReadyAccount } from "@/lib/auth/session";
 import { listTopics } from "@/lib/db/topics";
@@ -179,6 +181,10 @@ export async function explainPaperAction(input: unknown): Promise<Result<{ id: s
   if (!pub) return { ok: false, error: "That paper could not be found at its source." };
   const topics = (await listTopics(account.id)).filter((t) => t.active);
   if (!topics.length) return { ok: false, error: "Follow at least one research topic first." };
+  const estimate = await averageCost("assessment", false, ESTIMATE.assessmentDirect);
+  if (!(await allowOnDemand({ workflow: "explain", stage: "assessment", userId: account.id }, estimate, account.isAdmin))) {
+    return { ok: false, error: SPENDING_LIMIT_MESSAGE };
+  }
 
   const outcome = await evaluateNow(topics, pub, account.student, { workflow: "explain", userId: account.id });
   await track(account.id, "explain_requested", { ok: outcome.ok, relevance: outcome.ok ? outcome.assessment.relevance.score : null });
@@ -210,6 +216,9 @@ export async function generateGuideAction(
   await track(account.id, "guide_requested", { level: parsedLevel.data, cached: Boolean(cached) });
   if (cached) return { ok: true, value: cached };
 
+  if (!(await allowOnDemand({ workflow: "guide", userId: account.id, publicationId: item.publication.id }, ESTIMATE.guide, account.isAdmin))) {
+    return { ok: false, error: SPENDING_LIMIT_MESSAGE };
+  }
   const topics = (await listTopics(account.id)).filter((t) => t.active);
   const result = await generateGuide(item.publication, parsedLevel.data, { topics, student: account.student, userId: account.id });
   if (!result.ok) return { ok: false, error: result.reason };

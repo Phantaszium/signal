@@ -177,6 +177,27 @@ export async function checkBudget(estimateUsd: number, userId?: string): Promise
   return { ok: true };
 }
 
+export const SPENDING_LIMIT_MESSAGE =
+  "PaperPuffin has reached today's AI spending limit. Try again tomorrow; everything you've saved is still in My Library.";
+
+/**
+ * Spending check for AI work a person asks for directly (explanations, study
+ * guides, term suggestions, topic strategies). Admins are held to the overall
+ * limit only, as in monitoring runs. A blocked request is recorded, so the
+ * admin cost report shows it.
+ */
+export async function allowOnDemand(
+  meta: Omit<CallMeta, "stage"> & { stage?: CallMeta["stage"] },
+  estimateUsd: number,
+  isAdmin = false,
+): Promise<boolean> {
+  const budget = await checkBudget(estimateUsd, isAdmin ? undefined : (meta.userId ?? undefined));
+  if (budget.ok) return true;
+  console.warn(`[paperpuffin:budget] ${JSON.stringify({ workflow: meta.workflow, user: meta.userId, scope: budget.scope, spent: budget.spent, limit: budget.limit })}`);
+  await recordUsage([{ ...meta, stage: meta.stage ?? "generation", model: "none", ok: false, errorKind: "budget_exceeded" }]);
+  return false;
+}
+
 /**
  * Average measured cost of one call at a stage over the last week, or the
  * fallback estimate while there is no data. Used for budget checks before a

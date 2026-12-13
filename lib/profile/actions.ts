@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { z } from "zod";
 import { suggestSearchTerms, type SuggestedTerms } from "@/lib/ai/student";
+import { allowOnDemand, SPENDING_LIMIT_MESSAGE } from "@/lib/ai/usage";
+import { ESTIMATE } from "@/lib/monitoring/cost";
 import { track } from "@/lib/analytics";
 import { requireAccount } from "@/lib/auth/session";
 import { getAccount, updateAccount } from "@/lib/db/accounts";
@@ -134,6 +136,9 @@ export async function suggestTermsAction(input: {
     })
     .safeParse(input);
   if (!parsed.success) return { ok: false, error: "That description is too long." };
+  if (!(await allowOnDemand({ workflow: "terms", userId: account.id }, ESTIMATE.terms, account.isAdmin))) {
+    return { ok: false, error: SPENDING_LIMIT_MESSAGE };
+  }
   const result = await suggestSearchTerms(parsed.data, account.id);
   return result.ok ? { ok: true, value: result.value } : { ok: false, error: result.reason };
 }

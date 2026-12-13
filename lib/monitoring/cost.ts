@@ -96,4 +96,8 @@ export const ESTIMATE = {
   assessmentDirect: 0.046,
   triage: 0.0003,
   escalation: 0.005,
+  // Measured on the 2026-12-12 preview test (Opus 5.5 with fallback).
+  guide: 0.05,
+  terms: 0.012,
+  strategy: 0.02,
 } as const;

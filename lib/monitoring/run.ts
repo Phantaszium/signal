@@ -317,7 +317,9 @@ async function gather(
     addSearched("europepmc", epmc, (p) => has(p.origin as SourceKey));
     addSearched("zenodo", zenodo);
     for (const key of ["biorxiv", "medrxiv", "regulatory"] as const) {
-      if (!has(key)) continue;
+      // A feed this run chose not to read (the onboarding look-back skips the
+      // daily preprint feeds) is not a failure; null means reading it failed.
+      if (!has(key) || !(key in shared)) continue;
       const result = shared[key] ?? null;
       const inWindow = (result?.publications ?? []).filter((p) => isoDate(p.publishedAt) >= window.from);
       sources[key] = sourceCheck(result, inWindow.length, true);

@@ -5,7 +5,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { env } from "@/lib/env";
 import { assessmentSchema } from "@/lib/ai/schema";
 import { SYSTEM_PROMPT, itemBlock, topicLabel, topicsBlock } from "@/lib/ai/prompt";
-import { classifyAiError, recordUsage, type AiErrorKind, type CallMeta } from "@/lib/ai/usage";
+import { classifyAiError, recordUsage, responseUsageRows, type AiErrorKind, type CallMeta } from "@/lib/ai/usage";
 import { usageOf } from "@/lib/monitoring/cost";
 import type { AiAssessment, MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
 
@@ -134,18 +134,13 @@ export async function evaluateNow(
     });
     model = message.model;
     outcome = parseEvaluation(message, topics.map((t) => t.id));
-    await recordUsage([
-      {
-        ...meta,
-        stage: "assessment",
-        publicationId: pub.id,
-        model,
-        usage: usageOf(message.usage),
+    await recordUsage(
+      responseUsageRows({ ...meta, stage: "assessment", publicationId: pub.id }, message, params.model, {
         ok: outcome.ok,
         errorKind: outcome.ok ? undefined : outcome.kind,
         latencyMs: Date.now() - started,
-      },
-    ]);
+      }),
+    );
     return outcome;
   } catch (error) {
     const kind = classifyAiError(error);

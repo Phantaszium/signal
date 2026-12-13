@@ -2,7 +2,7 @@ import "server-only";
 
 import Anthropic from "@anthropic-ai/sdk";
 import { isSchemaMissing } from "@/lib/db/evaluations";
-import { costUsd, type TokenUsage } from "@/lib/monitoring/cost";
+import { attemptsOf, costUsd, type TokenUsage } from "@/lib/monitoring/cost";
 import { db } from "@/lib/supabase/admin";
 
 /**
@@ -67,6 +67,23 @@ export interface UsageRow extends CallMeta {
   ok: boolean;
   errorKind?: AiErrorKind;
   latencyMs?: number;
+}
+
+/**
+ * Usage rows for one response: a "declined" row for each model that refused
+ * before a fallback model answered, then the answering model's row.
+ */
+export function responseUsageRows(
+  meta: CallMeta,
+  message: Parameters<typeof attemptsOf>[0],
+  requested: string,
+  final: { ok: boolean; errorKind?: AiErrorKind; latencyMs?: number },
+): UsageRow[] {
+  return attemptsOf(message, requested).map((a) =>
+    a.declined
+      ? { ...meta, model: a.model, usage: a.usage, ok: false, errorKind: "declined" as const }
+      : { ...meta, model: a.model, usage: a.usage, ...final },
+  );
 }
 
 const warn = (e: unknown) => console.warn(`[paperpuffin:ai-usage] ${e instanceof Error ? e.message : JSON.stringify(e)}`);

@@ -4,9 +4,8 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
 import { deriveStrategy, normalizeAngles, profileHash, type SearchStrategy } from "@/lib/discovery/angles";
-import { classifyAiError, recordUsage } from "@/lib/ai/usage";
+import { classifyAiError, recordUsage, responseUsageRows } from "@/lib/ai/usage";
 import { env } from "@/lib/env";
-import { usageOf } from "@/lib/monitoring/cost";
 import type { TopicProfile } from "@/lib/types";
 
 /**
@@ -88,16 +87,13 @@ export async function generateStrategy(
       { timeout: opts.timeoutMs ?? 30_000, maxRetries: 1 },
     );
     const declined = message.stop_reason === "refusal" || message.stop_reason === "max_tokens";
-    await recordUsage([
-      {
-        ...meta,
-        model: message.model,
-        usage: usageOf(message.usage),
+    await recordUsage(
+      responseUsageRows(meta, message, env.model(), {
         ok: !declined,
         errorKind: declined ? (message.stop_reason === "refusal" ? "declined" : "malformed") : undefined,
         latencyMs: Date.now() - started,
-      },
-    ]);
+      }),
+    );
     if (declined) return fellBack(`stop_reason ${message.stop_reason}`);
     const text = [...message.content].reverse().find((b) => b.type === "text");
     const parsed = strategySchema.safeParse(JSON.parse(text && "text" in text ? text.text : "null"));

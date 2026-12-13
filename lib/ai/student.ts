@@ -7,8 +7,7 @@ import { anthropic } from "@/lib/ai/evaluate";
 import { itemBlock, studentBlock, topicsBlock } from "@/lib/ai/prompt";
 import { env } from "@/lib/env";
 import { tidySuggestedTerms } from "@/lib/ai/terms";
-import { classifyAiError, recordUsage, type CallMeta } from "@/lib/ai/usage";
-import { usageOf } from "@/lib/monitoring/cost";
+import { classifyAiError, recordUsage, responseUsageRows, type CallMeta } from "@/lib/ai/usage";
 import type {
   ExplanationLevel,
   MonitoringTopic,
@@ -41,19 +40,14 @@ async function track(
   meta: Omit<CallMeta, "stage">,
   model: string,
   started: number,
-  result: { message?: { model: string; usage?: Parameters<typeof usageOf>[0] }; error?: unknown },
+  result: { message?: Parameters<typeof responseUsageRows>[1]; error?: unknown },
 ): Promise<void> {
-  await recordUsage([
-    {
-      ...meta,
-      stage: "generation",
-      model: result.message?.model ?? model,
-      usage: usageOf(result.message?.usage),
-      ok: !result.error,
-      errorKind: result.error ? classifyAiError(result.error) : undefined,
-      latencyMs: Date.now() - started,
-    },
-  ]);
+  const final = { ok: !result.error, errorKind: result.error ? classifyAiError(result.error) : undefined, latencyMs: Date.now() - started };
+  await recordUsage(
+    result.message
+      ? responseUsageRows({ ...meta, stage: "generation" }, result.message, model, final)
+      : [{ ...meta, stage: "generation", model, ...final }],
+  );
 }
 
 function readJson(message: { stop_reason: string | null; content: { type: string; text?: string }[] }): unknown {

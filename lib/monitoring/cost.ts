@@ -16,11 +16,18 @@ const PRICES: Record<string, { input: number; output: number; cacheRead: number 
   "claude-opus-5-5": { input: 4, output: 20, cacheRead: 0.2 },
   "claude-sonnet-5-5": { input: 2, output: 10, cacheRead: 0.1 },
   "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheRead: 0.01 },
+  // Server-side fallback targets: a declined Opus 5.5 / Sonnet 5.5 request is
+  // served by these, at their own rates.
+  "claude-opus-5": { input: 5, output: 25, cacheRead: 0.5 },
+  "claude-sonnet-5": { input: 2, output: 10, cacheRead: 0.2 },
 };
+
+// Longest id first, so "claude-opus-5-5" never matches "claude-opus-5".
+const PRICE_KEYS = Object.keys(PRICES).sort((a, b) => b.length - a.length);
 
 /** Unknown models are priced as Opus 5.5, so estimates err high. */
 export function priceOf(model: string) {
-  const key = Object.keys(PRICES).find((k) => model.startsWith(k));
+  const key = PRICE_KEYS.find((k) => model.startsWith(k));
   return PRICES[key ?? "claude-opus-5-5"];
 }
 
@@ -45,6 +52,37 @@ export function usageOf(
     cacheWrite: u.cache_creation_input_tokens ?? 0,
     ...(batch ? { batch } : {}),
   };
+}
+
+type RawUsage = Parameters<typeof usageOf>[0];
+type RawIteration = NonNullable<RawUsage> & { type?: string; model?: string | null };
+
+export interface Attempt {
+  model: string;
+  usage: TokenUsage | undefined;
+  /** A model that declined before the fallback model served the response. */
+  declined: boolean;
+}
+
+/**
+ * Every model that ran for one response. With server-side fallback the
+ * top-level usage covers only the model that answered; `usage.iterations`
+ * also lists the declined attempt, which is billed and was missing from the
+ * recorded cost. Without a fallback this is the single top-level attempt.
+ */
+export function attemptsOf(
+  message: { model: string; usage?: (RawUsage & { iterations?: RawIteration[] | null }) | null },
+  requested: string,
+): Attempt[] {
+  const its = message.usage?.iterations ?? [];
+  if (!its.some((i) => i.type === "fallback_message")) {
+    return [{ model: message.model, usage: usageOf(message.usage), declined: false }];
+  }
+  return its.map((i) => ({
+    model: i.type === "fallback_message" ? (i.model ?? message.model) : (i.model ?? requested),
+    usage: usageOf(i),
+    declined: i.type !== "fallback_message",
+  }));
 }
 
 /**

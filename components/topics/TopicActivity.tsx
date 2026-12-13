@@ -21,7 +21,7 @@ export function TopicActivity({ topic, compact = false }: { topic: MonitoringTop
   const { runs, now } = useSignal();
   const router = useRouter();
   const found = backfillCheck(topic.id, runs);
-  const estimate = found ? activityEstimate(found.check, found.run) : null;
+  const estimate = found ? activityEstimate(found.check, found.run, found.batch) : null;
   // The run row is created a moment after the topic, in the background.
   const starting = !found && !topic.backfilledAt && now - Date.parse(topic.createdAt) < 10 * 60_000;
   const pending = starting || estimate?.state === "pending";

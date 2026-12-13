@@ -71,3 +71,34 @@ describe("backfillCheck", () => {
     expect(backfillCheck("t1", [run("later", false)])).toBeNull();
   });
 });
+
+describe("activityEstimate with a batched look-back", () => {
+  const now = check({ queued: 10, assessed: 10, developments: 6, highlyRelevant: 1, batched: 18 });
+  const later = check({ backfill: false, queued: 18, deferred: 0, assessed: 17, developments: 4, highlyRelevant: 2, finalFailures: 1, failedAssessments: 0 });
+
+  it("says how many more are being read while the batch is pending", () => {
+    const a = activityEstimate(now, done, { run: { status: "evaluating" }, check: later });
+    expect(a.coverage).toContain("18 more candidates are being read now");
+    expect(a.headline).toBe("At least 6 relevant papers in the past 90 days, 1 highly relevant");
+  });
+
+  it("adds the batch's results once collected, and names what was not assessed", () => {
+    const a = activityEstimate(now, done, { run: { status: "complete" }, check: later });
+    expect(a.assessed).toBe(27);
+    expect(a.headline).toBe("At least 10 relevant papers in the past 90 days, 3 highly relevant");
+    expect(a.coverage).toContain("1 candidate was not assessed");
+    expect(a.coverage).not.toContain("being read now");
+  });
+
+  it("says a failed batch will be retried, never that nothing was found", () => {
+    const a = activityEstimate(now, done, { run: { status: "failed" }, check: later });
+    expect(a.coverage).toContain("18 more candidates could not be read in this look-back and will be retried");
+  });
+
+  it("links the batch run to its look-back", () => {
+    const run = (o: Partial<RunRecord>): RunRecord => ({ id: "r", userId: "u", mode: "onboarding", status: "complete", diagnostics: { topicOrder: ["t1"], topics: [] }, batchId: null, error: null, createdAt: "", completedAt: null, ...o });
+    const lookback = run({ id: "r1", diagnostics: { topicOrder: ["t1"], topics: [now] } });
+    const batch = run({ id: "r2", status: "evaluating", batchId: "b", diagnostics: { topicOrder: ["t1"], topics: [later], deferredFrom: "r1" } });
+    expect(backfillCheck("t1", [batch, lookback])).toMatchObject({ run: { id: "r1" }, batch: { run: { id: "r2" } } });
+  });
+});

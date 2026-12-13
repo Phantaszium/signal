@@ -43,21 +43,41 @@ const DAY = 86_400_000;
 const plural = (n: number, one: string, many = `${one}s`) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
-/** The newest run that holds this topic's first look-back. */
-export function backfillCheck(topicId: string, runsNewestFirst: RunRecord[]): { run: RunRecord; check: TopicCheck } | null {
+export interface LookbackBatch {
+  run: Pick<RunRecord, "status">;
+  check: TopicCheck;
+}
+
+/**
+ * The newest run that holds this topic's first look-back, and the run that
+ * holds its batched part, if any (diagnostics.deferredFrom).
+ */
+export function backfillCheck(
+  topicId: string,
+  runsNewestFirst: RunRecord[],
+): { run: RunRecord; check: TopicCheck; batch?: LookbackBatch } | null {
   for (const run of runsNewestFirst) {
     const check = run.diagnostics.topics.find((c) => c.topicId === topicId && c.backfill);
-    if (check) return { run, check };
+    if (!check) continue;
+    const batchRun = runsNewestFirst.find((r) => r.diagnostics.deferredFrom === run.id);
+    const batchCheck = batchRun?.diagnostics.topics.find((c) => c.topicId === topicId);
+    return { run, check, ...(batchRun && batchCheck ? { batch: { run: batchRun, check: batchCheck } } : {}) };
   }
   return null;
 }
 
-export function activityEstimate(check: TopicCheck, run: Pick<RunRecord, "status">): ActivityEstimate {
+export function activityEstimate(check: TopicCheck, run: Pick<RunRecord, "status">, batch?: LookbackBatch): ActivityEstimate {
   const days = Math.round((Date.parse(check.window.to) - Date.parse(check.window.from)) / DAY);
+  // The batched part of the look-back counts once it has been collected.
+  const batchDone = batch?.run.status === "complete" ? batch.check : null;
+  const batchWaiting = batch && (batch.run.status === "running" || batch.run.status === "evaluating") ? (check.batched ?? batch.check.queued) : 0;
+  const batchFailed = batch?.run.status === "failed" ? (check.batched ?? batch.check.queued) : 0;
+  const finalFailures = (check.finalFailures ?? 0) + (batchDone?.finalFailures ?? 0);
+  const retrying = (check.failedAssessments ?? 0) + (batchDone?.failedAssessments ?? 0);
   const screened = check.triaged ?? 0;
-  const assessed = check.assessed ?? 0;
-  const relevant = check.developments ?? 0;
-  const highlyRelevant = check.highlyRelevant ?? 0;
+  const assessed = (check.assessed ?? 0) + (batchDone?.assessed ?? 0);
+  const relevant = (check.developments ?? 0) + (batchDone?.developments ?? 0);
+  const highlyRelevant = (check.highlyRelevant ?? 0) + (batchDone?.highlyRelevant ?? 0);
   const unread = check.deferred ?? 0;
   const incomplete = Object.values(check.sources).some((s) => s?.status === "failed");
   const state = run.status === "running" || run.status === "evaluating" ? "pending" : run.status === "failed" ? "failed" : "ready";
@@ -90,7 +110,21 @@ export function activityEstimate(check: TopicCheck, run: Pick<RunRecord, "status
             unread
               ? `. ${plural(unread, "lower-ranked candidate")} ${unread === 1 ? "was" : "were"} not read, so there may be more relevant work than this`
               : ""
-          }.${incomplete ? " Some sources could not be searched, so this is a partial picture." : ""}`;
+          }.${
+            batchWaiting
+              ? ` ${plural(batchWaiting, "more candidate is", "more candidates are")} being read now; ${batchWaiting === 1 ? "it appears" : "they appear"} here after the next daily processing, usually within a day.`
+              : ""
+          }${
+            batchFailed
+              ? ` ${plural(batchFailed, "more candidate")} could not be read in this look-back and will be retried in a later check.`
+              : ""
+          }${
+            retrying ? ` ${plural(retrying, "candidate")} could not be assessed for a technical reason and will be retried.` : ""
+          }${
+            finalFailures
+              ? ` ${plural(finalFailures, "candidate was", "candidates were")} not assessed (declined by the AI service's safety checks, or unreadable) and will not be retried automatically.`
+              : ""
+          }${incomplete ? " Some sources could not be searched, so this is a partial picture." : ""}`;
 
   const outlook =
     state !== "ready"

@@ -3,7 +3,7 @@ import "server-only";
 import { db } from "@/lib/supabase/admin";
 import type { RunDiagnostics, RunMode, RunRecord, RunStatus } from "@/lib/monitoring/types";
 
-interface RunRow {
+export interface RunRow {
   id: string;
   user_id: string;
   mode: RunMode;
@@ -15,8 +15,8 @@ interface RunRow {
   completed_at: string | null;
 }
 
-/** Runs from before per-topic diagnostics existed read as having none. */
-const toRun = (r: RunRow): RunRecord => ({
+/** Runs from before per-topic diagnostics existed read as having none. Exported for tests. */
+export const toRun = (r: RunRow): RunRecord => ({
   id: r.id,
   userId: r.user_id,
   mode: r.mode,
@@ -26,6 +26,9 @@ const toRun = (r: RunRow): RunRecord => ({
     topics: r.diagnostics?.topics ?? [],
     durationMs: r.diagnostics?.durationMs,
     aiFailure: r.diagnostics?.aiFailure,
+    // Links the batched part of a look-back to its run; dropping it moved the
+    // topic's monitoring window when the batch was collected.
+    ...(r.diagnostics?.deferredFrom ? { deferredFrom: r.diagnostics.deferredFrom } : {}),
   },
   batchId: r.batch_id,
   error: r.error,

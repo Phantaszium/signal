@@ -17,9 +17,11 @@ import type { MonitoringTopic, Publication, StudentProfile } from "@/lib/types";
  * Recall comes first. A missed important paper costs the product far more
  * than an extra full assessment, so:
  *   - the screen may answer "uncertain", and is told to when in doubt;
- *   - "uncertain", a refusal or an unreadable answer passes the record on. With
+ *   - "uncertain" or an unreadable answer passes the record on. With
  *     SIGNAL_ESCALATION=on, a stronger model decides those instead (and if it
  *     is unsure too, the record passes);
+ *   - a safety refusal stops the record: it is recorded as declined and is
+ *     never passed to another model;
  *   - a sample of rejections is assessed anyway (inScreenAudit);
  *   - transient errors pass the record on (fail open). Blocking errors (no
  *     credit, bad key, spending limit) stop the run instead.
@@ -67,6 +69,12 @@ export interface TriageVerdict {
   failedOpen?: AiErrorKind;
   /** Ruled out by the screen but assessed anyway, to measure the screen's false rejections. */
   audit?: boolean;
+  /**
+   * The screening model declined the record (a safety refusal). It is not
+   * passed on, escalated or audited: a refusal is never routed to another
+   * model. The record is stored as screened out, with this reason.
+   */
+  declined?: boolean;
 }
 
 /**
@@ -99,6 +107,7 @@ export function storedTriage(v: TriageVerdict) {
     escalated: v.escalated,
     ...(v.failedOpen ? { failedOpen: v.failedOpen } : {}),
     ...(v.audit ? { audit: true } : {}),
+    ...(v.declined ? { declined: true } : {}),
   };
 }
 
@@ -130,10 +139,8 @@ async function screen(
       messages: [{ role: "user" as const, content: `${context}\n\n${recordText(pub)}` }],
       output_config: { effort: "low" as const, format: zodOutputFormat(triageSchema) },
     };
-    // Haiku has no server-side refusal fallback; Sonnet does.
-    const message = model.startsWith("claude-haiku")
-      ? await anthropic().messages.create(request)
-      : await anthropic().beta.messages.create({ ...request, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
+    // No refusal fallback: a declined screen is reported, never routed to another model.
+    const message = await anthropic().messages.create(request, { maxRetries: 3 });
     const usage = usageOf(message.usage);
     const text = [...message.content].reverse().find((b) => b.type === "text");
     const parsed =
@@ -165,6 +172,10 @@ const safeJson = (s: string): unknown => {
  */
 export function decide(first: ScreenResult, second: ScreenResult | null): TriageOutcome {
   if (!first.ok && BLOCKING_KINDS.has(first.kind)) return { ok: false, kind: first.kind };
+  if (!first.ok && first.kind === "declined") return { ok: true, verdict: declinedVerdict([TRIAGE_MODEL]) };
+  if (second && !second.ok && second.kind === "declined") {
+    return { ok: true, verdict: { ...declinedVerdict(first.ok ? [first.model] : []), escalated: true, firstDecision: first.ok ? first.decision : null } };
+  }
   if (first.ok && first.decision !== "uncertain") {
     return {
       ok: true,
@@ -222,6 +233,19 @@ export function decide(first: ScreenResult, second: ScreenResult | null): Triage
   };
 }
 
+function declinedVerdict(models: string[]): TriageVerdict {
+  return {
+    decision: "uncertain",
+    pass: false,
+    relevanceKind: null,
+    reason: "The screening model declined to read this record, so it was not assessed.",
+    models,
+    escalated: false,
+    firstDecision: null,
+    declined: true,
+  };
+}
+
 /** One model's screen of one record, without the escalation policy. For benchmarks. */
 export async function screenWith(
   model: string,
@@ -243,7 +267,7 @@ export async function triage(
   const context = topicsBlock(topics, student);
   const first = await screen(TRIAGE_MODEL, "triage", context, pub, meta);
   if (first.ok && first.decision !== "uncertain") return decide(first, null);
-  if (!first.ok && BLOCKING_KINDS.has(first.kind)) return decide(first, null);
+  if (!first.ok && (BLOCKING_KINDS.has(first.kind) || first.kind === "declined")) return decide(first, null);
   // Escalation off: uncertain passes; a failed screen fails open.
   if (!escalationEnabled()) return decide(first, null);
   const second = await screen(ESCALATION_MODEL, "escalation", context, pub, meta);

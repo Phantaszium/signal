@@ -27,12 +27,25 @@ describe("triage policy", () => {
     });
   });
 
-  it("without escalation, passes uncertain answers and fails open on errors", () => {
+  it("without escalation, passes uncertain answers and fails open on technical errors", () => {
     const unsure = decide(answer("uncertain"), null);
     expect(unsure.ok && unsure.verdict).toMatchObject({ pass: true, decision: "uncertain", escalated: false, firstDecision: "uncertain" });
     expect(unsure.ok && unsure.verdict.failedOpen).toBeUndefined();
-    const failed = decide(failure("declined"), null);
-    expect(failed.ok && failed.verdict).toMatchObject({ pass: true, escalated: false, failedOpen: "declined" });
+    const failed = decide(failure("malformed"), null);
+    expect(failed.ok && failed.verdict).toMatchObject({ pass: true, escalated: false, failedOpen: "malformed" });
+  });
+
+  it("never passes a safety refusal on to another model", () => {
+    const declined = decide(failure("declined"), null);
+    expect(declined.ok && declined.verdict).toMatchObject({ pass: false, declined: true, escalated: false });
+    expect(declined.ok && declined.verdict.failedOpen).toBeUndefined();
+    // Even if a second answer exists, a first-model refusal is final.
+    const withSecond = decide(failure("declined"), answer("relevant", "claude-sonnet-5-5"));
+    expect(withSecond.ok && withSecond.verdict).toMatchObject({ pass: false, declined: true });
+    // A refusal by the escalation model is final too.
+    const second = decide(answer("uncertain"), failure("declined"));
+    expect(second.ok && second.verdict).toMatchObject({ pass: false, declined: true });
+    expect(declined.ok && storedTriage(declined.verdict)).toMatchObject({ declined: true });
   });
 
   it("passes a record the stronger model is still unsure about", () => {
@@ -40,8 +53,8 @@ describe("triage policy", () => {
     expect(unsure.ok && unsure.verdict.pass).toBe(true);
   });
 
-  it("escalates a refusal or unreadable answer, and fails open if the stronger model fails too", () => {
-    const escalated = decide(failure("declined"), answer("relevant", "claude-sonnet-5-5"));
+  it("escalates an unreadable answer, and fails open if the stronger model fails too", () => {
+    const escalated = decide(failure("malformed"), answer("relevant", "claude-sonnet-5-5"));
     expect(escalated.ok && escalated.verdict).toMatchObject({ pass: true, escalated: true });
     const both = decide(failure("malformed"), failure("rate_limited"));
     expect(both.ok && both.verdict).toMatchObject({ pass: true, failedOpen: "rate_limited" });

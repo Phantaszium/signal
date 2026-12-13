@@ -171,6 +171,8 @@ export async function usageReport(days = 7): Promise<UsageReport> {
         .select("workflow, stage, model, status, error_kind, user_id, input_tokens, output_tokens, cost_usd")
         .gte("created_at", since)
         .neq("stage", "admin_alert")
+        // In-flight spending reservations are estimates, not usage.
+        .neq("status", "reserved")
         .order("id", { ascending: true })
         .range(from, from + 999);
       if (error) {

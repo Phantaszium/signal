@@ -138,23 +138,35 @@ export const BUDGET = {
 };
 
 /**
+ * A direct call's reservation stops counting after this, in case the process
+ * died before releasing it. Batch reservations last until the batch is
+ * collected (or 24 hours), because the money is committed until then.
+ */
+const RESERVATION_TTL_MS = 15 * 60_000;
+
+/**
  * Spend since `since`, overall or for one user, calculated from recorded
- * token usage at list API rates (not billing data). 0 before migration 0006.
+ * token usage at list API rates (not billing data), plus the estimates of
+ * work in flight (reservations). 0 before migration 0006.
  */
 export async function spentSince(since: Date, userId?: string): Promise<number> {
   let total = 0;
+  const staleBefore = Date.now() - RESERVATION_TTL_MS;
   try {
     for (let from = 0; ; from += 1000) {
       let q = db()
         .from("ai_usage")
-        .select("cost_usd")
+        .select("cost_usd, status, batch, created_at")
         .gte("created_at", since.toISOString())
         .order("id", { ascending: true })
         .range(from, from + 999);
       if (userId) q = q.eq("user_id", userId);
       const { data, error } = await q;
       if (error) throw error;
-      for (const r of data ?? []) total += Number(r.cost_usd) || 0;
+      for (const r of data ?? []) {
+        if (r.status === "reserved" && !r.batch && Date.parse(r.created_at) < staleBefore) continue;
+        total += Number(r.cost_usd) || 0;
+      }
       if (!data || data.length < 1000) return total;
     }
   } catch (error) {
@@ -165,7 +177,7 @@ export async function spentSince(since: Date, userId?: string): Promise<number> 
 
 export type BudgetCheck = { ok: true } | { ok: false; scope: "global" | "user"; spent: number; limit: number };
 
-/** Whether `estimateUsd` more spend fits today's limits. */
+/** Whether `estimateUsd` more spend fits today's limits (no reservation; for display and tests). */
 export async function checkBudget(estimateUsd: number, userId?: string): Promise<BudgetCheck> {
   const since = new Date(Date.now() - 86_400_000);
   const global = await spentSince(since);
@@ -177,25 +189,108 @@ export async function checkBudget(estimateUsd: number, userId?: string): Promise
   return { ok: true };
 }
 
+export type Reservation =
+  | { ok: true; release: () => Promise<void> }
+  | { ok: false; scope: "global" | "user"; spent: number; limit: number };
+
+/**
+ * Reserve `estimateUsd` of today's limits before sending AI work. The
+ * estimate is written first and the limits checked afterwards, including
+ * every other reservation in flight, so concurrent requests (several people,
+ * the sweep's parallel accounts, overlapping server instances) cannot each
+ * pass the check and together overspend: near the limit they block instead.
+ * Release once the real usage is recorded; a batch reservation (`batch`,
+ * with its `runId`) is released when the batch is collected
+ * (releaseRunReservations).
+ *
+ * `userId` is checked against the per-user limit unless `perUser` is false
+ * (admins: overall limit only).
+ */
+export async function reserveBudget(
+  estimateUsd: number,
+  meta: CallMeta,
+  opts: { perUser?: boolean; batch?: boolean } = {},
+): Promise<Reservation> {
+  const since = new Date(Date.now() - 86_400_000);
+  let id: number | null = null;
+  try {
+    const { data, error } = await db()
+      .from("ai_usage")
+      .insert({
+        user_id: meta.userId ?? null,
+        topic_id: meta.topicId ?? null,
+        run_id: meta.runId ?? null,
+        publication_id: meta.publicationId ?? null,
+        workflow: meta.workflow,
+        stage: meta.stage,
+        model: "reservation",
+        batch: Boolean(opts.batch),
+        cost_usd: Number(estimateUsd.toFixed(6)),
+        status: "reserved",
+      })
+      .select("id")
+      .single();
+    if (error) throw error;
+    id = data.id as number;
+  } catch (error) {
+    // Before migration 0006 there is nowhere to reserve: fall back to a plain check.
+    if (!isSchemaMissing(error as { code?: string })) warn(error);
+  }
+  const release = async () => {
+    if (id === null) return;
+    const { error } = await db().from("ai_usage").delete().eq("id", id).eq("status", "reserved");
+    if (error) warn(error);
+  };
+  // With the reservation written, the totals include it.
+  const own = id === null ? estimateUsd : 0;
+  const global = await spentSince(since);
+  if (global + own > BUDGET.dailyUsd) {
+    await release();
+    return { ok: false, scope: "global", spent: global - (estimateUsd - own), limit: BUDGET.dailyUsd };
+  }
+  if (meta.userId && opts.perUser !== false) {
+    const mine = await spentSince(since, meta.userId);
+    if (mine + own > BUDGET.userDailyUsd) {
+      await release();
+      return { ok: false, scope: "user", spent: mine - (estimateUsd - own), limit: BUDGET.userDailyUsd };
+    }
+  }
+  return { ok: true, release };
+}
+
+/** Release the batch reservations of a run, once its batch is collected or abandoned. */
+export async function releaseRunReservations(runId: string): Promise<void> {
+  const { error } = await db().from("ai_usage").delete().eq("run_id", runId).eq("status", "reserved");
+  if (error && !isSchemaMissing(error)) warn(error);
+}
+
 export const SPENDING_LIMIT_MESSAGE =
   "PaperPuffin has reached today's AI spending limit. Try again tomorrow; everything you've saved is still in My Library.";
 
 /**
- * Spending check for AI work a person asks for directly (explanations, study
- * guides, term suggestions, topic strategies). Admins are held to the overall
- * limit only, as in monitoring runs. A blocked request is recorded, so the
- * admin cost report shows it.
+ * Run AI work a person asks for directly (explanations, study guides, term
+ * suggestions, topic strategies) inside the spending limits. Admins are held
+ * to the overall limit only, as in monitoring runs. Returns null when the
+ * limit is reached; the block is recorded, so the admin cost report shows it.
  */
-export async function allowOnDemand(
+export async function withinOnDemandBudget<T>(
   meta: Omit<CallMeta, "stage"> & { stage?: CallMeta["stage"] },
   estimateUsd: number,
-  isAdmin = false,
-): Promise<boolean> {
-  const budget = await checkBudget(estimateUsd, isAdmin ? undefined : (meta.userId ?? undefined));
-  if (budget.ok) return true;
-  console.warn(`[paperpuffin:budget] ${JSON.stringify({ workflow: meta.workflow, user: meta.userId, scope: budget.scope, spent: budget.spent, limit: budget.limit })}`);
-  await recordUsage([{ ...meta, stage: meta.stage ?? "generation", model: "none", ok: false, errorKind: "budget_exceeded" }]);
-  return false;
+  isAdmin: boolean,
+  work: () => Promise<T>,
+): Promise<T | null> {
+  const full: CallMeta = { ...meta, stage: meta.stage ?? "generation" };
+  const reservation = await reserveBudget(estimateUsd, full, { perUser: !isAdmin });
+  if (!reservation.ok) {
+    console.warn(`[paperpuffin:budget] ${JSON.stringify({ workflow: meta.workflow, user: meta.userId, scope: reservation.scope, spent: reservation.spent, limit: reservation.limit })}`);
+    await recordUsage([{ ...full, model: "none", ok: false, errorKind: "budget_exceeded" }]);
+    return null;
+  }
+  try {
+    return await work();
+  } finally {
+    await reservation.release();
+  }
 }
 
 /**

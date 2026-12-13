@@ -25,6 +25,9 @@ import type {
  * only from the record it is given.
  */
 
+/** Shown when the AI service's safety checks decline a request. It is not retried on another model. */
+const DECLINED = "The AI service declined this request, so PaperPuffin can't help with it automatically.";
+
 type AiResult<T> = { ok: true; value: T } | { ok: false; reason: string };
 
 function failure(error: unknown): { ok: false; reason: string } {
@@ -42,7 +45,15 @@ async function track(
   started: number,
   result: { message?: Parameters<typeof responseUsageRows>[1]; error?: unknown },
 ): Promise<void> {
-  const final = { ok: !result.error, errorKind: result.error ? classifyAiError(result.error) : undefined, latencyMs: Date.now() - started };
+  const stop = (result.message as { stop_reason?: string | null } | undefined)?.stop_reason;
+  const errorKind = result.error
+    ? classifyAiError(result.error)
+    : stop === "refusal"
+      ? ("declined" as const)
+      : stop === "max_tokens"
+        ? ("malformed" as const)
+        : undefined;
+  const final = { ok: !errorKind, errorKind, latencyMs: Date.now() - started };
   await recordUsage(
     result.message
       ? responseUsageRows({ ...meta, stage: "generation" }, result.message, model, final)
@@ -109,18 +120,17 @@ export async function suggestSearchTerms(
   const started = Date.now();
   const meta = { workflow: "terms" as const, userId };
   try {
-    // Server-side fallbacks: pathogen and resistance research is sometimes declined.
-    const message = await anthropic().beta.messages.create({
+    // A declined request is reported, never sent to another model.
+    const message = await anthropic().messages.create({
       model: env.model(),
       max_tokens: 4000,
       system: TERMS_PROMPT,
       messages: [{ role: "user", content: `<description>\n${description.slice(0, 5000)}\n</description>` }],
       output_config: { effort: "low", format: zodOutputFormat(termsSchema) },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
     });
     await track(meta, env.model(), started, { message });
     const parsed = termsSchema.safeParse(readJson(message));
+    if (message.stop_reason === "refusal") return { ok: false, reason: DECLINED };
     if (!parsed.success) return { ok: false, reason: "The suggestions came back malformed. Try again." };
     return { ok: true, value: tidySuggestedTerms(parsed.data) };
   } catch (error) {
@@ -177,7 +187,7 @@ export async function generateGuide(
   const started = Date.now();
   const meta = { workflow: "guide" as const, userId: context.userId, publicationId: pub.id };
   try {
-    const message = await anthropic().beta.messages.create({
+    const message = await anthropic().messages.create({
       model: env.model(),
       max_tokens: 12000,
       system: [
@@ -199,11 +209,10 @@ export async function generateGuide(
         },
       ],
       output_config: { effort: "medium", format: zodOutputFormat(guideSchema) },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
     });
     await track(meta, env.model(), started, { message });
     const parsed = guideSchema.safeParse(readJson(message));
+    if (message.stop_reason === "refusal") return { ok: false, reason: DECLINED };
     if (!parsed.success) return { ok: false, reason: "The study guide came back malformed. Try again." };
     return {
       ok: true,

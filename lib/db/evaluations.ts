@@ -112,7 +112,7 @@ export async function upsertPublications(pubs: Publication[]): Promise<void> {
 
 export interface AssessedKey {
   publicationId: string;
-  status: "done" | "pending" | "screened";
+  status: "done" | "pending" | "screened" | "failed";
   topicId: string | null;
   createdAt: string;
 }
@@ -133,8 +133,11 @@ export async function assessedKeys(
       .from("evaluations")
       .select("publication_id, status, topic_id, created_at, publications!inner(doi)")
       .eq("user_id", userId)
-      // Screened-out records count as seen: the cheap screen is not re-run daily.
-      .in("status", ["done", "pending", "screened"])
+      // Screened-out records count as seen: the cheap screen is not re-run
+      // daily. So do final failures (lib/ai/failures.ts TERMINAL_KINDS): a
+      // safety refusal is not re-sent every day, nor is a request that cannot
+      // succeed. Transient failures are left out, so a later check retries them.
+      .or("status.in.(done,pending,screened),and(status.eq.failed,or(error.like.declined*,error.like.invalid_request*,error.like.malformed*))")
       .order("publication_id")
       .range(from, from + 999);
     if (error) throw error;

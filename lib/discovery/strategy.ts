@@ -4,7 +4,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { anthropic } from "@/lib/ai/evaluate";
 import { deriveStrategy, normalizeAngles, profileHash, type SearchStrategy } from "@/lib/discovery/angles";
-import { allowOnDemand, classifyAiError, recordUsage, responseUsageRows } from "@/lib/ai/usage";
+import { classifyAiError, recordUsage, responseUsageRows, withinOnDemandBudget } from "@/lib/ai/usage";
 import { ESTIMATE } from "@/lib/monitoring/cost";
 import { env } from "@/lib/env";
 import type { TopicProfile } from "@/lib/types";
@@ -66,27 +66,34 @@ export async function generateStrategy(
 ): Promise<SearchStrategy> {
   const fallback = deriveStrategy(profile);
   if (!process.env.ANTHROPIC_API_KEY) return fallback;
-  const started = Date.now();
   const meta = { workflow: "strategy" as const, stage: "generation" as const, userId: opts.userId, topicId: opts.topicId };
   // Over the spending limit, the angles derived from the terms are used and
   // the AI strategy is written on a later run.
-  if (!(await allowOnDemand(meta, ESTIMATE.strategy))) return fallback;
+  const written = await withinOnDemandBudget(meta, ESTIMATE.strategy, false, () => writeStrategy(profile, opts, meta, fallback));
+  return written ?? fallback;
+}
+
+async function writeStrategy(
+  profile: TopicProfile,
+  opts: { context?: string; timeoutMs?: number },
+  meta: { workflow: "strategy"; stage: "generation"; userId?: string; topicId?: string },
+  fallback: SearchStrategy,
+): Promise<SearchStrategy> {
+  const started = Date.now();
   const fellBack = (reason: string) => {
     console.warn(`[paperpuffin:strategy] falling back to derived angles: ${reason}`);
     return fallback;
   };
   try {
-    // Legitimate pathogen and antibiotic-resistance research is sometimes
-    // declined; server-side fallbacks retry it on another model in the same call.
-    const message = await anthropic().beta.messages.create(
+    // A declined request is not sent to another model: the strategy falls
+    // back to angles derived from the student's own terms.
+    const message = await anthropic().messages.create(
       {
         model: env.model(),
         max_tokens: 4000,
         system: STRATEGY_PROMPT,
         messages: [{ role: "user", content: `<topic>\n${topicText(profile, opts.context)}\n</topic>` }],
         output_config: { effort: "low", format: zodOutputFormat(strategySchema) },
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
       },
       { timeout: opts.timeoutMs ?? 30_000, maxRetries: 1 },
     );

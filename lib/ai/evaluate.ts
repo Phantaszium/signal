@@ -110,11 +110,21 @@ export function parseEvaluation(
   };
 }
 
+/** Unreadable answers (invalid JSON, schema mismatch, truncation) are retried this many times on the same model. */
+const MALFORMED_RETRIES = 1;
+
 /**
  * Evaluate one item now. Used for manual checks, where the user is waiting.
- * Server-side fallbacks let a refused request be retried on another model
- * inside the same call instead of failing the item. Usage and failures are
- * recorded against `meta`.
+ *
+ * Failures are kept apart:
+ *   - rate limits, overload and network errors: retried by the SDK with
+ *     backoff (maxRetries), then reported as transient so the record is
+ *     tried again in a later check;
+ *   - an unreadable answer: retried once on the same model, then reported;
+ *   - a safety refusal: reported as "declined" and never sent to another
+ *     model or retried;
+ *   - credit, key and spending-limit failures: reported as blocking.
+ * Usage and failures are recorded against `meta`.
  */
 export async function evaluateNow(
   topics: MonitoringTopic[],
@@ -122,31 +132,28 @@ export async function evaluateNow(
   student?: StudentProfile,
   meta: Omit<CallMeta, "stage" | "publicationId"> = { workflow: "monitoring" },
 ): Promise<EvaluationOutcome> {
-  const started = Date.now();
   const params = evaluationParams(topics, pub, student);
-  let outcome: EvaluationOutcome;
-  let model = params.model;
-  try {
-    const message = await anthropic().beta.messages.create({
-      ...params,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-    });
-    model = message.model;
-    outcome = parseEvaluation(message, topics.map((t) => t.id));
-    await recordUsage(
-      responseUsageRows({ ...meta, stage: "assessment", publicationId: pub.id }, message, params.model, {
-        ok: outcome.ok,
-        errorKind: outcome.ok ? undefined : outcome.kind,
-        latencyMs: Date.now() - started,
-      }),
-    );
-    return outcome;
-  } catch (error) {
-    const kind = classifyAiError(error);
-    await recordUsage([{ ...meta, stage: "assessment", publicationId: pub.id, model, ok: false, errorKind: kind, latencyMs: Date.now() - started }]);
-    return { ok: false, reason: error instanceof Error ? error.message.slice(0, 200) : "network error", kind };
+  let outcome: EvaluationOutcome = { ok: false, reason: "not attempted", kind: "malformed" };
+  for (let attempt = 0; attempt <= MALFORMED_RETRIES; attempt++) {
+    const started = Date.now();
+    try {
+      const message = await anthropic().messages.create(params, { maxRetries: 3 });
+      outcome = parseEvaluation(message, topics.map((t) => t.id));
+      await recordUsage(
+        responseUsageRows({ ...meta, stage: "assessment", publicationId: pub.id }, message, params.model, {
+          ok: outcome.ok,
+          errorKind: outcome.ok ? undefined : outcome.kind,
+          latencyMs: Date.now() - started,
+        }),
+      );
+    } catch (error) {
+      const kind = classifyAiError(error);
+      await recordUsage([{ ...meta, stage: "assessment", publicationId: pub.id, model: params.model, ok: false, errorKind: kind, latencyMs: Date.now() - started }]);
+      return { ok: false, reason: error instanceof Error ? error.message.slice(0, 200) : "network error", kind };
+    }
+    if (outcome.ok || outcome.kind !== "malformed") return outcome;
   }
+  return outcome;
 }
 
 /** Run `task` over `items` with at most `limit` in flight. */

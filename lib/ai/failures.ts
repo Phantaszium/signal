@@ -14,6 +14,20 @@ export type AiErrorKind =
   | "malformed"
   | "budget_exceeded";
 
+/**
+ * Technical failures worth trying again: the SDK retries them with backoff
+ * during the call, the finalize job retries batch items once directly, and
+ * a record that still failed is picked up by a later check.
+ */
+export const TRANSIENT_KINDS: ReadonlySet<AiErrorKind> = new Set(["rate_limited", "overloaded", "network"]);
+
+/**
+ * Final for this record: never retried automatically. A safety refusal is
+ * not sent to another model; a request we built wrongly will fail again; an
+ * answer still unreadable after its retry is not paid for again.
+ */
+export const TERMINAL_KINDS: ReadonlySet<AiErrorKind> = new Set(["declined", "invalid_request", "malformed"]);
+
 /** Failures that will hit every call until someone fixes them; stop sending work. */
 export const BLOCKING_KINDS: ReadonlySet<AiErrorKind> = new Set(["no_credit", "auth", "budget_exceeded"]);
 
@@ -26,7 +40,7 @@ export const AI_FAILURE_COPY: Record<AiErrorKind, string> = {
   overloaded: "The paper-reading service was overloaded, so some candidates were not assessed.",
   invalid_request: "Some candidates could not be assessed because of an error on our side.",
   network: "The paper-reading service could not be reached, so some candidates were not assessed.",
-  declined: "Some candidates were declined by the paper-reading service.",
+  declined: "Some candidates were declined by the paper-reading service's safety checks and were not assessed.",
   malformed: "Some assessments came back unreadable.",
 };
 

@@ -12,6 +12,7 @@ import {
 } from "@/components/research/ProfileFields";
 import { TagField } from "@/components/topics/TagField";
 import { Button, cx } from "@/components/ui/primitives";
+import { fallbackTopicName } from "@/lib/ai/terms";
 import { completeOnboardingAction, suggestTermsAction } from "@/lib/profile/actions";
 import { EMPTY_STUDENT_PROFILE } from "@/lib/profile/student";
 import type { StudentProfile } from "@/lib/types";
@@ -68,12 +69,13 @@ export function Onboarding({ email }: { email: string }) {
       });
       setSuggested(true);
       if (!r.ok) {
+        setTerms((t) => ({ ...t, program: t.program || fallbackTopicName(student.researchQuestion) }));
         setNote(`${r.error} You can add terms yourself below.`);
         return;
       }
       const merge = (a: string[], b: string[]) => [...new Set([...a, ...b])];
       setTerms((t) => ({
-        program: t.program || r.value.topicName || student.researchQuestion.slice(0, 120),
+        program: t.program || r.value.topicName || fallbackTopicName(student.researchQuestion),
         keywords: merge(t.keywords, r.value.keywords),
         synonyms: merge(t.synonyms, r.value.synonyms),
         genes: merge(t.genes, r.value.genes),
@@ -87,7 +89,6 @@ export function Onboarding({ email }: { email: string }) {
   const goTo = (next: number) => {
     setError(null);
     if (next === 2 && !suggested && (student.researchQuestion.trim() || student.projectDescription.trim())) {
-      if (!terms.program) setT("program", student.researchQuestion.trim().slice(0, 120));
       suggest();
     }
     setStep(next);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tidySuggestedTerms, type TermLists } from "@/lib/ai/terms";
+import { fallbackTopicName, tidySuggestedTerms, type TermLists } from "@/lib/ai/terms";
 
 const base: TermLists = {
   topicName: "Hemoglobin Oxygenation",
@@ -40,5 +40,17 @@ describe("tidySuggestedTerms", () => {
     });
     expect(out.keywords).toEqual(["Bohr effect"]);
     expect(out.diseases).toHaveLength(3);
+  });
+});
+
+describe("fallbackTopicName", () => {
+  it("keeps a short question as the name, without the question mark", () => {
+    expect(fallbackTopicName("How do phages evade CRISPR?")).toBe("How do phages evade CRISPR");
+  });
+
+  it("cuts a long question at a word boundary, at most 60 characters plus an ellipsis", () => {
+    const name = fallbackTopicName("How does Vibrio natriegens evolve resistance to spectinomycin, and at what fitness cost?");
+    expect(name).toBe("How does Vibrio natriegens evolve resistance to…");
+    expect(name.length).toBeLessThanOrEqual(61);
   });
 });

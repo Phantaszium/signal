@@ -15,6 +15,19 @@ export interface TermLists {
   techniques: string[];
 }
 
+/**
+ * A short topic name from the research question, for when the AI name is
+ * unavailable: no trailing question mark, cut at a word boundary to at most
+ * 60 characters. The full question is kept in the topic description.
+ */
+export function fallbackTopicName(question: string): string {
+  const q = question.trim().replace(/\s+/g, " ").replace(/[?.!]+$/, "");
+  if (q.length <= 60) return q;
+  const cut = q.slice(0, 60);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > 20 ? cut.slice(0, space) : cut).replace(/[,;:]$/, "")}…`;
+}
+
 /** Organisms that never narrow a search: most of PubMed is about humans. */
 const UNNARROWING_ORGANISMS = new Set(["homo sapiens", "human", "humans", "h. sapiens"]);
 

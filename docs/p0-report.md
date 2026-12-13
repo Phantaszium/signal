@@ -236,7 +236,7 @@ unread-candidate caveat.
 * **Exact versions to apply** (SHA-256 of the committed files):
   `0005_hybrid_discovery.sql` `0ee2cb3c…95fb60`,
   `0006_p0_briefings_costs_pilot.sql` `41106cb4…061b80`,
-  `0006c_default_smart_briefings.sql` `306079af…c816f3`; rollbacks
+  `0006c_default_smart_briefings.sql` `306079af…8816f3`; rollbacks
   `0006_rollback.sql` `94a960eb…2663`, `0005_rollback.sql` `d8077844…0f9f`.
 * **Backup before applying (taken 2026-11-30 17:32 UTC).** A logical backup of
   every public table (9 tables, 377 rows) is in `.backups/prod-20261130T1732Z/`

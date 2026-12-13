@@ -71,6 +71,18 @@ export interface TopicCheck {
   belowFloor?: number;
   /** Candidates carried in from earlier runs' leftovers. */
   carriedIn?: number;
+  /**
+   * Eligible look-back candidates sent to the half-price batch instead of
+   * being assessed while the student waits; collected by the daily finalize.
+   */
+  batched?: number;
+  /**
+   * Assessments that failed for good (safety refusal, invalid request,
+   * unreadable after a retry). Counted in failedKinds, but not in
+   * failedAssessments: they are not retried, so they do not leave the topic
+   * unchecked.
+   */
+  finalFailures?: number;
   /** Candidates over this run's limit, carried forward to the next run. */
   carriedOut?: number;
   /** Highest ranking score among candidates left unassessed. */
@@ -126,6 +138,12 @@ export interface RunDiagnostics {
    * assess", never as "nothing relevant".
    */
   aiFailure?: { kind: string; count: number };
+  /**
+   * Set on the run that holds the batched part of an onboarding look-back:
+   * the id of the look-back run it came from. Its completion does not move
+   * the topic's monitoring window.
+   */
+  deferredFrom?: string;
 }
 
 /** "onboarding": a new topic's first 90-day look-back, started when it is created. */

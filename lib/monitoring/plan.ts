@@ -191,3 +191,25 @@ export function allocateCandidates(
   const deferred = new Map([...leftover].map(([id, list]) => [id, list.length]));
   return { chosen, deferred, leftover, duplicates };
 }
+
+/** Papers a new topic's look-back assesses while the student waits; the rest go to the batch. */
+export const LOOKBACK_IMMEDIATE = 10;
+
+/**
+ * Split a look-back's eligible candidates (those the screen passed, within
+ * the assessment budget) into the ones assessed now and the ones sent to the
+ * half-price batch. Priority: what the screen called relevant, then what it
+ * was unsure about, then screen-audit samples; within each, the hybrid
+ * ranking score. Nothing is dropped: every candidate is in one of the lists.
+ */
+export function splitLookback<C extends Pick<Candidate, "prefilter" | "triage">>(
+  eligible: C[],
+  immediate = LOOKBACK_IMMEDIATE,
+): { now: C[]; later: C[] } {
+  const tier = (c: C) => (c.triage?.audit ? 2 : c.triage?.decision === "relevant" || !c.triage ? 0 : 1);
+  const ordered = eligible
+    .map((c, i) => ({ c, i }))
+    .sort((a, b) => tier(a.c) - tier(b.c) || b.c.prefilter - a.c.prefilter || a.i - b.i)
+    .map((x) => x.c);
+  return { now: ordered.slice(0, immediate), later: ordered.slice(immediate) };
+}

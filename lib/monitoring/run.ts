@@ -9,8 +9,9 @@ import {
   BLOCKING_KINDS,
   BUDGET,
   aiFailureKind,
-  checkBudget,
   recordUsage,
+  releaseRunReservations,
+  reserveBudget,
   type AiErrorKind,
 } from "@/lib/ai/usage";
 import { track } from "@/lib/analytics";
@@ -40,6 +41,7 @@ import {
   upsertPublications,
 } from "@/lib/db/evaluations";
 import { inScreenAudit, storedTriage, triage, triageEnabled, type TriageVerdict } from "@/lib/ai/triage";
+import { TERMINAL_KINDS, TRANSIENT_KINDS } from "@/lib/ai/failures";
 import { createRun, getRun, listOpenRuns, recentRuns, updateRun } from "@/lib/db/runs";
 import { restrictionActive } from "@/lib/test-restriction";
 import { claimInitialCheck, listTopics, markTopicsChecked, saveTopicStrategy, topicsByUser } from "@/lib/db/topics";
@@ -68,7 +70,7 @@ import { tfidfSimilarities, topicQueryText } from "@/lib/ranking/hybrid";
 import { costUsd, ESTIMATE } from "@/lib/monitoring/cost";
 import { diagnoseTopic } from "@/lib/monitoring/diagnosis";
 import { topicStatus } from "@/lib/monitoring/status";
-import { allocateCandidates, BACKFILL_DAYS, daysBefore, topicWindow, type Candidate } from "@/lib/monitoring/plan";
+import { allocateCandidates, BACKFILL_DAYS, daysBefore, LOOKBACK_IMMEDIATE, splitLookback, topicWindow, type Candidate } from "@/lib/monitoring/plan";
 import type { AngleCheck, RunDiagnostics, RunMode, RunRecord, SourceCheck, TopicCheck } from "@/lib/monitoring/types";
 import type { MonitoringTopic, Publication, SourceKey } from "@/lib/types";
 
@@ -108,8 +110,8 @@ const BACKFILL_CANDIDATES = Number(process.env.SIGNAL_BACKFILL_CANDIDATES) || 15
 const MANUAL_MAX = 30;
 /** Upper bound on one scheduled run per user, including first look-backs. */
 const SCHEDULED_MAX = 100;
-/** Declined batch items retried directly, per run, when finalizing. */
-const MAX_DECLINED_RETRIES = 20;
+/** Batch items that failed for a technical reason, retried directly once per run when finalizing. */
+const MAX_BATCH_RETRIES = 20;
 /** Minimum gap between manual runs for one user. */
 export const MANUAL_COOLDOWN_MS = 15 * 60_000;
 /** A manual run still open after this has died with its function. */
@@ -525,9 +527,10 @@ async function screenCandidates(
     for (const c of candidates.slice(opts.assessCap)) leftover.set(c.topicId, [...(leftover.get(c.topicId) ?? []), c]);
     return { toAssess, blocked: null };
   }
-  const budget = await checkBudget(
+  const budget = await reserveBudget(
     candidates.length * (await averageCost("triage", false, ESTIMATE.triage)),
-    account.isAdmin ? undefined : account.id,
+    { workflow: opts.workflow, stage: "triage", userId: account.id, runId: opts.runId },
+    { perUser: !account.isAdmin },
   );
   if (!budget.ok) return { toAssess: [], blocked: "budget_exceeded" };
 
@@ -541,7 +544,7 @@ async function screenCandidates(
             return outcome.ok ? outcome.verdict : null;
           },
         ),
-  );
+  ).finally(() => budget.release());
   if (blocked) return { toAssess: [], blocked };
 
   const toAssess: Candidate[] = [];
@@ -555,12 +558,13 @@ async function screenCandidates(
       if (v.failedOpen) check.screenFailedOpen = (check.screenFailedOpen ?? 0) + 1;
     }
     // A small sample of rejections is assessed anyway (see inScreenAudit).
-    if (!v.pass && inScreenAudit(c.publication.id)) v.audit = true;
+    // A declined record is never audited: that would send a refusal to the assessment model.
+    if (!v.pass && !v.declined && inScreenAudit(c.publication.id)) v.audit = true;
     if (!v.pass && !v.audit) {
       screenedOut.push({ c, v });
       if (check) {
         check.screenedOut = (check.screenedOut ?? 0) + 1;
-        const kind = v.relevanceKind ?? "unknown";
+        const kind = v.declined ? "declined" : (v.relevanceKind ?? "unknown");
         check.screenedKinds = { ...(check.screenedKinds ?? {}), [kind]: (check.screenedKinds?.[kind] ?? 0) + 1 };
       }
     } else if (toAssess.length < opts.assessCap || v.audit) {
@@ -635,6 +639,8 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
       for (const e of searched) {
         if (e.status === "failed") failedKinds[kindOfError(e.error)] = (failedKinds[kindOfError(e.error)] ?? 0) + 1;
       }
+      const isFinal = (e: { status: string; error: string | null }) =>
+        e.status === "failed" && TERMINAL_KINDS.has(kindOfError(e.error) as AiErrorKind);
       const cost = searched.reduce(
         (n, e) => n + (e.assessment?.usage ? costUsd(e.assessment.usage, e.assessment.model) : 0),
         0,
@@ -645,7 +651,8 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
         failedKinds,
         costUsd: Math.round(cost * 10000) / 10000,
         assessed: searched.filter((e) => e.status === "done").length,
-        failedAssessments: searched.filter((e) => e.status === "failed").length,
+        failedAssessments: searched.filter((e) => e.status === "failed" && !isFinal(e)).length,
+        finalFailures: searched.filter(isFinal).length,
         developments: filed.filter((e) => isDevelopment(e.assessment!, level)).length,
         highPriority: filed.filter((e) => isHighPriority(e.assessment!, level)).length,
         highlyRelevant: filed.filter((e) => e.assessment!.relevance.score >= 75).length,
@@ -677,8 +684,11 @@ async function completeRun(run: RunRecord, topicsList: MonitoringTopic[]): Promi
   });
   if (topKind && BLOCKING_KINDS.has(topKind as AiErrorKind)) await alertAdmins(topKind as AiErrorKind, `run ${run.id}`);
 
-  if (!allFailed) {
-    // Fully checked: every source answered and every candidate was assessed.
+  // The batched part of a look-back: the look-back run already marked the
+  // topic; this run's completion time must not move its monitoring window.
+  if (!allFailed && !run.diagnostics.deferredFrom) {
+    // Fully checked: every source answered and every candidate was assessed
+    // (or failed for good, which a later check would not change).
     const clean = diagnostics.topics.filter(
       (t) =>
         Object.values(t.sources).every((s) => s && s.status !== "failed") && !t.failedAssessments,
@@ -757,7 +767,7 @@ export async function failIfStale(run: RunRecord): Promise<boolean> {
   const stale =
     open &&
     ((run.mode === "manual" && age > STALE_MANUAL_MS) ||
-      (run.mode === "scheduled" && !run.batchId && age > STALE_UNSUBMITTED_MS));
+      ((run.mode === "scheduled" || run.mode === "onboarding") && !run.batchId && age > STALE_UNSUBMITTED_MS));
   if (!stale) return false;
   await abandonRun(run.id, "timed out", "The check took too long and was stopped. Nothing was marked as checked; try again.");
   log("run-stale", { run: run.id, user: run.userId, mode: run.mode });
@@ -766,6 +776,7 @@ export async function failIfStale(run: RunRecord): Promise<boolean> {
 
 /** Fail a run and its pending assessments. Its topics are not marked checked. */
 async function abandonRun(runId: string, itemReason: string, message: string, kind?: AiErrorKind): Promise<void> {
+  await releaseRunReservations(runId);
   for (const p of await pendingEvaluations(runId)) {
     await saveEvaluation(p.userId, p.publicationId, runId, { ok: false, reason: itemReason, kind });
   }
@@ -803,7 +814,7 @@ async function assessDirect(
 ): Promise<void> {
   if (!candidates.length) return;
   const estimate = candidates.length * (await averageCost("assessment", false, ESTIMATE.assessmentDirect));
-  const budget = await checkBudget(estimate, account.isAdmin ? undefined : account.id);
+  const budget = await reserveBudget(estimate, { workflow, stage: "assessment", userId: account.id, runId }, { perUser: !account.isAdmin });
   if (!budget.ok) {
     log("budget", { run: runId, user: account.id, scope: budget.scope, spent: budget.spent, limit: budget.limit });
     for (const c of candidates) {
@@ -813,13 +824,62 @@ async function assessDirect(
     return;
   }
   let blocked: AiErrorKind | null = null;
-  await mapWithConcurrency(candidates, 8, async (c) => {
-    const outcome: EvaluationOutcome = blocked
-      ? { ok: false, reason: "not sent after an earlier failure", kind: blocked }
-      : await evaluateNow(topicsList, c.publication, account.student, { workflow, userId: account.id, runId, topicId: c.topicId });
-    if (!outcome.ok && outcome.kind && BLOCKING_KINDS.has(outcome.kind)) blocked = outcome.kind;
-    await saveEvaluation(account.id, c.publication.id, runId, outcome);
-  });
+  try {
+    await mapWithConcurrency(candidates, 8, async (c) => {
+      const outcome: EvaluationOutcome = blocked
+        ? { ok: false, reason: "not sent after an earlier failure", kind: blocked }
+        : await evaluateNow(topicsList, c.publication, account.student, { workflow, userId: account.id, runId, topicId: c.topicId });
+      if (!outcome.ok && outcome.kind && BLOCKING_KINDS.has(outcome.kind)) blocked = outcome.kind;
+      await saveEvaluation(account.id, c.publication.id, runId, outcome);
+    });
+  } finally {
+    await budget.release();
+  }
+}
+
+/**
+ * Submit candidates as a Message Batch (half price) under `runId`, which
+ * must already exist. The batch's estimated cost is reserved against the
+ * spending limits until finalizeRuns collects it, so batches submitted in
+ * parallel cannot overspend together. Every candidate gets a pending row
+ * first, so none can go missing between submission and collection.
+ */
+async function submitRunBatch(
+  account: Account,
+  labelled: MonitoringTopic[],
+  toAssess: Candidate[],
+  runId: string,
+  workflow: "monitoring" | "onboarding",
+): Promise<{ ok: true; batchId: string } | { ok: false; kind: AiErrorKind }> {
+  const estimate = toAssess.length * (await averageCost("assessment", true, ESTIMATE.assessmentBatch));
+  const reservation = await reserveBudget(
+    estimate,
+    { workflow, stage: "assessment", userId: account.id, runId },
+    { perUser: !account.isAdmin, batch: true },
+  );
+  if (!reservation.ok) {
+    log("budget", { run: runId, user: account.id, scope: reservation.scope, spent: reservation.spent, limit: reservation.limit });
+    await recordUsage([{ workflow, stage: "assessment", userId: account.id, runId, model: env.model(), ok: false, errorKind: "budget_exceeded" }]);
+    return { ok: false, kind: "budget_exceeded" };
+  }
+  try {
+    // Batch custom ids allow only [A-Za-z0-9_-], up to 64 characters.
+    const compact = runId.replace(/-/g, "");
+    const requests: BatchRequest[] = toAssess.map((c, i) => ({
+      customId: `${compact}_${i}`,
+      topics: labelled,
+      publication: c.publication,
+      student: account.student,
+    }));
+    await upsertPublications(toAssess.map((c) => c.publication));
+    await insertPendingEvaluations(toAssess.map((c, i) => pendingRow(account.id, runId, c, requests[i].customId)));
+    const batchId = await submitBatch(requests);
+    await updateRun(runId, { status: "evaluating", batchId });
+    return { ok: true, batchId };
+  } catch (error) {
+    await reservation.release();
+    throw error;
+  }
 }
 
 /**
@@ -857,17 +917,36 @@ async function checkAndAssessNow(
   searched: MonitoringTopic[],
   labelled: MonitoringTopic[],
   runId: string,
-  opts: { cap: number; max: number; deadline: number; now: number; shared: SharedFeeds; workflow: "monitoring" | "onboarding" },
+  opts: {
+    cap: number;
+    max: number;
+    deadline: number;
+    now: number;
+    shared: SharedFeeds;
+    workflow: "monitoring" | "onboarding";
+    /** Assess at most this many now; send the other eligible candidates to the batch (onboarding look-back). */
+    immediate?: number;
+  },
 ): Promise<void> {
   const { candidates, checks, leftover, assessCap } = await gather(account, searched, opts.shared, opts);
   const diagnostics: RunDiagnostics = { topicOrder: labelled.map((t) => t.id), topics: checks };
   await updateRun(runId, { status: candidates.length ? "evaluating" : "running", diagnostics });
 
-  const { toAssess, blocked } = await screenCandidates(account, labelled, candidates, checks, leftover, {
+  const screened = await screenCandidates(account, labelled, candidates, checks, leftover, {
     assessCap,
     runId,
     workflow: opts.workflow,
   });
+  const { blocked } = screened;
+  let toAssess = screened.toAssess;
+  if (!blocked && opts.immediate !== undefined && toAssess.length > opts.immediate) {
+    const { now, later } = splitLookback(toAssess, opts.immediate);
+    toAssess = now;
+    const batched = await deferToBatch(account, labelled, later, runId, checks);
+    // A batch that could not be submitted: its candidates are carried
+    // forward instead, to the next scheduled check.
+    if (!batched) for (const c of later) leftover.set(c.topicId, [...(leftover.get(c.topicId) ?? []), c]);
+  }
   recountQueued(checks, toAssess, leftover);
   await updateRun(runId, { diagnostics });
   await carryForward(account.id, checks, leftover, opts.now);
@@ -884,6 +963,62 @@ async function checkAndAssessNow(
   await upsertPublications(toAssess.map((c) => c.publication));
   await insertPendingEvaluations(toAssess.map((c) => pendingRow(account.id, runId, c)));
   await assessDirect(account, labelled, toAssess, runId, opts.workflow);
+}
+
+/**
+ * Send the rest of a look-back's eligible candidates to the half-price
+ * batch, under a run of their own (linked by deferredFrom) that the daily
+ * finalize collects like a scheduled run. Every candidate gets a pending
+ * row, so it is shown as being assessed and never re-gathered or lost.
+ * Returns false when nothing was submitted (spending limit or API failure);
+ * the caller then carries the candidates forward instead.
+ */
+async function deferToBatch(
+  account: Account,
+  labelled: MonitoringTopic[],
+  later: Candidate[],
+  fromRunId: string,
+  checks: TopicCheck[],
+): Promise<boolean> {
+  if (!later.length) return true;
+  const batchRunId = randomUUID();
+  const topics = checks
+    .filter((check) => later.some((c) => c.topicId === check.topicId))
+    .map((check) => {
+      const mine = later.filter((c) => c.topicId === check.topicId);
+      return { ...check, backfill: false, queued: mine.length, queuedIds: mine.map((c) => c.publication.id), deferred: 0, carriedOut: 0, batched: 0 };
+    });
+  await createRun({
+    id: batchRunId,
+    userId: account.id,
+    mode: "onboarding",
+    status: "running",
+    diagnostics: { topicOrder: labelled.map((t) => t.id), topics, deferredFrom: fromRunId },
+  });
+  try {
+    const submitted = await submitRunBatch(account, labelled, later, batchRunId, "onboarding");
+    if (submitted.ok) {
+      for (const check of checks) check.batched = later.filter((c) => c.topicId === check.topicId).length;
+      log("lookback-batched", { run: fromRunId, batchRun: batchRunId, batched: later.length });
+      return true;
+    }
+  } catch (error) {
+    console.error(`[paperpuffin:run] could not batch look-back candidates for run ${fromRunId}`, error);
+    // Pending rows written before the failure are released for the next check.
+    for (const p of await pendingEvaluations(batchRunId)) {
+      await saveEvaluation(p.userId, p.publicationId, batchRunId, { ok: false, reason: "batch not submitted", kind: "network" });
+    }
+  }
+  // Not a failed check for the topic: its candidates are carried forward.
+  await releaseRunReservations(batchRunId);
+  await updateRun(batchRunId, {
+    status: "complete",
+    diagnostics: { topicOrder: labelled.map((t) => t.id), topics: [], deferredFrom: fromRunId },
+    error: "Batch not submitted; candidates carried to the next scheduled check.",
+    completedAt: new Date().toISOString(),
+  });
+  log("lookback-batch-failed", { run: fromRunId, carried: later.length });
+  return false;
 }
 
 function pendingRow(userId: string, runId: string, c: Candidate, customId?: string) {
@@ -932,6 +1067,7 @@ export async function runInitialCheck(account: Account, topicId: string): Promis
       now,
       shared,
       workflow: "onboarding",
+      immediate: LOOKBACK_IMMEDIATE,
     });
     const run = (await getRun(runId))!;
     if (run.status !== "failed") await completeRun(run, active);
@@ -1058,28 +1194,11 @@ async function sweepAccount(
       return;
     }
 
-    const estimate = toAssess.length * (await averageCost("assessment", true, ESTIMATE.assessmentBatch));
-    const budget = await checkBudget(estimate, account.isAdmin ? undefined : account.id);
-    if (!budget.ok) {
-      await recordUsage([{ workflow: "monitoring", stage: "assessment", userId: account.id, runId, model: env.model(), ok: false, errorKind: "budget_exceeded" }]);
-      return await unread(toAssess, "budget_exceeded");
-    }
-
-    // Batch custom ids allow only [A-Za-z0-9_-], up to 64 characters.
-    const compact = runId.replace(/-/g, "");
-    const requests: BatchRequest[] = toAssess.map((c, i) => ({
-      customId: `${compact}_${i}`,
-      topics: active,
-      publication: c.publication,
-      student: account.student,
-    }));
-    await upsertPublications(toAssess.map((c) => c.publication));
-    await insertPendingEvaluations(toAssess.map((c, i) => pendingRow(account.id, runId, c, requests[i].customId)));
-    const batchId = await submitBatch(requests);
-    await updateRun(runId, { status: "evaluating", batchId });
+    const submitted = await submitRunBatch(account, active, toAssess, runId, "monitoring");
+    if (!submitted.ok) return await unread(toAssess, submitted.kind);
     report.runs += 1;
-    report.requests += requests.length;
-    report.batchIds.push(batchId);
+    report.requests += toAssess.length;
+    report.batchIds.push(submitted.batchId);
   } catch (error) {
     console.error(`[paperpuffin:run] scheduled sweep failed for account ${account.id}`, error);
     // Tell an AI failure (credit, key, rate limit) apart from our own bugs.
@@ -1175,7 +1294,8 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
   }
 
   for (const run of open) {
-    if (run.mode !== "scheduled" || !run.batchId || run.status !== "evaluating") continue;
+    // Scheduled runs, and the batched part of an onboarding look-back.
+    if (!run.batchId || run.status !== "evaluating") continue;
     report.batchesChecked += 1;
     try {
       const pending = await pendingEvaluations(run.id);
@@ -1186,43 +1306,53 @@ export async function finalizeRuns(): Promise<FinalizeReport> {
         publicationOf: (id) => byCustomId.get(id),
       });
       if (!status.done) continue;
+      // The batch's real usage is now recorded; drop its reserved estimate.
+      await releaseRunReservations(run.id);
       const [account, active] = await Promise.all([getAccount(run.userId), listTopics(run.userId)]);
-      const declined: string[] = [];
+      const retryable: string[] = [];
       for (const p of pending) {
-        const outcome = (p.customId && status.results.get(p.customId)) || {
-          ok: false as const,
+        const outcome: EvaluationOutcome = (p.customId && status.results.get(p.customId)) || {
+          ok: false,
           reason: "missing from batch results",
+          kind: "network",
         };
-        if (!outcome.ok && outcome.reason === "declined by model") declined.push(p.publicationId);
+        // Safety refusals are saved as declined and never retried or sent to
+        // another model. Technical failures (rate limit, overload, network,
+        // unreadable answer) get one direct retry on the same model.
+        if (!outcome.ok && outcome.kind && (TRANSIENT_KINDS.has(outcome.kind) || outcome.kind === "malformed")) retryable.push(p.publicationId);
         else await saveEvaluation(p.userId, p.publicationId, run.id, outcome);
       }
-      // Batches have no server-side fallback, and legitimate microbiology or
-      // pathogen research is sometimes declined there. Retry those directly,
-      // where a declined request falls back to another model.
       const ordered = run.diagnostics.topicOrder
         .map((id) => active.find((t) => t.id === id))
         .filter((t): t is MonitoringTopic => Boolean(t));
-      const candidates = (await publicationsByIds(declined)).slice(0, MAX_DECLINED_RETRIES);
+      const candidates = (await publicationsByIds(retryable)).slice(0, MAX_BATCH_RETRIES);
       // Retries are full price, so they are held to the spending limit too.
       const retryEstimate = candidates.length * (await averageCost("assessment", false, ESTIMATE.assessmentDirect));
-      const retryAllowed =
-        candidates.length > 0 && (await checkBudget(retryEstimate, account?.isAdmin ? undefined : run.userId)).ok;
-      if (candidates.length && !retryAllowed) log("declined-retry-over-budget", { run: run.id, declined: candidates.length });
-      const retry = retryAllowed ? candidates : [];
-      await mapWithConcurrency(retry, 6, async (pub) => {
-        await saveEvaluation(
-          run.userId,
-          pub.id,
-          run.id,
-          await evaluateNow(ordered, pub, account?.student, { workflow: "monitoring", userId: run.userId, runId: run.id }),
-        );
-      });
-      for (const id of declined) {
+      const reservation = candidates.length
+        ? await reserveBudget(retryEstimate, { workflow: "monitoring", stage: "assessment", userId: run.userId, runId: run.id }, { perUser: !account?.isAdmin })
+        : null;
+      const retry = reservation?.ok ? candidates : [];
+      if (candidates.length && !reservation?.ok) log("batch-retry-over-budget", { run: run.id, retryable: candidates.length });
+      try {
+        await mapWithConcurrency(retry, 6, async (pub) => {
+          await saveEvaluation(
+            run.userId,
+            pub.id,
+            run.id,
+            await evaluateNow(ordered, pub, account?.student, { workflow: "monitoring", userId: run.userId, runId: run.id }),
+          );
+        });
+      } finally {
+        if (reservation?.ok) await reservation.release();
+      }
+      // Not retried now (over the retry cap or the spending limit): saved as
+      // the transient failure it was, so a later check picks it up again.
+      for (const id of retryable) {
         if (!retry.some((p) => p.id === id)) {
-          await saveEvaluation(run.userId, id, run.id, { ok: false, reason: "declined by model" });
+          await saveEvaluation(run.userId, id, run.id, { ok: false, reason: "not retried in this check", kind: reservation && !reservation.ok ? "budget_exceeded" : "rate_limited" });
         }
       }
-      if (declined.length) log("declined-retry", { run: run.id, declined: declined.length, retried: retry.length });
+      if (retryable.length) log("batch-retry", { run: run.id, retryable: retryable.length, retried: retry.length });
       await completeRun(run, active);
       report.runsCompleted += 1;
       if (account) report.alertsSent += await sendAlerts(account, active, run.id);

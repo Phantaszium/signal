@@ -88,6 +88,7 @@ const KIND_PHRASE: Record<string, string> = {
   superficial: "shared terms but not substance",
   unrelated: "unrelated",
   adjacent: "only background",
+  declined: "declined by the AI service's safety checks",
 };
 
 /** "Of 12 assessed: 7 shared terms but not substance, 3 only background." */
@@ -211,7 +212,15 @@ export function diagnoseTopic(check: TopicCheck, runStatus: RunStatus): TopicDia
         topFailure && topFailure in AI_FAILURE_COPY ? ` ${AI_FAILURE_COPY[topFailure as AiErrorKind]}` : ""
       }`
     : null;
-  const notes = [incompleteNote, assessmentNote].filter(Boolean).join(" ") || null;
+  // Final failures are said plainly, never folded into "nothing relevant".
+  const finalFailures = check.finalFailures ?? 0;
+  const declined = check.failedKinds?.declined ?? 0;
+  const finalNote = finalFailures
+    ? declined === finalFailures
+      ? `${plural(declined, "candidate was", "candidates were")} declined by the AI service's safety checks and not assessed; PaperPuffin does not send declined records to another model.`
+      : `${plural(finalFailures, "candidate")} could not be assessed${declined ? ` (${declined} declined by the AI service's safety checks)` : ""} and will not be retried automatically.`
+    : null;
+  const notes = [incompleteNote, assessmentNote, finalNote].filter(Boolean).join(" ") || null;
   const incomplete = failedSources.length > 0 || failedAssessments > 0;
 
   const developments = check.developments ?? 0;

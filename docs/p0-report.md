@@ -256,3 +256,66 @@ unread-candidate caveat.
 * **Testing without emailing existing users:** `SIGNAL_RESTRICT_TO_EMAILS`
   (addresses or `@domain` entries) limits both email sending and the sweep's
   account list. Set it on Preview while testing against the shared database.
+
+## 9. Production migrations and preview end-to-end test (2026-12-13)
+
+**Migrations applied to production: 0005, then 0006** (approved 2026-12-13),
+with the Supabase CLI (`npx supabase db query --remote=<ref> -f <file>`).
+0006b and 0006c are **not** applied.
+
+* Before: fresh logical backup `.backups/prod-20261213T0336Z/` (9 public
+  tables, 569 evaluations, plus `auth.users`), restored into a database built
+  from 0001–0004 with every row matching; 0005 + 0006 and both rollbacks on
+  the restored copy left every row unchanged and no tables behind. Supabase
+  keeps no backups for this project (free plan, no PITR), so this file is the
+  recovery path. Row counts were rechecked unchanged immediately before
+  applying; file hashes matched.
+* Backward compatible with `main`: both migrations only add tables and
+  nullable or defaulted columns; nothing is renamed, dropped or constrained.
+  The production site answered normally before and after.
+* After 0005: `publication_embeddings`, `candidate_pool` (RLS on), six new
+  columns, pgvector 0.8.2. After 0006: `ai_usage`, `events` (RLS on, no
+  policies), five new columns, both profiles with `flags = {}`, briefing
+  default still `daily`. Evaluation count unchanged at each step.
+
+**Preview test** (`discovery-hybrid`, Vercel preview, production database,
+`SIGNAL_RESTRICT_TO_EMAILS=@resend.dev`). Three accounts at
+`delivered+…@resend.dev` (Resend's test inbox), driven with Playwright.
+
+| Check | Result |
+|---|---|
+| Sign-in, five-step onboarding, AI term suggestions | Pass |
+| 90-day look-back after onboarding | Pass: ~2.5 min, 25–27 assessed, recommendations with reasons on Home/Discover |
+| Discover search, Save, Explain, study guide, Library | Pass: 50 results, explain 31 s, guide written |
+| Isolation (B → A's topic, paper, run, library) | Pass: "Topic not found" (HTTP 200, cosmetic), paper shows only public metadata, run API 404 |
+| Admin only for admins; anonymous → login; cron without secret → 401 | Pass |
+| Admin cost report, screening panel, pilot report, cohort change | Pass (cohort saved to `profiles.flags`) |
+| Usage and events recorded | Pass: every AI call in `ai_usage`, events per user |
+| Scheduled sweep under the restriction | Pass: only test accounts; batch submitted and collected by finalize |
+| Briefing email | Pass: smart (high-priority trigger) and weekly briefings accepted by Resend |
+| Duplicate prevention | Pass: a second finalize built 0 briefings |
+| No real-user impact | Pass: 0 AI calls, runs, evaluations, briefings or events for real accounts |
+
+Found and fixed during the test (on the branch):
+* The onboarding look-back skips the daily bioRxiv/medRxiv feeds but recorded
+  them as failed, so the topic was never marked looked-back and every
+  scheduled run would have repeated the 90-day look-back (~$1.25 per account
+  per day).
+* Zenodo returns HTTP 403 to requests without a User-Agent (all Zenodo
+  searches failed from Vercel); requests now identify PaperPuffin.
+* Finalize ignored the test restriction (would have collected other accounts'
+  batches on a preview).
+
+Outstanding (not fixed, for decision):
+* **Model and refusals.** Full assessments use Opus 5.5 (the default
+  `SIGNAL_MODEL`), not Sonnet. Opus 5.5 declined many microbiology and phage
+  records (23 of 25 in the spectinomycin look-back, 15 of 26 in a CRISPR/phage
+  batch); these are retried on the server-side fallback model (`claude-opus-5`,
+  priced here as Opus 5.5), and batch refusals are retried at full price.
+  Onboarding costs ~$1.25–1.45 per account. Total test cost $5.13.
+* Spending limits cover monitoring runs only; explain, guides, terms and
+  strategy calls are not counted against them.
+* Activity estimates appear on Home and the topic page, not during onboarding;
+  the onboarding look-back is claimed once per topic, not per topic version;
+  topic name defaults to the full research question.
+* bioRxiv/medRxiv feeds are read only by the scheduled sweep (by design).

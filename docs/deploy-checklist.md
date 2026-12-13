@@ -1,5 +1,7 @@
 # Production deployment and rollback checklist (discovery-hybrid → main)
 
+Release candidate: `discovery-hybrid` at the head of the draft pull request (P0 frozen after the 2026-12-13 test).
+
 Production runs `main` on Vercel (www.paperpuffin.app) against the shared
 Supabase project `kfckfrxhinaetbpgefnm`. Previews use the same database.
 Migrations 0005 and 0006 are already applied; 0006b and 0006c are not.
@@ -13,16 +15,11 @@ time; an earlier approval does not carry over.
       `node benchmark/compare-models.mjs <labelsDir>` and
       `node benchmark/review/agreement.mjs <labelsDir>`. Decision recorded on
       the assessment model.
-- [ ] **[approval] Paid preview end-to-end test** of the new code with the
-      chosen model (estimated $0.60–1.00 with Sonnet 5.5). The automated suite
-      covers the logic with mocks, but these paths have not yet run against
-      the real API and database:
-      * onboarding look-back: 10 assessed immediately, the rest submitted as
-        a batch under a second run, collected by a manual `finalize` call;
-      * a spending-limit block on explain/guide (lower the preview's
-        per-user limit to $0.05 for the test);
-      * no `reserved` rows left in `ai_usage` afterwards.
-      Re-approve one test account for the duration, then unapprove it.
+- [x] **Paid preview end-to-end test** — done 2026-12-13 with Sonnet 5.5
+      ($0.90 of $2 approved): look-back split, batch collection, spending
+      reservations and blocks, weekly briefing, duplicate prevention, no
+      real-user impact. Results and fixes in docs/p0-report.md §10. Re-run
+      only if code changes before the merge.
 - [ ] `npx vitest run`, `npx tsc --noEmit`, `npx eslint .` all clean on the
       exact commit to be merged.
 - [ ] **Fresh backup** (docs/backup-strategy.md, strategy step 2): `node

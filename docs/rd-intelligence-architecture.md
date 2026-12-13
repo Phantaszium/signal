@@ -1,90 +1,92 @@
-# Repositioning for biotech and pharma R&D: architecture fit (2026-12-13)
+# Repositioning for biotech and pharma R&D: architecture fit
 
-Proposed positioning: **"Signal over noise"**. The flagship is a personalized
-weekly scientific-intelligence briefing for R&D teams that ranks material
-developments by scientific significance, novelty, evidence quality and
-implications for the team's programs. Public scientific news is a secondary
-product and an acquisition channel.
+*Updated 2026-12-13. Proposal only — nothing here is implemented. Competitive
+research and customer discovery come before any roadmap commitment.*
 
-This note records which parts of today's architecture support that, which
-need changes, and what is missing. **Nothing here is implemented.**
+## Principles (owner, 2026-12-13)
 
-## What already fits
+1. **Primary customers:** small and mid-sized biotechnology and
+   pharmaceutical R&D teams.
+2. **Value proposition:** signal over noise.
+3. **Flagship product:** personalized **weekly** scientific-intelligence
+   briefings, organized around **research programs**.
+4. **Monitoring frequency and briefing delivery frequency are configured
+   independently** (e.g. sources checked daily, briefing delivered weekly).
+5. **Prioritization:** materiality, novelty, evidence quality, scientific
+   significance, redundancy reduction, R&D implications.
+6. **Critical alerts are exceptional, not routine.**
+7. **Public scientific news** is a secondary, customer-acquisition channel.
+8. **Academic institutional licensing** remains a potential secondary market.
+9. **Confidential research-program information is a core security
+   requirement**, not a later hardening step.
 
-| Component | Where | Why it fits |
+## Fit by principle
+
+| Principle | What already supports it | What would change |
 |---|---|---|
-| Program-style topic profiles | `lib/types.ts` (`TopicProfile`), `lib/data/profile.ts` | Genes, organisms, diseases, techniques, **organizations** and exclusions were designed around R&D programs; the original example profile is KRAS G12D / NSCLC with Mirati/BMS. |
-| R&D-relevant sources | `lib/ingestion/` | PubMed, Europe PMC, bioRxiv/medRxiv, **ClinicalTrials.gov** (registrations, status changes, posted results), **FDA and EMA announcements**, Zenodo. Trials and regulatory items are already first-class records, not papers. |
-| Search angles per topic | `lib/discovery/angles.ts`, `strategy.ts` | AI-written search angles with a term-derived fallback; suited to program definitions. |
-| Hybrid ranking and pre-screen | `lib/ranking/`, `lib/discovery/rank.ts`, `embeddings.ts`, `lib/ai/triage.ts` | Lexical + embedding (pgvector) ranking, a cheap Haiku screen before the full assessment. This is the "noise" filter. |
-| Multi-dimensional assessment | `lib/ai/schema.ts` | Already scores **relevance, novelty, evidence, strategic** importance and **significance** (major/moderate/minor) separately, with `whatChanged`, `whyThisMatters`, `implications`, `nextSteps`, `limitations`, and signals (clinical, in-vitro only, negative result, acquired resistance, cohort size). This is most of a materiality model. |
-| New vs existing literature | `lib/discovery/novelty.ts` | Keeps publication, first-available, updated and evaluated dates apart, so a trial status change or posted result counts as new and an old paper found late does not. |
-| Weekly and "smart" briefings | `lib/digests/plan.ts`, `lib/email/digest.ts`, `lib/monitoring/run.ts` | Daily, weekly and smart (send only when something high-priority appears) frequencies; deduplication across briefings. |
-| Cost control and accounting | `lib/ai/usage.ts`, `ai_usage` | Per-call usage and cost, daily global and per-user limits (now covering every AI feature), batch processing at half price. |
-| Feedback and learning signals | `feedback`, `item_state`, `lib/preferences/model.ts` | Relevance feedback and saved/dismissed state per user. |
-| Pilot instrumentation | `events`, `lib/flags.ts`, admin pilot report | Cohorts, feature flags, event tracking: reusable to test R&D value propositions. |
-| Operations | crons, admin pages, test restriction | Scheduled sweep/finalize, admin cost and screening reports, preview isolation. |
+| 1. R&D teams | Topic profiles already carry genes, organisms, diseases, techniques, **organizations** and exclusions (`lib/types.ts`); the original example profile is a KRAS G12D / NSCLC program. ClinicalTrials.gov and FDA/EMA announcements are first-class sources (`lib/ingestion/`). | The user model is an individual student (`StudentProfile`, onboarding copy, study guides, "Explain for my research"). Needed: organizations, members and roles, programs shared by a team, per-member preferences. Touches `profiles`, `topics` ownership, `lib/auth/session.ts` and most pages. |
+| 2. Signal over noise | Hybrid ranking (embeddings + lexical), the cheap Haiku screen, near-duplicate removal, relevance floor, the 62-item benchmark (`lib/ranking/`, `lib/discovery/`, `lib/ai/triage.ts`, `benchmark/`). Measured today: 38% of look-back assessments would not have been shown, so the funnel matters. | Benchmark and thresholds re-tuned on R&D profiles with domain-expert labels; "noise" for a team includes items they already know (see 5, redundancy). |
+| 3. Weekly briefings by program | Weekly and smart briefing frequencies, deduplication across briefings (`lib/digests/plan.ts`, `lib/email/digest.ts`); topics map naturally to programs. | Briefing composed **per program**, with an executive summary across items, sections by kind (clinical, regulatory, competitor, biology/mechanism, methods) and "what changed since last week" for tracked trials and assets. |
+| 4. Independent frequencies | Already separate in the code: monitoring runs daily (cron sweep + finalize), delivery is `digest_frequency` per account (daily, weekly, monthly, smart, important only, off). | Make both explicit settings **per program** (and per team member for delivery), e.g. a fast-moving program checked daily, a background one weekly; the UI states both. Mostly configuration and settings UI; the run planner already supports per-topic windows (`lib/monitoring/plan.ts`). |
+| 5. Prioritization | The assessment already scores relevance, **novelty**, **evidence**, **strategic** importance and **significance** separately, with `whatChanged`, `whyThisMatters`, `implications`, `limitations` and signals (clinical, in-vitro only, negative result, acquired resistance, cohort size) (`lib/ai/schema.ts`). `lib/discovery/novelty.ts` keeps publication, first-available, updated and found dates apart, so an old paper found late is never presented as new. | Add an explicit **materiality** judgement (does this change a program decision: target validation, competitor position, trial outcome, safety signal, regulatory path?) and rewrite the instructions from "useful to the student" to "material to the program". **Redundancy reduction** is only partial today (near-duplicate records, cross-briefing dedupe): needed are clustering of items reporting the same development (paper + preprint + press release + trial update) into one entry, and suppression of what the team already marked known. |
+| 6. Exceptional alerts | "Smart" mode emails only when something high-priority appears; alert claiming prevents duplicates (`claimAlerts`); immediate alerts are off for smart and daily users. | Define "critical" narrowly per program (e.g. competitor phase 3 readout, safety communication on the program's target or class, regulatory decision), require high materiality **and** high evidence, rate-limit per program (e.g. at most one alert a week unless overridden), and measure the alert rate as a product metric. |
+| 7. Public news channel | Retrieval, screening and assessment can run without a personal profile. | A separate, non-personalized pipeline: public topic feeds, editorial review before publishing, public pages (SEO), sign-up path into a team trial; its own cost budget. Must never use or reveal customers' program definitions. |
+| 8. Academic licensing | Today's product *is* the academic one (student onboarding, study guides, learning-pathway plan in docs/p1a-plan.md). | Keep it as an edition on the same core: institution-level accounts, SSO, seat licensing. The organization model in 1 serves both. |
+| 9. Confidentiality | Server-only database access with row-level security on and no client policies; per-user isolation tested end to end; spending limits; logical backups with owner-only permissions; `.vercelignore` for local data. | See below: this is the largest gap. |
 
-## What needs modification
+## Confidentiality as a core requirement
 
-1. **The user model is a student, not a team.** `StudentProfile`
-   (academic level, research question, explanation level), onboarding copy,
-   "Explain for my research", study guides and the assessment prompt all
-   address an individual learner. Needed: an organization/team entity,
-   shared programs (topics) with several members, roles, and per-member
-   preferences. This touches `profiles`, `topics` (ownership), RLS-free
-   server access patterns, `lib/auth/session.ts` and most pages.
-2. **Prompt framing.** `lib/ai/prompt.ts` and the assessment instructions
-   judge usefulness "for the student's project". For R&D the question is
-   materiality to a program: does this change a target's validation, a
-   competitor's position, a trial's likely outcome, a safety signal, a
-   regulatory path? The schema mostly exists; the instructions, the
-   `strategic` dimension's definition and the priority rules need rewriting,
-   and the benchmark needs R&D profiles and R&D reviewers.
-3. **Briefing composition.** Today's briefing lists items. A team briefing
-   needs sections (by program, by kind: clinical, regulatory, competitor,
-   mechanism/biology), an executive summary across items, and "what changed
-   since last week" for tracked trials and competitors.
-4. **Competitive intelligence.** Organizations are matched
-   (`matchedOrganizations`) but there is no entity model: no company/asset
-   registry, no tracking of a competitor's trials and announcements as a
-   timeline. Needed for "implications for R&D programs".
-5. **Confidentiality.** Program definitions are commercially sensitive and
-   are sent to the AI provider and stored in a shared Supabase project.
-   Needed: a data-processing position (provider retention terms, zero data
-   retention where available), per-organization isolation, audit logging,
-   SSO, and a production database plan with backups (today's free plan has
-   none).
-6. **Model refusals.** The model benchmark (docs/model-comparison.md)
-   shows Opus 5.5 declining most microbiology, phage and even hemoglobin
-   records in the "bio" category. Pharma programs in infectious disease,
-   toxicology or gene therapy will hit this more often. The model choice,
-   fallback handling and, if needed, Anthropic's Life Sciences Verification
-   Program are prerequisites, not details.
-7. **Spending limits per organization**, not per user, with plan-based
-   allowances.
+Program definitions (targets, assets, mechanisms, competitor watch lists)
+are commercially sensitive. Today they are:
 
-## What is missing
+* sent to the AI provider in every screen and assessment, and to the
+  embeddings provider;
+* stored in one shared Supabase project on the Free plan (no platform
+  backups), which previews also use;
+* visible to anyone with the Supabase secret key or the Vercel project.
 
-* **Sources R&D teams expect**: patents, conference abstracts (AACR, ASCO,
-  ASH...), company press releases and investor materials, SEC filings. Today
-  press releases are excluded on purpose (no reliable, searchable feed);
+Before any R&D customer data is accepted:
+
+1. **Provider terms:** written position on AI and embeddings data use and
+   retention (zero-data-retention where available; enterprise terms),
+   listed in a customer-facing data-processing description.
+2. **Tenant isolation:** organization-scoped data access enforced in one
+   place (and tested), separate production and preview databases, no
+   shared test data.
+3. **Access control and audit:** SSO for teams, least-privilege admin
+   access, an audit log of who viewed or changed a program and of every
+   admin access.
+4. **Encryption and backups:** encrypted off-site backups with offline keys
+   (docs/backup-strategy.md), paid database plan, restore drills.
+5. **Data handling:** retention and deletion on request per organization;
+   no program details in logs, emails to third parties, or analytics events
+   (today's events carry ids and counts, not text — keep it so).
+6. **Model behaviour:** safety refusals are never routed to another model
+   (implemented 2026-12-13); declined records are shown as such. For
+   infectious-disease or toxicology programs, refusal rates must be
+   measured per program type before promising coverage.
+
+## What is missing entirely
+
+* **Sources R&D teams expect:** patents, conference abstracts (AACR, ASCO,
+  ASH…), company press releases and investor materials, SEC filings. Press
+  releases are excluded today on purpose (no reliable, searchable feed);
   these need licensed or carefully scoped sources.
-* **Billing and plans** (none today), organization admin, seat management.
-* **Public news product**: a non-personalized pipeline that writes public
-  summaries of significant developments, public pages (SEO), and an editorial
-  review step. It can reuse retrieval, screening and assessment, but needs a
-  public content model, a publishing workflow and its own cost budget.
-* **Evaluation for the new audience**: an R&D benchmark (profiles,
-  materiality labels from domain experts) replacing the student benchmark.
+* **Competitive intelligence model:** companies, assets and their trials as
+  tracked entities with timelines; today organizations are only matched as
+  strings (`matchedOrganizations`).
+* **Billing, plans, seats** and organization administration.
+* **R&D evaluation:** profiles, materiality labels from domain experts,
+  and success metrics (time saved, items acted on, alert precision).
 
-## Suggested order, if pursued
+## Questions for customer discovery
 
-1. Validate demand with 3–5 R&D users on the current system, configured by
-   hand (programs as topics, weekly briefing), before rebuilding the user
-   model. The pilot instrumentation already supports this.
-2. Resolve the model/refusal question and the data-confidentiality position.
-3. Organizations and shared programs; rewrite prompts for materiality;
-   R&D benchmark.
-4. Briefing composition and competitor timelines.
-5. Public news as a separate, later pipeline.
+* What does a team do with a material development today, and who decides
+  it is material?
+* Program-level or person-level briefings? Who receives the weekly email?
+* Which sources are non-negotiable (patents, conferences, press releases)?
+* Acceptable alert rate; what made past alerts useful or noise?
+* Security expectations at first purchase (SSO, provider terms, audit, data
+  residency) and who signs off.
+* Price anchors: existing literature-monitoring and competitive-intelligence
+  tools in use and their cost.

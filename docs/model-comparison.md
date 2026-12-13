@@ -100,20 +100,19 @@ on its first day; with Sonnet it uses about a quarter of it.
 
 ## Risks specific to Sonnet 5.5
 
-1. **Its server-side fallback does not retry "bio" declines** (it retries
-   only "cyber" and "frontier_llm"). Sonnet declined nothing in 112 life-science
-   calls, but if it does decline, the record would be marked "declined"
-   instead of being rescued. Before switching, add a one-step client retry:
-   a Sonnet decline is re-sent once to Opus 5.5 with its fallback. Small
-   change in `lib/ai/evaluate.ts`; it keeps today's behaviour as the safety
-   net.
+1. **Refusals are not rescued.** Sonnet 5.5's server-side fallback would not
+   retry "bio" declines anyway, and since 2026-12-13 PaperPuffin no longer
+   routes any refusal to another model (owner's policy): a declined record
+   is stored as declined, shown as such in the topic status, and not
+   retried. Sonnet declined none of 112 life-science calls here; the
+   declined count is a post-deploy metric (docs/deploy-checklist.md).
 2. Slightly more conservative relevance scores: wait for your labels to see
    whether that hides papers you consider relevant, or removes noise.
 3. Guides, explanations, terms and strategies all use `SIGNAL_MODEL`; they
    would switch too. The live pipeline test should be re-run on Sonnet
    (about $0.10) before deploying.
 
-## Cheaper 90-day look-back (investigation)
+## Cheaper 90-day look-back (implemented 2026-12-13 on the branch: top 10 now, the rest batched)
 
 Measured on the three preview topics (80 full assessments):
 
@@ -147,20 +146,9 @@ limits on every AI feature, topic 404, short topic names, deploy ignore
 file. Regression suite: 183 passed, 7 skipped (live/benchmark), typecheck and
 lint clean; topic 404 verified on the new preview.
 
-**Blocking or strongly advised before deploying to production:**
-
-1. **Model decision.** Today's default (Opus 5.5) declines a third of
-   ordinary life-science papers, costs 2.6× Sonnet per assessment and up to
-   3.6× per new microbiology account, and serves those papers from an older
-   model. Recommendation: switch `SIGNAL_MODEL` to `claude-sonnet-5-5`, with
-   the Opus retry described above, after your labels confirm Sonnet does not
-   hide relevant papers. This is a production configuration change and
-   needs your approval.
-2. **Spending limits** now cover every AI feature, but the overall limit is
-   $10/day: at today's Opus costs, 5–8 new accounts in one day would pause
-   AI work for everyone. Review `SIGNAL_DAILY_AI_BUDGET_USD` for the pilot
-   size.
-3. **Database backups.** The production Supabase project is on the free plan
-   with no automatic backups; the only backups are the local logical ones.
+**Blocking or strongly advised before deploying to production:** see
+docs/deploy-checklist.md (human labels and model decision, an approved paid
+preview test of the new look-back and spending paths, backup, environment
+variables) and docs/backup-strategy.md (upgrade to Supabase Pro).
 
 **After deploy:** apply 0006c (approved sequence); 0006b stays unapplied.

@@ -319,3 +319,48 @@ Outstanding (not fixed, for decision):
   the onboarding look-back is claimed once per topic, not per topic version;
   topic name defaults to the full research question.
 * bioRxiv/medRxiv feeds are read only by the scheduled sweep (by design).
+
+## 10. Live Sonnet 5.5 preview test of the release candidate (2026-12-13)
+
+Approved budget $2; spent **$0.90** (calculated from token usage). Preview
+with `SIGNAL_MODEL=claude-sonnet-5-5` (branch-scoped preview setting only),
+test account B temporarily approved, `SIGNAL_RESTRICT_TO_EMAILS=@resend.dev`.
+
+| Check | Result |
+|---|---|
+| Look-back, immediate part | Pass: 54 screened ($0.013), 10 highest-priority assessed directly ($0.27), finished in 66 s (was ~2.5 min) |
+| Look-back, deferred part | Pass: 18 eligible candidates submitted as a batch under a linked run, each with a pending row; 40 lower-ranked candidates carried to the pool |
+| Batch collection | Pass: 18/18 succeeded, collected by finalize ($0.17, half price); second look-back 17/17 |
+| Spending reservations | Pass: per-call reservations released after each call; the batch's $0.41 estimate held until collection, then released; 0 reserved rows left |
+| Over-limit requests | Pass: three simultaneous explanations over the per-user limit all refused with the plain message, no AI call, blocks recorded at $0 |
+| Reservations against the real database | 20 simultaneous requests with room for 2: none overspent (0 granted, see below); 5 sequential: exactly 2 granted; an abandoned direct reservation stops counting after 15 min, an abandoned batch one counts until collected (≤ 24 h) |
+| Weekly briefing | Pass: built and emailed (3 developments, 1 high priority) to the test address; a second finalize built none |
+| Coverage reporting | Pass after fix: topic summary shows the batched candidates while pending and adds their results when collected |
+| Real users | Pass: 0 AI calls, runs, evaluations, briefings or events for any other account |
+
+Found and fixed during the test:
+* The run mapper dropped `deferredFrom`, so collecting a look-back batch moved
+  the topic's monitoring window and the summary could not find the batched
+  results. Fixed and re-verified with a second look-back.
+* The topic summary did not mention candidates being read in the batch.
+* Batched look-back assessments were recorded as "monitoring" cost.
+
+Known limitations (not blocking, not fixed under the P0 freeze):
+* **Reservation atomicity.** Reservations use an insert-then-verify protocol
+  over separate statements, not one database transaction. It cannot
+  overspend: of any set of granted reservations, the one checked last saw all
+  the others, so the total is within the limit (beyond the estimate-vs-actual
+  difference of a single call). Under heavy contention near the limit it can
+  refuse requests that would have fit (all 20 simultaneous requests were
+  refused with room for 2). A strictly atomic check (a database function that
+  locks per user, sums and inserts in one transaction) needs a migration and
+  is a post-freeze candidate.
+* Abandoned reservations cannot consume a budget permanently: direct ones
+  expire after 15 minutes, batch ones are released at collection or when the
+  run is abandoned, and anything older than 24 hours leaves the window.
+* The look-back's "carried out" count is not saved in the run diagnostics
+  (display only; the candidates are carried). Pre-existing.
+* Safety-refusal handling was verified with mocks only: Sonnet 5.5 declined
+  nothing in this test or the 112-call benchmark.
+* The test account's own two test batches were recorded under "monitoring"
+  (before the attribution fix).

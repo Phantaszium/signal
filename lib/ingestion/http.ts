@@ -56,6 +56,9 @@ export function logSourceFailure(source: string, reason: unknown): void {
  * fetch() bounded by both a per-call timeout and the shared deadline.
  * Throws when the budget is exhausted or the request aborts.
  */
+/** Sent with every source request. */
+export const USER_AGENT = "PaperPuffin/1.0 (+https://www.paperpuffin.app)";
+
 export async function fetchWithDeadline(
   url: string,
   deadline: number,
@@ -71,7 +74,8 @@ export async function fetchWithDeadline(
     Math.min(perCallTimeoutMs, remaining),
   );
   try {
-    return await fetch(url, { signal: controller.signal, cache: "no-store" });
+    // Some sources (Zenodo) refuse requests without an identifying agent.
+    return await fetch(url, { signal: controller.signal, cache: "no-store", headers: { "User-Agent": USER_AGENT } });
   } finally {
     clearTimeout(timer);
   }

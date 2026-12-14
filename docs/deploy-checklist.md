@@ -11,10 +11,10 @@ time; an earlier approval does not carry over.
 
 ## 1. Before deploying
 
-- [ ] **Human labels finished** (62 items) and scored:
-      `node benchmark/compare-models.mjs <labelsDir>` and
-      `node benchmark/review/agreement.mjs <labelsDir>`. Decision recorded on
-      the assessment model.
+- [ ] **Independent AI evaluation** of the 62 items done and scored
+      (docs/independent-evaluation.md; replaces manual labelling by owner
+      decision 2026-12-13). Decision recorded on the assessment model,
+      acknowledging the reference is AI consensus, not expert ground truth.
 - [x] **Paid preview end-to-end test** — done 2026-12-13 with Sonnet 5.5
       ($0.90 of $2 approved): look-back split, batch collection, spending
       reservations and blocks, weekly briefing, duplicate prevention, no
